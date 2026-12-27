@@ -1,247 +1,599 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport"
-        content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#071b16">
-  <title>Для тебя — 2027</title>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#041a12">
+<title>Новогоднее волшебство — 2027</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Manrope:wght@400;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css?v=3">
-  <script src="script.js?v=3" defer></script>
+<style>
+*{box-sizing:border-box}
+:root{
+  --gold:#ffd08a;
+  --orange:#ff8535;
+  --green:#041a12;
+  --cream:#fff2dc;
+}
+html,body{
+  margin:0;width:100%;height:100%;
+  overflow:hidden;background:#041a12;
+  color:var(--cream);
+  font-family:Manrope,Arial,sans-serif;
+  overscroll-behavior:none;
+}
+button{font:inherit;color:inherit;cursor:pointer;border:0}
+[hidden]{display:none!important}
+#world{
+  position:fixed;inset:0;width:100%;height:100%;
+  pointer-events:none;z-index:3;
+}
+#backdrop{
+  position:fixed;inset:0;
+  background:
+    radial-gradient(ellipse at 50% 40%,#174b30,transparent 65%),
+    linear-gradient(155deg,#08281c,#020d09);
+}
+#stage{position:fixed;inset:0;overflow:hidden}
+.scene{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;
+  padding:70px 22px 90px;
+  opacity:0;visibility:hidden;
+  pointer-events:none;
+  transition:opacity .85s ease,visibility .85s;
+  overflow:hidden;
+}
+.scene.active{
+  opacity:1;visibility:visible;pointer-events:auto;
+}
+.scene::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 45%,
+  #28533688,transparent 70%);
+  pointer-events:none;
+}
+.content{
+  position:relative;z-index:5;width:100%;
+  max-width:540px;
+}
+.kicker{
+  font-size:11px;letter-spacing:.27em;
+  color:var(--gold);text-transform:uppercase;
+}
+h1,h2,p{margin:0}
+h1,h2{
+  font-family:"Playfair Display",Georgia,serif;
+  font-weight:400;line-height:1.05;
+}
+h1{font-size:clamp(54px,15vw,105px)}
+h2{font-size:clamp(38px,10vw,68px)}
+.hand{
+  display:block;font-family:"Great Vibes",cursive;
+  font-size:1.25em;font-weight:400;
+  color:var(--gold);line-height:1.25;
+}
+p{
+  font-size:clamp(15px,4vw,19px);
+  line-height:1.65;color:#f2dec6;
+}
+.content p{margin:14px auto 0;max-width:380px}
+.content h1,.content h2{margin:14px 0}
+.scene.active .enter{
+  animation:rise 1.2s cubic-bezier(.16,1,.3,1) both;
+}
+.scene.active .delay{
+  animation:rise 1.3s .25s cubic-bezier(.16,1,.3,1) both;
+}
+@keyframes rise{
+  from{opacity:0;transform:translateY(35px);filter:blur(8px)}
+  to{opacity:1;transform:translateY(0);filter:blur(0)}
+}
+#treeSpace{height:clamp(210px,37vh,390px)}
+#intro .content{margin-top:0}
+.gold-button{
+  margin-top:22px;padding:15px 26px;
+  border-radius:50px;
+  background:linear-gradient(120deg,#ffe0a2,#f99a46);
+  color:#351b09;font-weight:600;
+  box-shadow:0 0 25px #ff8c354d;
+  animation:shine 2.5s infinite alternate;
+}
+@keyframes shine{
+  to{box-shadow:0 0 42px #ff9a5077}
+}
+.photo{
+  width:min(79vw,360px);
+  height:min(43vh,440px);
+  margin:18px auto;
+  position:relative;
+  border-radius:18px;
+  border:1px solid #ffc886a8;
+  box-shadow:0 0 25px #e58b3738,0 16px 40px #0008;
+  overflow:hidden;
+  background:#173626;
+}
+.photo img{
+  width:100%;height:100%;object-fit:cover;
+  display:block;
+}
+.scene.active .photo img{
+  animation:camera 7s ease-out both;
+}
+@keyframes camera{
+  from{transform:scale(1.13) translateX(-1%)}
+  to{transform:scale(1) translateX(0)}
+}
+.scene.active .photo{
+  animation:photoIn 1.3s cubic-bezier(.16,1,.3,1) both;
+}
+@keyframes photoIn{
+  from{opacity:0;transform:scale(.88) rotate(-5deg);
+  clip-path:inset(0 50% 0 50%)}
+  to{opacity:1;transform:scale(1) rotate(0);
+  clip-path:inset(0 0 0 0)}
+}
+.photo.alt{border-radius:48% 48% 15px 15px}
+.scene.active .photo.alt{
+  animation:archIn 1.3s ease both;
+}
+@keyframes archIn{
+  from{opacity:0;transform:translateX(65px) rotate(6deg)}
+  to{opacity:1;transform:translateX(0) rotate(0)}
+}
+.year{
+  font-family:"Playfair Display",Georgia,serif;
+  font-size:clamp(85px,27vw,170px);
+  line-height:1.1;color:var(--gold);
+  text-shadow:0 0 35px #ff9b4388;
+}
+#nav{
+  position:fixed;z-index:10;
+  bottom:max(18px,env(safe-area-inset-bottom));
+  left:0;right:0;
+  display:flex;align-items:center;justify-content:center;
+  gap:20px;
+}
+.nav-btn,#music{
+  background:#102f23d9;border:1px solid #e8ad6955;
+  border-radius:50%;width:44px;height:44px;
+  display:grid;place-items:center;
+  font-size:21px;color:var(--gold);
+}
+#dots{display:flex;gap:6px;align-items:center}
+.dot{
+  width:6px;height:6px;border-radius:20px;
+  background:#f6cb8c55;transition:width .3s;
+}
+.dot.on{width:19px;background:var(--gold)}
+#music{
+  position:fixed;z-index:12;right:16px;
+  top:max(16px,env(safe-area-inset-top));
+}
+#progress{
+  position:fixed;z-index:10;top:0;left:0;
+  height:3px;width:0;background:var(--gold);
+  box-shadow:0 0 12px var(--orange);
+  transition:width .7s ease;
+}
+#auto{
+  position:fixed;z-index:10;left:16px;
+  top:max(16px,env(safe-area-inset-top));
+  border:1px solid #e8ad6955;background:#102f23d9;
+  border-radius:22px;padding:10px 13px;
+  font-size:12px;color:var(--gold);
+}
+#flash{
+  position:fixed;inset:0;z-index:20;
+  pointer-events:none;opacity:0;
+  background:radial-gradient(circle,#fff4bd,#ff9b4733,transparent);
+}
+#flash.go{animation:flash .8s ease-out}
+@keyframes flash{
+  0%{opacity:0}20%{opacity:.85}100%{opacity:0}
+}
+@media(max-height:650px){
+  .scene{padding:55px 20px 70px}
+  .photo{height:36vh;margin:10px auto}
+  #treeSpace{height:28vh}
+  h2{font-size:36px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+  }
+}
+</style>
 </head>
+<body>
 
-<body class="locked">
+<div id="backdrop"></div>
+<canvas id="world"></canvas>
+<div id="flash"></div>
+<audio id="audio" src="music.mp3" loop preload="none"></audio>
 
-  <canvas id="snow" aria-hidden="true"></canvas>
-  <div id="magic" aria-hidden="true"></div>
+<main id="stage">
 
-  <audio id="music" loop preload="none" src="music.mp3"></audio>
-
-  <!-- Заставка с подарком -->
-  <section id="intro" class="intro">
-    <div class="intro-glow"></div>
-
-    <div class="intro-content">
-      <div class="intro-label">A LITTLE NEW YEAR MAGIC</div>
-
-      <div class="gift-scene" aria-hidden="true">
-        <div class="gift" id="gift">
-          <div class="gift-body">
-            <div class="gift-ribbon"></div>
-          </div>
-          <div class="gift-lid">
-            <div class="lid-ribbon"></div>
-            <div class="bow">
-              <i class="bow-left"></i>
-              <i class="bow-right"></i>
-              <i class="bow-center"></i>
-            </div>
-          </div>
-        </div>
-        <div class="gift-shadow"></div>
-      </div>
-
-      <h1>Для тебя,<br><em>моя любимая</em></h1>
-      <p>Я приготовил кое-что особенное.<br>
-         Осталось только открыть.</p>
-
-      <button id="openGift" class="open-btn" type="button">
-        <span>Открыть подарок</span>
-        <span class="arrow">→</span>
-      </button>
-
-      <div class="intro-year">31 · 12 · 2026</div>
-    </div>
-  </section>
-
-  <!-- Основной сайт -->
-  <main id="site" inert>
-
-    <div class="garland" aria-hidden="true"></div>
-
-    <section class="hero">
-      <div class="hero-halo"></div>
-
-      <div class="hero-inner">
-        <div class="eyebrow hero-label">НАША ИСТОРИЯ · 2027</div>
-
-        <div class="year">
-          <span>2</span><span>0</span><span>2</span><span>7</span>
-        </div>
-
-        <h1>С Новым годом,<br><em>любимая!</em></h1>
-
-        <p class="hero-description">
-          Пусть этот год станет ещё одной красивой главой
-          нашей истории. Истории, в которой есть мы.
-        </p>
-
-        <div class="scroll-hint">
-          <span>Листай вниз</span>
-          <i>↓</i>
-        </div>
-      </div>
-    </section>
-
-    <section class="section memories">
-      <div class="section-head reveal" data-effect="up">
-        <span class="eyebrow">01 / МЫ</span>
-        <h2>Самое тёплое<br><em>в этом году</em></h2>
-      </div>
-
-      <figure class="polaroid reveal" data-effect="tilt">
-        <div class="photo-frame">
-          <img src="photos/together.jpg" alt="Мы вместе">
-        </div>
-        <figcaption>Мы с тобой ♡</figcaption>
-      </figure>
-
-      <p class="memory-text reveal" data-effect="fade">
-        Из всех моментов этого года я больше всего люблю те,
-        в которых был рядом с тобой.
-      </p>
-    </section>
-
-    <section class="section her-section">
-      <div class="section-head reveal" data-effect="up">
-        <span class="eyebrow">02 / ТЫ</span>
-        <h2>Моя <em>красота</em></h2>
-        <p>Просто несколько моих любимых кадров.</p>
-      </div>
-
-      <div class="photo-story">
-        <figure class="story-photo reveal" data-effect="left">
-          <img src="photos/her1.jpg" alt="Первый любимый кадр" loading="lazy">
-          <figcaption>01 / Такая красивая</figcaption>
-        </figure>
-
-        <figure class="story-photo reveal" data-effect="right">
-          <img src="photos/her2.jpg" alt="Второй любимый кадр" loading="lazy">
-          <figcaption>02 / Такая родная</figcaption>
-        </figure>
-
-        <figure class="story-photo reveal" data-effect="zoom">
-          <img src="photos/her3.jpg" alt="Третий любимый кадр" loading="lazy">
-          <figcaption>03 / Моя любимая</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="section tree-section">
-      <div class="section-head reveal" data-effect="up">
-        <span class="eyebrow">03 / АТМОСФЕРА</span>
-        <h2>Наш Новый год</h2>
-      </div>
-
-      <div class="tree-collage">
-        <img class="tree-one reveal" data-effect="left"
-             src="photos/tree1.jpg" alt="Новогодняя ёлка" loading="lazy">
-        <img class="tree-two reveal" data-effect="right"
-             src="photos/tree2.jpg" alt="Огни ёлки" loading="lazy">
-      </div>
-
-      <p class="handwritten reveal" data-effect="fade">
-        Пусть волшебство останется с нами надолго.
-      </p>
-    </section>
-
-    <section class="section letter-section">
-      <div class="section-head reveal" data-effect="up">
-        <span class="eyebrow">04 / ЛИЧНОЕ</span>
-        <h2>Письмо <em>тебе</em></h2>
-      </div>
-
-      <button id="letterButton" class="envelope reveal"
-              data-effect="zoom" type="button">
-        <span class="envelope-flap"></span>
-        <span class="seal">♥</span>
-        <span class="envelope-caption">Открыть письмо</span>
-      </button>
-    </section>
-
-    <section class="section wishes">
-      <div class="section-head reveal" data-effect="up">
-        <span class="eyebrow">05 / ПОЖЕЛАНИЯ</span>
-        <h2>Пусть в новом году...</h2>
-      </div>
-
-      <article class="wish reveal" data-effect="left">
-        <span class="wish-icon">✧</span>
-        <div>
-          <h3>Больше встреч</h3>
-          <p>Чтобы мы чаще обнимались и меньше скучали.</p>
-        </div>
-      </article>
-
-      <article class="wish reveal" data-effect="right">
-        <span class="wish-icon">♡</span>
-        <div>
-          <h3>Больше любви</h3>
-          <p>Чтобы каждый день мы чувствовали, как важны друг другу.</p>
-        </div>
-      </article>
-
-      <article class="wish reveal" data-effect="up">
-        <span class="wish-icon">✦</span>
-        <div>
-          <h3>Больше воспоминаний</h3>
-          <p>Чтобы впереди было ещё столько всего прекрасного.</p>
-        </div>
-      </article>
-    </section>
-
-    <section class="finale">
-      <div class="final-star reveal" data-effect="zoom">✦</div>
-      <p class="handwritten reveal" data-effect="fade">С любовью, для тебя.</p>
-      <h2 class="reveal" data-effect="up">Я тебя <em>люблю.</em></h2>
-      <span class="eyebrow">С НОВЫМ 2027 ГОДОМ</span>
-    </section>
-
-  </main>
-
-  <!-- Управление музыкой -->
-  <button id="musicButton" class="music-btn" type="button"
-          aria-label="Включить музыку" aria-pressed="false" hidden>
-    <span class="equalizer">
-      <i></i><i></i><i></i><i></i>
-    </span>
-  </button>
-
-  <!-- Открытка -->
-  <div id="letterModal" class="modal" hidden>
-    <div class="letter-paper" role="dialog" aria-modal="true"
-         aria-labelledby="letterTitle">
-      <button id="closeLetter" class="close-letter"
-              type="button" aria-label="Закрыть письмо">×</button>
-
-      <span class="letter-date">31 декабря 2026</span>
-      <h2 id="letterTitle">Моя любимая,</h2>
-
-      <div class="letter-text">
-        <p>Я хотел сделать для тебя что-то особенное.
-        Не просто поздравление, а маленькое место, в котором
-        останется наша история.</p>
-
-        <p>Спасибо тебе за тепло, за улыбки, за разговоры
-        и за все моменты, когда рядом с тобой мне было
-        по-настоящему хорошо.</p>
-
-        <p>Я хочу, чтобы в новом году у нас было ещё больше
-        счастливых дней, долгих объятий и воспоминаний,
-        которые мы будем бережно хранить.</p>
-
-        <p>С Новым годом, моя родная.
-        Я очень тебя люблю.</p>
-      </div>
-
-      <div class="letter-sign">Твой ♡</div>
-    </div>
+<section class="scene active" id="intro">
+  <div class="content">
+    <div id="treeSpace"></div>
+    <div class="kicker">31 декабря · 2026</div>
+    <h1>Для тебя</h1>
+    <p class="hand">Моё новогоднее чудо</p>
+    <button class="gold-button" id="start">
+      Запустить волшебство ✦
+    </button>
   </div>
+</section>
 
+<section class="scene">
+  <div class="content">
+    <div class="kicker enter">С любовью</div>
+    <div class="year delay">2027</div>
+    <h2 class="enter">С Новым годом,<span class="hand">любимая!</span></h2>
+    <p class="delay">Пусть этот год будет наполнен нашими улыбками, встречами и счастьем.</p>
+  </div>
+</section>
+
+<section class="scene">
+  <div class="content">
+    <div class="kicker enter">Наша история</div>
+    <h2 class="enter">Мы <span class="hand">с тобой</span></h2>
+    <div class="photo">
+      <img src="photos/together.jpg" alt="Мы вместе">
+    </div>
+    <p class="delay">Из всех чудес этого мира самое прекрасное для меня — быть рядом с тобой.</p>
+  </div>
+</section>
+
+<section class="scene">
+  <div class="content">
+    <div class="kicker enter">Любимый кадр · 01</div>
+    <h2 class="enter">Такая <span class="hand">красивая</span></h2>
+    <div class="photo alt">
+      <img src="photos/her1.jpg" alt="Любимый кадр 1">
+    </div>
+    <p class="delay">Я могу бесконечно любоваться тобой.</p>
+  </div>
+</section>
+
+<section class="scene">
+  <div class="content">
+    <div class="kicker enter">Любимый кадр · 02</div>
+    <h2 class="enter">Такая <span class="hand">родная</span></h2>
+    <div class="photo">
+      <img src="photos/her2.jpg" alt="Любимый кадр 2">
+    </div>
+    <p class="delay">С тобой даже самые обычные дни становятся особенными.</p>
+  </div>
+</section>
+
+<section class="scene">
+  <div class="content">
+    <div class="kicker enter">Любимый кадр · 03</div>
+    <h2 class="enter">Моя <span class="hand">любимая</span></h2>
+    <div class="photo alt">
+      <img src="photos/her3.jpg" alt="Любимый кадр 3">
+    </div>
+    <p class="delay">Спасибо, что ты есть в моей жизни.</p>
+  </div>
+</section>
+
+<section class="scene">
+  <div class="content">
+    <div class="kicker enter">Новогодняя атмосфера</div>
+    <h2 class="enter">Огни <span class="hand">праздника</span></h2>
+    <div class="photo">
+      <img src="photos/tree1.jpg" alt="Новогодняя ёлка">
+    </div>
+    <p class="delay">Пусть в новом году будет больше таких тёплых вечеров.</p>
+  </div>
+</section>
+
+<section class="scene">
+  <div class="content">
+    <div class="kicker enter">Новогоднее чудо</div>
+    <h2 class="enter">Пусть сбудутся <span class="hand">мечты</span></h2>
+    <div class="photo alt">
+      <img src="photos/tree2.jpg" alt="Огни ёлки">
+    </div>
+    <p class="delay">И пусть каждый новый год мы встречаем с теплом в сердце.</p>
+  </div>
+</section>
+
+<section class="scene" id="last">
+  <div class="content">
+    <div class="kicker enter">С Новым 2027 годом</div>
+    <h1 class="enter">Я тебя <span class="hand">люблю</span></h1>
+    <p class="delay">Больше встреч. Больше объятий. Больше наших счастливых моментов. И ещё много прекрасных глав впереди.</p>
+    <button class="gold-button" id="replay">↻ Сначала</button>
+  </div>
+</section>
+
+</main>
+
+<div id="progress"></div>
+<button id="music" aria-label="Музыка">♫</button>
+<button id="auto" hidden>▶ Авто</button>
+
+<nav id="nav" hidden>
+  <button class="nav-btn" id="prev" aria-label="Назад">‹</button>
+  <div id="dots"></div>
+  <button class="nav-btn" id="next" aria-label="Далее">›</button>
+</nav>
+
+<script>
+(() => {
+"use strict";
+
+const $=id=>document.getElementById(id);
+const scenes=[...document.querySelectorAll(".scene")];
+const canvas=$("world");
+const ctx=canvas.getContext("2d");
+const audio=$("audio");
+
+let W=0,H=0,D=1;
+let current=0,auto=false,autoTimer;
+let stars=[],snow=[],tree=[],fire=[];
+let last=0,time=0;
+let touchX=0,touchY=0;
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const rand=(a,b)=>a+Math.random()*(b-a);
+const PI=Math.PI,TAU=PI*2;
+const palette=["#ffb34e","#ffe3a1","#ff7632","#fff2c7"];
+
+function resize(){
+  W=innerWidth;H=innerHeight;
+  D=Math.min(devicePixelRatio||1,2);
+  canvas.width=Math.round(W*D);
+  canvas.height=Math.round(H*D);
+  ctx.setTransform(D,0,0,D,0,0);
+
+  stars=Array.from({length:65},()=>({
+    x:rand(0,W),y:rand(0,H),
+    r:rand(.4,1.7),phase:rand(0,TAU)
+  }));
+
+  snow=Array.from({length:95},()=>({
+    x:rand(0,W),y:rand(0,H),
+    r:rand(.6,2.7),v:rand(12,48),
+    phase:rand(0,TAU)
+  }));
+
+  tree=Array.from({length:2100},()=>{
+    const h=Math.pow(Math.random(),.78);
+    const a=rand(0,TAU);
+    const radius=h*(.55+.45*Math.sqrt(Math.random()));
+    return {
+      h,a,radius,
+      size:rand(.55,1.65),
+      phase:rand(0,TAU),
+      color:Math.random()<.17?"#ffbb64":
+        Math.random()<.5?"#69db91":"#2a9e65"
+    };
+  });
+}
+function dot(x,y,r,color,alpha=1){
+  ctx.globalAlpha=Math.max(0,Math.min(1,alpha));
+  ctx.fillStyle=color;
+  ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill();
+  ctx.globalAlpha=1;
+}
+function glow(x,y,r,color){
+  const g=ctx.createRadialGradient(x,y,0,x,y,r);
+  g.addColorStop(0,color);
+  g.addColorStop(1,"transparent");
+  ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2);
+}
+
+/* Объёмная ёлка: проекция конуса и вращающаяся спираль */
+function drawTree(){
+  const rect=$("treeSpace").getBoundingClientRect();
+  const cx=W/2,top=rect.top+rect.height*.12;
+  const height=rect.height*.82;
+  const radius=Math.min(W*.32,height*.52);
+  const rot=time*.32;
+
+  glow(cx,top+height*.55,height*.65,"#35b66b24");
+
+  tree.forEach(p=>{
+    const a=p.a+rot;
+    const r=radius*p.radius;
+    const x=cx+Math.cos(a)*r;
+    const z=Math.sin(a);
+    const y=top+p.h*height+z*r*.19;
+    const alpha=(.45+.35*(z+1)/2)*
+      (.75+.25*Math.sin(time*2+p.phase));
+    dot(x,y,p.size*(.8+.2*z),p.color,alpha);
+  });
+
+  for(let i=0;i<145;i++){
+    const u=i/144;
+    const a=u*TAU*4+rot;
+    const r=radius*u;
+    const x=cx+Math.cos(a)*r;
+    const y=top+u*height+Math.sin(a)*r*.19;
+    if(Math.sin(a)<-.3)continue;
+    const alpha=.55+.45*Math.sin(time*2+i*.6)**2;
+    dot(x,y,2.1,"#ffcc7c",alpha);
+    if(i%5===0)glow(x,y,9,"#ff9b4b88");
+  }
+
+  /* Пятиконечная звезда */
+  const sy=top-8,s=14+height*.018;
+  glow(cx,sy,s*3,"#ffc25a88");
+  ctx.beginPath();
+  for(let i=0;i<10;i++){
+    const a=-PI/2+i*PI/5;
+    const r=i%2?s*.43:s;
+    const x=cx+Math.cos(a)*r,y=sy+Math.sin(a)*r;
+    if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+  }
+  ctx.closePath();ctx.fillStyle="#ffe2a0";ctx.fill();
+}
+
+/* Фейерверк с гравитацией, сопротивлением и затуханием */
+function burst(x,y,n=85){
+  if(reduced)return;
+  const color=palette[Math.floor(rand(0,palette.length))];
+  for(let i=0;i<n;i++){
+    const a=rand(0,TAU),v=rand(65,250);
+    const life=rand(.9,2.1);
+    fire.push({
+      x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,
+      life,max:life,r:rand(1,2.8),color
+    });
+  }
+}
+function celebrate(){
+  burst(W*.22,H*.23);
+  burst(W*.78,H*.3);
+  setTimeout(()=>burst(W*.5,H*.18,110),350);
+}
+function draw(t){
+  const dt=last?Math.min((t-last)/1000,.05):0;
+  last=t;
+  if(!reduced)time+=dt;
+  ctx.clearRect(0,0,W,H);
+
+  stars.forEach(s=>{
+    dot(s.x,s.y,s.r,"#ffe2a4",
+      .35+.3*Math.sin(time*1.7+s.phase));
+  });
+
+  if(current===0)drawTree();
+
+  snow.forEach(s=>{
+    if(!reduced){
+      s.y+=s.v*dt;
+      s.x+=Math.sin(time*.8+s.phase)*dt*10;
+      if(s.y>H+4){s.y=-4;s.x=rand(0,W)}
+      if(s.x< -5)s.x=W+4;
+      if(s.x>W+5)s.x=-4;
+    }
+    dot(s.x,s.y,s.r,"#fff3dc",.65);
+  });
+
+  fire=fire.filter(p=>p.life>0);
+  fire.forEach(p=>{
+    const x=p.x,y=p.y;
+    p.life-=dt;
+    p.vx*=Math.exp(-1.3*dt);
+    p.vy=p.vy*Math.exp(-1.3*dt)+75*dt;
+    p.x+=p.vx*dt;p.y+=p.vy*dt;
+    ctx.globalAlpha=Math.max(0,p.life/p.max);
+    ctx.strokeStyle=p.color;ctx.lineWidth=p.r;
+    ctx.beginPath();ctx.moveTo(x,y);
+    ctx.lineTo(p.x,p.y);ctx.stroke();
+    ctx.globalAlpha=1;
+    dot(p.x,p.y,p.r,p.color,Math.max(0,p.life/p.max));
+  });
+  requestAnimationFrame(draw);
+}
+
+const dots=scenes.map(()=>{
+  const el=document.createElement("i");
+  el.className="dot";$("dots").appendChild(el);return el;
+});
+
+function flash(){
+  if(reduced)return;
+  const f=$("flash");
+  f.classList.remove("go");
+  void f.offsetWidth;
+  f.classList.add("go");
+}
+function schedule(){
+  clearTimeout(autoTimer);
+  if(auto&&current>0&&current<scenes.length-1){
+    autoTimer=setTimeout(()=>go(current+1),6500);
+  }
+}
+function go(n){
+  if(n<0||n>=scenes.length)return;
+  scenes[current].classList.remove("active");
+  current=n;
+  scenes[current].classList.add("active");
+
+  dots.forEach((d,i)=>d.classList.toggle("on",i===current));
+  $("progress").style.width=(current/(scenes.length-1)*100)+"%";
+  $("nav").hidden=current===0;
+  $("auto").hidden=current===0;
+  $("prev").disabled=current<=1;
+  $("next").hidden=current===scenes.length-1;
+  flash();
+
+  if(current===1||current===scenes.length-1)celebrate();
+  if(current===0){
+    auto=false;
+    $("auto").textContent="▶ Авто";
+  }
+  schedule();
+}
+
+function play(){
+  audio.play().catch(()=>{});
+}
+function musicState(){
+  $("music").textContent=audio.paused?"♫":"♫";
+  $("music").style.opacity=audio.paused?".65":"1";
+  $("music").setAttribute("aria-label",
+    audio.paused?"Включить музыку":"Выключить музыку");
+}
+audio.addEventListener("play",musicState);
+audio.addEventListener("pause",musicState);
+audio.addEventListener("error",musicState);
+
+$("start").onclick=()=>{play();go(1)};
+$("music").onclick=()=>audio.paused?play():audio.pause();
+$("next").onclick=()=>go(current+1);
+$("prev").onclick=()=>go(Math.max(1,current-1));
+$("replay").onclick=()=>go(0);
+
+$("auto").onclick=()=>{
+  auto=!auto;
+  $("auto").textContent=auto?"Ⅱ Пауза":"▶ Авто";
+  if(auto&&current===scenes.length-1)go(1);
+  schedule();
+};
+
+document.addEventListener("touchstart",e=>{
+  touchX=e.changedTouches[0].clientX;
+  touchY=e.changedTouches[0].clientY;
+},{passive:true});
+
+document.addEventListener("touchend",e=>{
+  if(current===0)return;
+  const dx=e.changedTouches[0].clientX-touchX;
+  const dy=e.changedTouches[0].clientY-touchY;
+  if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.4){
+    go(Math.max(1,current+(dx<0?1:-1)));
+  }
+},{passive:true});
+
+document.addEventListener("keydown",e=>{
+  if(current===0)return;
+  if(e.key==="ArrowRight")go(current+1);
+  if(e.key==="ArrowLeft")go(Math.max(1,current-1));
+});
+
+document.addEventListener("visibilitychange",()=>{
+  last=0;
+  if(document.hidden)clearTimeout(autoTimer);
+  else schedule();
+});
+
+window.addEventListener("resize",resize);
+resize();
+musicState();
+requestAnimationFrame(draw);
+})();
+</script>
 </body>
 </html>
