@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#071b16">
+<title>Для тебя — Новый год 2027</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&display=swap');
+:root{--ink:#f7f0df;--muted:#c9c1ae;--gold:#eab96b;--orange:#d9783e;--green:#0c3428;--deep:#061510;--line:rgba(255,239,205,.18);--serif:'Cormorant Garamond',Georgia,serif;--sans:'Manrope',Arial,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--deep);color:var(--ink);font-family:var(--sans);-webkit-tap-highlight-color:transparent}
+body{min-height:100dvh}button{font:inherit;color:inherit;border:0;cursor:pointer}
+#grain{position:fixed;inset:0;z-index:20;pointer-events:none;opacity:.075;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
+#ambient{position:fixed;inset:-20%;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 18% 18%,rgba(27,105,73,.42),transparent 42%),radial-gradient(ellipse at 85% 80%,rgba(191,103,43,.22),transparent 40%),linear-gradient(135deg,#061510,#102b22 55%,#090f0d);transition:background 1.2s ease}
+#stars,#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+#app{position:relative;z-index:2;width:100%;height:100dvh;overflow:hidden}
+.scene{position:absolute;inset:0;display:grid;place-items:center;padding:clamp(22px,5vw,70px) 22px calc(28px + env(safe-area-inset-bottom));opacity:0;visibility:hidden;transform:scale(1.035);transition:opacity .85s ease,transform 1.15s cubic-bezier(.2,.7,.15,1),visibility .85s;overflow:hidden}
+.scene.active{opacity:1;visibility:visible;transform:scale(1)}
+.scene.out-left{transform:translateX(-7%) scale(.98);opacity:0}.scene.out-right{transform:translateX(7%) scale(.98);opacity:0}
+.scene:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 35%,rgba(0,0,0,.32) 100%)}
+.content{position:relative;z-index:2;width:min(100%,850px);text-align:center}
+.eyebrow{font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:20px}
+h1,h2,.serif{font-family:var(--serif);font-weight:500;line-height:.98;letter-spacing:-.025em}
+h1{font-size:clamp(54px,12vw,116px);margin:0 0 22px}h2{font-size:clamp(42px,9vw,82px);margin:0 0 18px}
+p{font-size:clamp(14px,2.4vw,18px);line-height:1.75;color:var(--muted);font-weight:300;margin:0 auto;max-width:570px}
+.gold{color:var(--gold)}.orange{color:#f0a15e}
+.rule{width:54px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:25px auto}
+.actions{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:30px}
+.btn{padding:14px 23px;border-radius:999px;background:linear-gradient(120deg,#e8b76a,#bd6a39);color:#1a1b13;font-weight:800;font-size:12px;letter-spacing:.04em;box-shadow:0 8px 30px #0005;transition:transform .25s,filter .25s}
+.btn:active{transform:scale(.96)}.btn.ghost{background:rgba(255,255,255,.07);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.hint{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#b5aa94;margin-top:22px}
+.topline{position:absolute;top:calc(16px + env(safe-area-inset-top));left:22px;right:22px;display:flex;justify-content:space-between;align-items:center;z-index:5;font-size:10px;letter-spacing:.18em;color:#d4c7ad;text-transform:uppercase}
+.progress{width:90px;height:2px;background:#ffffff25;border-radius:9px;overflow:hidden}.progress i{display:block;height:100%;background:var(--gold);width:0;transition:width .5s}
+.photo{position:relative;border-radius:3px;overflow:hidden;box-shadow:0 25px 80px #0008;border:1px solid #ffffff25;background:#183329}
+.photo img{width:100%;height:100%;display:block;object-fit:cover}
+.photo:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#07171155,transparent 45%)}
+.photo-label{position:absolute;z-index:1;bottom:14px;left:15px;font-family:var(--serif);font-size:22px;color:#fff}
+.photo-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:min(100%,570px);margin:25px auto 0;align-items:center}
+.photo-grid .photo{height:clamp(140px,30vh,270px)}.photo-grid .photo:first-child{transform:translateY(14px)}.photo-grid .photo:last-child{transform:translateY(-14px)}
+.photo-single{width:min(72vw,330px);height:min(45vh,380px);margin:22px auto 0;transform:rotate(-2deg)}
+.photo-single img{object-position:center}
+.memory-layout{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;text-align:left;max-width:850px;margin:auto}
+.memory-layout .photo{height:min(58vh,470px)}.memory-layout p{margin:0}
+.big-number{font-family:var(--serif);font-size:clamp(80px,18vw,170px);line-height:.8;color:#f0c37a;text-shadow:0 12px 50px #e58b3d33}
+.orbit{position:absolute;width:min(75vw,440px);aspect-ratio:1;border:1px solid #e8ba6a2b;border-radius:50%;animation:spin 30s linear infinite}
+.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid #e8ba6a22;border-radius:50%;inset:12%}.orbit:after{inset:26%}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tree-wrap{position:relative;width:min(74vw,390px);height:min(64vh,560px);margin:0 auto}
+#tree{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 20px 30px #0008)}
+.tree-star{animation:twinkle 2s ease-in-out infinite alternate;transform-origin:center}
+@keyframes twinkle{to{filter:drop-shadow(0 0 18px #ffcf75);opacity:.7}}
+.float{animation:float 5s ease-in-out infinite}@keyframes float{50%{transform:translateY(-12px)}}
+.gift-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:min(100%,650px);margin:28px auto 0}
+.gift{min-height:145px;border:1px solid #ffffff25;border-radius:16px;background:linear-gradient(145deg,#ffffff12,#ffffff04);backdrop-filter:blur(8px);padding:17px 9px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;transition:transform .3s,border-color .3s,background .3s}
+.gift:active{transform:scale(.94)}.gift.opened{border-color:#e9bb70;background:linear-gradient(145deg,#d58b4633,#ffffff08)}
+.gift .emoji{font-size:34px;filter:drop-shadow(0 5px 10px #0005)}.gift strong{font-size:11px;letter-spacing:.05em}.gift small{font-size:9px;color:#b9ad98}
+.modal{position:absolute;inset:0;z-index:10;display:grid;place-items:center;background:#020b08c9;backdrop-filter:blur(12px);opacity:0;visibility:hidden;transition:.4s;padding:25px}
+.modal.show{opacity:1;visibility:visible}.modal-card{width:min(100%,430px);padding:34px 25px;border:1px solid #e8bb704d;border-radius:20px;background:linear-gradient(145deg,#183a2c,#101e18);text-align:center;transform:translateY(20px) scale(.96);transition:.5s cubic-bezier(.2,.8,.2,1)}
+.modal.show .modal-card{transform:translateY(0) scale(1)}.modal-card .emoji{font-size:54px;margin-bottom:15px}.modal-card h3{font:500 38px var(--serif);margin:0 0 12px}.modal-card p{font-size:14px}
+.final-heart{font-size:clamp(85px,20vw,150px);color:#e58a54;filter:drop-shadow(0 0 35px #d9773e66);animation:heartbeat 1.5s infinite}
+@keyframes heartbeat{0%,100%{transform:scale(1)}14%{transform:scale(1.12)}28%{transform:scale(1)}42%{transform:scale(1.08)}}
+.spark{position:absolute;pointer-events:none;font-size:20px;animation:sparkle 1.5s ease-out forwards}
+@keyframes sparkle{0%{opacity:0;transform:translate(0,0) scale(.4)}20%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1.3)}}
+.nav{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;z-index:6;display:flex;justify-content:center;align-items:center;gap:18px}
+.nav button{width:42px;height:42px;border-radius:50%;border:1px solid #ffffff2b;background:#ffffff0b;color:var(--ink);font-size:17px}
+.nav .counter{font-size:10px;letter-spacing:.15em;color:#b9ad98;min-width:42px;text-align:center}
+.sound{position:absolute;top:calc(12px + env(safe-area-inset-top));right:22px;z-index:7;border:1px solid #ffffff2b;background:#ffffff0b;border-radius:30px;padding:8px 12px;font-size:10px;color:var(--ink)}
+#giftHint{font-size:11px;color:#d6c6a9;margin-top:13px}
+@media(max-width:600px){
+ .scene{padding-left:20px;padding-right:20px;padding-bottom:calc(75px + env(safe-area-inset-bottom))}
+ .memory-layout{grid-template-columns:1fr;gap:15px;text-align:center}.memory-layout .photo{height:28vh;width:min(70vw,260px);margin:auto}.memory-layout p{font-size:14px}
+ .gift-grid{gap:8px}.gift{min-height:125px;padding:12px 5px}.gift .emoji{font-size:29px}.gift strong{font-size:10px}
+ .topline{left:18px;right:18px}.progress{width:65px}
+ .photo-grid{gap:9px}.photo-grid .photo{height:24vh}
+}
+@media(max-height:650px){.eyebrow{margin-bottom:10px}.rule{margin:14px auto}.actions{margin-top:18px}.gift{min-height:105px}.photo-grid .photo{height:21vh}}
+</style>
+</head>
+<body>
+<div id="ambient"></div><canvas id="stars"></canvas><canvas id="snow"></canvas><div id="grain"></div>
+<div id="app">
+ <div class="topline"><span>✦ Для самого дорогого человека</span><span class="progress"><i id="progress"></i></span></div>
+ <button class="sound" id="soundBtn">♫ Включить музыку</button>
+ <section class="scene active" data-theme="forest">
+  <div class="orbit"></div><div class="content">
+   <div class="eyebrow">31 декабря · 2026 → 2027</div>
+   <h1>Есть кое-что<br><span class="gold">для тебя</span></h1>
+   <p>Необычный маленький мир, который я приготовил только для тебя. Здесь не нужны спешка и слова «надо» — просто побудь со мной.</p>
+   <div class="rule"></div><div class="actions"><button class="btn next">Открыть нашу историю ✦</button></div>
+   <div class="hint">Лучше смотреть со звуком · листай кнопкой</div>
+  </div>
+ </section>
+ <section class="scene" data-theme="amber">
+  <div class="content">
+   <div class="eyebrow">Глава первая · самое главное</div>
+   <h2>Мой любимый<br><span class="orange">человек</span></h2>
+   <p>Из всех случайностей, которые могли случиться, я особенно благодарен той, что однажды привела меня к тебе. Ты — моё самое тёплое совпадение.</p>
+   <div class="photo-single photo"><img src="alina.jpg" alt="Ты" onerror="this.style.opacity='.15'"><span class="photo-label">Та самая улыбка</span></div>
+   <div class="actions"><button class="btn next">Дальше →</button></div>
+  </div>
+ </section>
+ <section class="scene" data-theme="night">
+  <div class="content">
+   <div class="eyebrow">Глава вторая · наши моменты</div>
+   <h2>Маленькие кадры.<br><span class="gold">Большое счастье.</span></h2>
+   <p>Некоторые моменты хочется поставить на паузу. Не потому, что дальше будет хуже, а потому, что в них уже есть всё нужное.</p>
+   <div class="photo-grid">
+    <div class="photo"><img src="us.jpg" alt="Мы вместе"><span class="photo-label">Мы</span></div>
+    <div class="photo"><img src="us2.jpg" alt="Наш момент"><span class="photo-label">И снова мы</span></div>
+   </div>
+   <div class="actions"><button class="btn next">Ещё один момент →</button></div>
+  </div>
+ </section>
+ <section class="scene" data-theme="green">
+  <div class="content">
+   <div class="eyebrow">Глава третья · ты</div>
+   <h2>В тебе столько<br><span class="orange">красивого</span></h2>
+   <div class="photo-grid">
+    <div class="photo"><img src="alina2.jpg" alt="Твоя фотография"><span class="photo-label">Нежность</span></div>
+    <div class="photo"><img src="alina3.jpg" alt="Твоя фотография"><span class="photo-label">Магия</span></div>
+   </div>
+   <div class="rule"></div><p>Твоя улыбка, твой характер, твои привычки и даже маленькие странности. Мне нравится не какая-то идеальная версия тебя, а именно ты.</p>
+   <div class="actions"><button class="btn next">Продолжить ✦</button></div>
+  </div>
+ </section>
+ <section class="scene" data-theme="copper">
+  <div class="content">
+   <div class="eyebrow">Глава четвёртая · спасибо</div>
+   <div class="big-number">365</div>
+   <h2 style="margin-top:18px">новых поводов<br><span class="gold">быть счастливыми</span></h2>
+   <p>Пусть в новом году будет больше спокойных вечеров, долгих объятий, спонтанных приключений и моментов, когда мы смеёмся до слёз.</p>
+   <div class="actions"><button class="btn next">Загадаем желание →</button></div>
+  </div>
+ </section>
+ <section class="scene" data-theme="winter">
+  <div class="content">
+   <div class="eyebrow">Самое время загадать желание</div>
+   <h2>Пусть этот год<br><span class="gold">будет нашим</span></h2>
+   <div class="tree-wrap float">
+    <svg id="tree" viewBox="0 0 400 540" role="img" aria-label="Новогодняя ёлка">
+     <defs>
+      <linearGradient id="branch" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2e8053"/><stop offset=".5" stop-color="#145039"/><stop offset="1" stop-color="#082c22"/></linearGradient>
+      <linearGradient id="trunk" x1="0" x2="1"><stop stop-color="#6c3b23"/><stop offset="1" stop-color="#29190f"/></linearGradient>
+      <radialGradient id="bauble"><stop stop-color="#fff0b0"/><stop offset=".35" stop-color="#eab75d"/><stop offset="1" stop-color="#a94f2d"/></radialGradient>
+     </defs>
+     <path d="M183 455h34v58h-34z" fill="url(#trunk)"/>
+     <g fill="url(#branch)" stroke="#397b50" stroke-width="2">
+      <path d="M200 45 169 111 183 103 145 161 164 151 119 219 153 204 91 286 146 263 62 352 157 320 30 417 200 383 370 417 243 320 338 352 254 263 309 286 247 204 281 219 236 151 255 161 217 103 231 111z"/>
+      <path d="M200 87 181 145 193 139 161 193 181 182 133 246 167 231 106 301 162 279 72 366 200 338 328 366 238 279 294 301 233 231 267 246 219 182 239 193 207 139 219 145z" opacity=".8"/>
+      <path d="M200 145 176 202 190 194 151 253 181 239 118 308 169 290 86 372 200 349 314 372 231 290 282 308 219 239 249 253 210 194 224 202z" opacity=".9"/>
+     </g>
+     <g fill="none" stroke="#f4c66e" stroke-width="3" opacity=".85">
+      <path d="M177 133 Q240 160 163 212 T174 291 T145 367"/>
+      <path d="M220 174 Q151 205 232 255 T215 333 T260 383"/>
+     </g>
+     <g fill="url(#bauble)" stroke="#ffe8a6" stroke-width="1">
+      <circle cx="200" cy="155" r="7"/><circle cx="162" cy="224" r="8"/><circle cx="244" cy="251" r="7"/><circle cx="123" cy="314" r="9"/><circle cx="282" cy="319" r="9"/><circle cx="190" cy="350" r="8"/><circle cx="220" cy="291" r="6"/><circle cx="170" cy="290" r="5"/>
+     </g>
+     <path class="tree-star" d="m200 8 9 23 25 1-19 16 7 24-22-14-22 14 7-24-19-16 25-1z" fill="#ffd879" stroke="#fff1ba" stroke-width="2"/>
+     <g fill="#fff5c9"><circle cx="200" cy="104" r="3"/><circle cx="143" cy="267" r="3"/><circle cx="260" cy="212" r="3"/><circle cx="205" cy="315" r="3"/><circle cx="305" cy="350" r="3"/></g>
+    </svg>
+   </div>
+   <p>Пусть всё хорошее, о чём мы мечтаем, обязательно найдёт дорогу к нам.</p>
+   <div class="actions"><button class="btn next">А теперь подарки 🎁</button></div>
+  </div>
+ </section>
+ <section class="scene" data-theme="gift">
+  <div class="content">
+   <div class="eyebrow">Маленькие подарки без повода</div>
+   <h2>Выбирай,<br><span class="gold">что открыть</span></h2>
+   <p>Каждый подарок — это маленькое обещание от меня. Нажимай на них по одному.</p>
+   <div class="gift-grid">
+    <button class="gift" data-gift="hug"><span class="emoji">🫂</span><strong>Объятие</strong><small>Открыть подарок</small></button>
+    <button class="gift" data-gift="kiss"><span class="emoji">💋</span><strong>Поцелуй</strong><small>Открыть подарок</small></button>
+    <button class="gift" data-gift="blanket"><span class="emoji">🧣</span><strong>Тёплый плед</strong><small>Открыть подарок</small></button>
+    <button class="gift" data-gift="tea"><span class="emoji">☕</span><strong>Чайный вечер</strong><small>Открыть подарок</small></button>
+    <button class="gift" data-gift="mandarin"><span class="emoji">🍊</span><strong>Мандаринка</strong><small>Открыть подарок</small></button>
+    <button class="gift" data-gift="wish"><span class="emoji">✨</span><strong>Желание</strong><small>Открыть подарок</small></button>
+   </div>
+   <div id="giftHint">Открыто подарков: 0 из 6</div>
+  </div>
+ </section>
+ <section class="scene" data-theme="dawn">
+  <div class="content">
+   <div class="eyebrow">И последнее, но самое важное</div>
+   <div class="final-heart">♥</div>
+   <h2>С Новым годом,<br><span class="gold">моя радость.</span></h2>
+   <p>Я не знаю, каким будет каждый день впереди. Но знаю, что хочу встречать их рядом с тобой. Спасибо, что ты есть. Я очень тебя люблю.</p>
+   <div class="rule"></div><div class="actions"><button class="btn" id="restart">Обнять ещё раз ↻</button></div>
+   <div class="hint">2027 · наша маленькая вечность</div>
+  </div>
+ </section>
+ <div class="nav"><button id="prev" aria-label="Назад">←</button><span class="counter" id="counter">01 / 09</span><button id="next" aria-label="Вперёд">→</button></div>
+ <div class="modal" id="modal"><div class="modal-card"><div class="emoji" id="modalEmoji">🫂</div><h3 id="modalTitle">Объятие</h3><p id="modalText"></p><div class="actions"><button class="btn" id="closeModal">Забрать подарок ♥</button></div></div></div>
+</div>
+<audio id="music" src="music.mp3" preload="none" loop></audio>
+<script>
+(()=>{
+ const scenes=[...document.querySelectorAll('.scene')],ambient=document.getElementById('ambient'),progress=document.getElementById('progress'),counter=document.getElementById('counter');
+ let current=0,opened=new Set(),musicOn=false;
+ const themes={
+  forest:'radial-gradient(ellipse at 18% 18%,rgba(27,105,73,.42),transparent 42%),radial-gradient(ellipse at 85% 80%,rgba(191,103,43,.22),transparent 40%),linear-gradient(135deg,#061510,#102b22 55%,#090f0d)',
+  amber:'radial-gradient(ellipse at 75% 15%,#8d4b273b,transparent 42%),radial-gradient(ellipse at 20% 85%,#b77a3538,transparent 45%),linear-gradient(135deg,#1d1710,#422719 55%,#101812)',
+  night:'radial-gradient(ellipse at 50% 20%,#284b5544,transparent 48%),radial-gradient(ellipse at 90% 90%,#a55b2a25,transparent 40%),linear-gradient(135deg,#07131a,#122a2a 55%,#080f13)',
+  green:'radial-gradient(ellipse at 10% 20%,#327d4d55,transparent 45%),radial-gradient(ellipse at 90% 80%,#ba6b3528,transparent 45%),linear-gradient(135deg,#071c15,#17432f 55%,#0b1711)',
+  copper:'radial-gradient(ellipse at 80% 10%,#c47b3d4a,transparent 42%),radial-gradient(ellipse at 20% 90%,#7c3d2c44,transparent 45%),linear-gradient(135deg,#1d120f,#42271c 55%,#111713)',
+  winter:'radial-gradient(ellipse at 50% 20%,#d19c4b26,transparent 45%),radial-gradient(ellipse at 20% 90%,#1d805044,transparent 45%),linear-gradient(135deg,#061a16,#102b23 60%,#080f0d)',
+  gift:'radial-gradient(ellipse at 20% 10%,#c27b3e40,transparent 40%),radial-gradient(ellipse at 90% 90%,#26724c50,transparent 45%),linear-gradient(135deg,#101912,#2d2919 55%,#0a1711)',
+  dawn:'radial-gradient(ellipse at 50% 15%,#b96d3c44,transparent 45%),radial-gradient(ellipse at 15% 90%,#1e754c44,transparent 45%),linear-gradient(135deg,#1b1712,#38241c 55%,#081711)'
+ };
+ function show(n,dir=1){
+  n=Math.max(0,Math.min(scenes.length-1,n));if(n===current)return;
+  scenes[current].classList.remove('active');scenes[current].classList.add(dir>0?'out-left':'out-right');
+  const old=current;current=n;
+  scenes.forEach((s,i)=>{if(i!==old)s.classList.remove('out-left','out-right')});
+  scenes[current].classList.add('active');
+  ambient.style.background=themes[scenes[current].dataset.theme]||themes.forest;
+  progress.style.width=((current+1)/scenes.length*100)+'%';
+  counter.textContent=String(current+1).padStart(2,'0')+' / '+String(scenes.length).padStart(2,'0');
+  if(current===6)burst(18);
+ }
+ function next(){show(current+1,1)}function prev(){show(current-1,-1)}
+ document.querySelectorAll('.next').forEach(b=>b.addEventListener('click',next));
+ document.getElementById('next').addEventListener('click',next);document.getElementById('prev').addEventListener('click',prev);
+ document.getElementById('restart').addEventListener('click',()=>show(0,-1));
+ document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();next()}if(e.key==='ArrowLeft')prev();if(e.key==='Escape')closeGift()});
+ let sx=0,sy=0;document.addEventListener('touchstart',e=>{sx=e.changedTouches[0].clientX;sy=e.changedTouches[0].clientY},{passive:true});
+ document.addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.3){dx<0?next():prev()}},{passive:true});
+ const audio=document.getElementById('music'),soundBtn=document.getElementById('soundBtn');
+ soundBtn.addEventListener('click',async()=>{try{if(!musicOn){await audio.play();musicOn=true;soundBtn.textContent='♫ Музыка включена'}else{audio.pause();musicOn=false;soundBtn.textContent='♫ Включить музыку'}}catch(e){soundBtn.textContent='♫ Файл music.mp3 не найден'}});
+ const gifts={
+  hug:['🫂','Самое крепкое объятие','Представь, что я сейчас крепко-крепко обнимаю тебя и никуда не отпускаю. Можно молчать, можно улыбаться — просто побудь в моих руках.'],
+  kiss:['💋','Много-много поцелуев','Один в лобик, один в носик, один в щёчку… и ещё миллион просто потому, что ты моя любимая.'],
+  blanket:['🧣','Тёплый плед','Официальный сертификат на уютный вечер: укутаться, прижаться ко мне и забыть обо всех заботах.'],
+  tea:['☕','Вечер только для нас','Чай, вкусняшки, любимый фильм и ты рядом. Никаких планов — только наш маленький уютный мир.'],
+  mandarin:['🍊','Сладкая мандаринка','Пусть новый год будет таким же ярким и сладким. А если попадётся кислая — я поделюсь своей.'],
+  wish:['✨','Твоё желание','Пусть у тебя получится всё, о чём ты тихонько мечтаешь. А я буду рядом, чтобы поддерживать тебя и радоваться каждому твоему шагу.']
+ };
+ const modal=document.getElementById('modal');
+ function closeGift(){modal.classList.remove('show')}
+ document.getElementById('closeModal').addEventListener('click',closeGift);
+ modal.addEventListener('click',e=>{if(e.target===modal)closeGift()});
+ document.querySelectorAll('.gift').forEach(btn=>btn.addEventListener('click',()=>{
+  const key=btn.dataset.gift,[emoji,title,copy]=gifts[key];opened.add(key);btn.classList.add('opened');btn.querySelector('small').textContent='Уже твоё ♥';
+  document.getElementById('modalEmoji').textContent=emoji;document.getElementById('modalTitle').textContent=title;document.getElementById('modalText').textContent=copy;
+  document.getElementById('giftHint').textContent=`Открыто подарков: ${opened.size} из 6`;
+  modal.classList.add('show');burst(12);
+ }));
+ // Soft starfield and snowfall, kept lightweight for phones.
+ const starCanvas=document.getElementById('stars'),snowCanvas=document.getElementById('snow'),sctx=starCanvas.getContext('2d'),nctx=snowCanvas.getContext('2d');
+ let w=0,h=0,stars=[],flakes=[];
+ function resize(){w=starCanvas.width=snowCanvas.width=innerWidth;h=starCanvas.height=snowCanvas.height=innerHeight;stars=Array.from({length:Math.min(85,Math.floor(w*h/9000))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.5+.25,a:Math.random()*.6+.15,p:Math.random()*6}));flakes=Array.from({length:Math.min(55,Math.floor(w/7))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2+.5,v:Math.random()*.65+.25,dr:(Math.random()-.5)*.4,a:Math.random()*.55+.2}));}
+ function animate(){sctx.clearRect(0,0,w,h);stars.forEach(s=>{s.p+=.018;sctx.globalAlpha=s.a*(.65+.35*Math.sin(s.p));sctx.fillStyle='#ffe6b4';sctx.beginPath();sctx.arc(s.x,s.y,s.r,0,Math.PI*2);sctx.fill()});nctx.clearRect(0,0,w,h);nctx.fillStyle='#fff5df';flakes.forEach(f=>{f.y+=f.v;f.x+=f.dr;if(f.y>h+5){f.y=-5;f.x=Math.random()*w}if(f.x<0)f.x=w;if(f.x>w)f.x=0;nctx.globalAlpha=f.a;nctx.beginPath();nctx.arc(f.x,f.y,f.r,0,Math.PI*2);nctx.fill()});requestAnimationFrame(animate)}
+ function burst(count){const root=document.getElementById('app');for(let i=0;i<count;i++){const el=document.createElement('span');el.className='spark';el.textContent=['✦','✧','❄','♥'][Math.floor(Math.random()*4)];el.style.left=(35+Math.random()*30)+'%';el.style.top=(35+Math.random()*30)+'%';el.style.setProperty('--x',(Math.random()*220-110)+'px');el.style.setProperty('--y',(Math.random()*-200-30)+'px');root.appendChild(el);setTimeout(()=>el.remove(),1600)}}
+ addEventListener('resize',resize);resize();animate();progress.style.width=(100/scenes.length)+'%';
+})();
+</script>
+</body>
+</html>
