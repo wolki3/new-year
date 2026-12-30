@@ -570,6 +570,14 @@ button:active{ -webkit-tap-highlight-color:transparent }
 #letter .wbody::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
 #letter .lily-build{display:block;max-width:100%;margin-left:auto;margin-right:auto}
 
+
+/* Keep the window title bar fixed while only its content scrolls.
+   This avoids iOS Safari losing sticky controls during transformed Liquid Glass windows. */
+.window{display:flex;flex-direction:column;overflow:hidden!important;min-height:0}
+.window .whead{position:relative!important;top:auto!important;flex:0 0 43px;min-height:43px;z-index:5}
+.window .wbody{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
+@media(max-width:560px){.window .whead{flex-basis:38px;min-height:38px}}
+
 </style>
 </head>
 <body>
