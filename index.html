@@ -565,9 +565,7 @@ button:active{ -webkit-tap-highlight-color:transparent }
 @media(prefers-reduced-motion:reduce){#desktop:after,#desktop .fir,#desktop .hill,#desktop .appicon .ico,#desktop .brand span,#intro .btn{animation:none!important}}
 
 
-/* Letter window: keep native scrolling, remove the broken close control and visible scrollbar. */
-#letter .whead .close{display:none!important}
-#letter .whead{justify-content:flex-start!important}
+/* Letter window: keep native scrolling and hide only the scrollbar visual. */
 #letter .wbody{scrollbar-width:none!important;-ms-overflow-style:none!important}
 #letter .wbody::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
 #letter .lily-build{display:block;max-width:100%;margin-left:auto;margin-right:auto}
@@ -608,7 +606,7 @@ button:active{ -webkit-tap-highlight-color:transparent }
   <figure class="photo" style="--r:2deg"><img src="alina3.jpg" alt="Алина" loading="lazy" decoding="async"><figcaption>моя мандаринка</figcaption></figure>
   <figure class="photo" style="--r:-2deg"><img src="us2.jpg" alt="Наш момент" loading="lazy" decoding="async"><figcaption>хочу ещё таких дней</figcaption></figure>
  </div></div></div>
- <div class="window" id="letter"><div class="whead"><span class="wtitle">✉ letter_for_alina.txt</span><button class="close" onclick="closeWin('letter')" aria-label="Закрыть"></button></div><div class="wbody welcome"><canvas id="lilyBuild" class="lily-build" aria-label="Букет лилий из частиц x и o"></canvas><div class="letter">Моя любимая мандаринка,<br><br>я часто вспоминаю нашу прогулку. Особенно наши объятия — мне тогда так не хотелось отпускать тебя. Я помню, как тепло и спокойно было рядом.<br><br>Мне очень нравится твоя доброта. И мне так приятно, когда ты называешь меня котиком. Я обожаю твою милую улыбку, твои маленькие нежности и то, как ты умеешь делать мой день лучше, даже не замечая этого.<br><br>Я хочу ещё много гулять с тобой, держать тебя за руку, смешить, обнимать и целовать в щёчку. Спасибо тебе за то, что ты есть в моей жизни.<br><br><span class="orange">Крепко-крепко обнимаю. Твой Ярославчик ♡</span></div></div></div>
+ <div class="window" id="letter"><div class="whead"><span class="wtitle">✉ letter_for_alina.txt</span><button class="close" onclick="closeWin('letter')" aria-label="Закрыть"></button></div><div class="wbody welcome"><div class="letter">Моя любимая мандаринка,<br><br>я часто вспоминаю нашу прогулку. Особенно наши объятия — мне тогда так не хотелось отпускать тебя. Я помню, как тепло и спокойно было рядом.<br><br>Мне очень нравится твоя доброта. И мне так приятно, когда ты называешь меня котиком. Я обожаю твою милую улыбку, твои маленькие нежности и то, как ты умеешь делать мой день лучше, даже не замечая этого.<br><br>Я хочу ещё много гулять с тобой, держать тебя за руку, смешить, обнимать и целовать в щёчку. Спасибо тебе за то, что ты есть в моей жизни.<br><br><span class="orange">Крепко-крепко обнимаю. Твой Ярославчик ♡</span></div></div></div>
  <div class="window" id="gifts"><div class="whead"><span class="wtitle">🎁 little_gifts.box</span><button class="close" onclick="closeWin('gifts')" aria-label="Закрыть"></button></div><div class="wbody"><div class="welcome"><h2 style="font-size:42px">Я приготовил сюрпризы ♡</h2><p>Открывай по одному — каждый кейс хранит маленькую частичку моей нежности.</p></div>
   <div class="gift-stage" id="giftStage" data-gift="0">
    <div class="gift-progress" id="giftProgress">ПОДАРОК 1 ИЗ 6 <span>✦ ✦ ✦ ✦ ✦ ✦</span></div>
