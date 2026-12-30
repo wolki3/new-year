@@ -462,10 +462,34 @@ button:active{ -webkit-tap-highlight-color:transparent }
 @media(max-width:560px){.secret-star{right:3%;top:23%;width:46px;height:46px;font-size:29px}.fir{opacity:.34}.desktop-garland{left:8%;right:8%;top:calc(48px + env(safe-area-inset-top))}}
 @media(prefers-reduced-motion:reduce){.desktop-garland i,.secret-star,.secret-star:before,.secret-star:after,#desktop:before{animation:none!important}}
 
+
+/* Foreground snowfall: above scenery, below the interactive windows and text. */
+#fx{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;contain:strict}
+#desktop .sun,#desktop .hill{z-index:0}
+#desktop .fir{z-index:1}
+#desktop .desktop-garland{z-index:2}
+#desktop .icons{z-index:4}
+#desktop .top{z-index:5}
+#desktop .window{z-index:6}
+#desktop .taskbar{z-index:7}
+/* A quiet, tucked-away secret glint: discoverable from the P.S., not shouting. */
+#secretStar{right:4.5%;top:24%;z-index:4;width:24px;height:24px;padding:0;display:grid;place-items:center;
+ font-size:15px;line-height:1;color:#ffe1a5;opacity:.46;transform:scale(.82) rotate(-12deg);
+ text-shadow:0 0 5px #ffd58a,0 0 13px #ef9a59;filter:drop-shadow(0 0 5px #ffc477);
+ animation:secretWhisper 3.8s ease-in-out infinite;animation-delay:1.2s;transition:opacity .25s,filter .25s,scale .25s}
+#secretStar:before{content:"";position:absolute;inset:-7px;border:1px solid rgba(255,215,150,.32);transform:rotate(45deg) scale(.5);opacity:0;animation:secretHalo 3.8s ease-out infinite;animation-delay:1.2s}
+#secretStar:hover,#secretStar:focus-visible{opacity:1;filter:drop-shadow(0 0 12px #ffc477);scale:1.2}
+@keyframes secretWhisper{0%,100%{opacity:.34;transform:scale(.76) rotate(-12deg)}42%{opacity:.95;transform:scale(1.13) rotate(12deg)}58%{opacity:.62;transform:scale(.94) rotate(0)}}
+@keyframes secretHalo{0%,28%{opacity:0;transform:rotate(45deg) scale(.35)}48%{opacity:.55}100%{opacity:0;transform:rotate(135deg) scale(1.65)}}
+.text-heart-wrap{height:clamp(210px,31vh,270px)}
+#heartTextCanvas{width:100%;height:100%;display:block}
+@media(max-width:560px){#secretStar{right:3.5%;top:22%;width:21px;height:21px;font-size:13px}.text-heart-wrap{height:205px}}
+@media(prefers-reduced-motion:reduce){#secretStar,#secretStar:before{animation:none!important}}
+
 </style>
 </head>
 <body>
-<div class="grain"></div><canvas id="fx"></canvas>
+<div class="grain"></div>
 <section class="page on" id="intro">
  <div class="hero">
   <div class="garland" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -481,7 +505,7 @@ button:active{ -webkit-tap-highlight-color:transparent }
  </div>
 </section>
 <section class="page" id="desktop">
- <div class="sun"></div><div class="hill a"></div><div class="hill b"></div><div class="fir fir-left"></div><div class="fir fir-right"></div><div class="fir fir-mid"></div><div class="desktop-garland" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+ <div class="sun"></div><div class="hill a"></div><div class="hill b"></div><div class="fir fir-left"></div><div class="fir fir-right"></div><div class="fir fir-mid"></div><canvas id="fx" aria-hidden="true"></canvas><div class="desktop-garland" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
  <header class="top"><div class="brand">для <span>Алинки</span> ♡</div><div class="clock" id="clock"></div></header>
  <nav class="icons">
   <button class="appicon" onclick="openWin('home')"><span class="ico">🏠</span><span>домик</span></button>
@@ -726,27 +750,41 @@ build();const treeObserver=new ResizeObserver(()=>{build();start=performance.now
   const rect=canvas.getBoundingClientRect();w=Math.max(270,rect.width||320);h=Math.max(240,rect.height||320);dpr=Math.min(window.devicePixelRatio||1,2);
   canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);items=[];
   // Scan the classic heart equation from its two rounded lobes down to its sharp tip.
-  const rows=39;let sequence=0;
+  const rows=47;let sequence=0;
   for(let row=0;row<rows;row++){
-   const py=h*(.045+row*.0238),yn=(.49-py/h)*2.05;let left=Infinity,right=-Infinity;
-   for(let px=0;px<=w;px+=1){const xn=(px-w/2)/(w*.405);if(inside(xn,yn)){left=Math.min(left,px);right=Math.max(right,px)}}
-   if(!Number.isFinite(left)||right-left<22)continue;
-   const span=right-left;let font=Math.max(5.4,Math.min(9.4,span/38));
-   ctx.font="700 "+font+"px Manrope,Arial,sans-serif";
-   const rowPhrases=[];let total=0,index=(row*5)%phrases.length;
-   while(total<span-5&&rowPhrases.length<20){
-    const phrase=phrases[(index+rowPhrases.length)%phrases.length],tw=ctx.measureText(phrase).width+font*.7;
-    if(total+tw>span-3)break;rowPhrases.push({text:phrase,width:tw});total+=tw;
+   // Keep separate horizontal spans: the two upper lobes must NOT be joined
+   // across the inward notch at the top of the heart.
+   const py=h*(.025+row*.0207),yn=(.52-py/h)*2.0;
+   const spans=[];let startX=-1;
+   for(let px=0;px<=w;px++){
+    const xn=(px-w/2)/(w*.435),hit=px<w&&inside(xn,yn);
+    if(hit&&startX<0)startX=px;
+    if(!hit&&startX>=0){if(px-startX>13)spans.push([startX,px-1]);startX=-1}
    }
-   if(!rowPhrases.length&&span>35){font=Math.max(5.1,font*.78);ctx.font="700 "+font+"px Manrope,Arial,sans-serif";const phrase=phrases[index];rowPhrases.push({text:phrase,width:ctx.measureText(phrase).width});total=rowPhrases[0].width}
-   let x=(left+right-total)/2;
-   rowPhrases.forEach((p,col)=>{
-    const tw=ctx.measureText(p.text).width,cx=x+tw/2;
-    // The left and right sides lean toward the centre, echoing the heart's outline.
-    const normalized=(cx-w/2)/(w*.405);
-    const angle=Math.max(-.27,Math.min(.27,-normalized*.27));
-    items.push({text:p.text,x:cx,y:py,font,angle,delay:((sequence*29)%23)/46,phase:sequence*.71,color:reds[(row+col*3)%reds.length]});
-    x+=p.width;sequence++;
+   spans.forEach(([left,right],part)=>{
+    const span=right-left;if(span<18)return;
+    let font=Math.max(5.1,Math.min(9.6,span/34));
+    ctx.font="700 "+font+"px Manrope,Arial,sans-serif";
+    const rowPhrases=[];let total=0,index=(row*5+part*3)%phrases.length;
+    while(total<span-4&&rowPhrases.length<22){
+     const phrase=phrases[(index+rowPhrases.length)%phrases.length],tw=ctx.measureText(phrase).width+font*.62;
+     if(total+tw>span-2)break;
+     rowPhrases.push({text:phrase,width:tw});total+=tw;
+    }
+    if(!rowPhrases.length&&span>30){
+     font=Math.max(4.9,font*.82);ctx.font="700 "+font+"px Manrope,Arial,sans-serif";
+     const phrase=phrases[index],tw=ctx.measureText(phrase).width;
+     if(tw<span-2){rowPhrases.push({text:phrase,width:tw});total=tw}
+    }
+    let x=(left+right-total)/2;
+    rowPhrases.forEach(p=>{
+     const tw=ctx.measureText(p.text).width,cx=x+tw/2;
+     // Words rotate progressively along both curved shoulders of the heart.
+     const normalized=(cx-w/2)/(w*.435);
+     const angle=Math.max(-.42,Math.min(.42,-normalized*.42));
+     items.push({text:p.text,x:cx,y:py,font,angle,delay:((sequence*29)%23)/46,phase:sequence*.71,color:reds[(row+Math.floor(cx/18))%reds.length]});
+     x+=p.width;sequence++;
+    });
    });
   }
  }
