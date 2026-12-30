@@ -641,51 +641,59 @@ if(mode==="tree"){
 }
 if(document.visibilityState==="visible"&&(mode==="tree"||t-heartAt<1550))requestAnimationFrame(draw)}
 build();const treeObserver=new ResizeObserver(()=>{build();start=performance.now();mode="tree";heartAt=0});treeObserver.observe(cv);start=performance.now();requestAnimationFrame(draw)})();
-/* Multilingual love heart: the translated phrases form the heart itself. */
+/* Multilingual love heart: denser scanlines and gently angled words follow the heart silhouette. */
 (function(){
  const canvas=document.getElementById("heartTextCanvas");if(!canvas)return;
  const ctx=canvas.getContext("2d",{alpha:true});let w=320,h=170,dpr=1,raf=0,active=false,started=0,items=[];
  const phrases=["Я тебя люблю","I love you","Je t’aime","Te amo","Ich liebe dich","Ti amo","Eu te amo","愛してる","사랑해","我爱你","Seni seviyorum","Ik hou van jou","Kocham cię","Jeg elsker deg","Σ’ αγαπώ","Te iubesc","Volim te","Amo-te"];
- const reds=["#ff3859","#ff5571","#ff7890","#e9274d","#ff9aac","#f04462","#ffd0d8"];
+ const reds=["#ff244d","#ff315b","#f71945","#ff4968","#e9153e","#ff6680","#ff8da0"];
  function inside(x,y){const a=x*x+y*y-1;return a*a*a-x*x*y*y*y<=0}
  function make(){
-  const rect=canvas.getBoundingClientRect();w=Math.max(270,rect.width||320);h=Math.max(150,rect.height||170);dpr=Math.min(window.devicePixelRatio||1,2);
+  const rect=canvas.getBoundingClientRect();w=Math.max(270,rect.width||320);h=Math.max(240,rect.height||320);dpr=Math.min(window.devicePixelRatio||1,2);
   canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);items=[];
-  const rows=25;let sequence=0;
+  // Scan the classic heart equation from its two rounded lobes down to its sharp tip.
+  const rows=39;let sequence=0;
   for(let row=0;row<rows;row++){
-   const py=h*(.075+row*.0355),yn=(.49-py/h)*2.05;let left=Infinity,right=-Infinity;
+   const py=h*(.045+row*.0238),yn=(.49-py/h)*2.05;let left=Infinity,right=-Infinity;
    for(let px=0;px<=w;px+=1){const xn=(px-w/2)/(w*.405);if(inside(xn,yn)){left=Math.min(left,px);right=Math.max(right,px)}}
-   if(!Number.isFinite(left)||right-left<20)continue;
-   const span=right-left;let font=Math.max(5.8,Math.min(10.2,span/35));
+   if(!Number.isFinite(left)||right-left<22)continue;
+   const span=right-left;let font=Math.max(5.4,Math.min(9.4,span/38));
    ctx.font="700 "+font+"px Manrope,Arial,sans-serif";
-   const rowPhrases=[];let total=0,index=(row*3)%phrases.length;
-   while(total<span-8&&rowPhrases.length<18){
-    const phrase=phrases[(index+rowPhrases.length)%phrases.length],tw=ctx.measureText(phrase).width+font*.95;
-    if(total+tw>span-4)break;rowPhrases.push({text:phrase,width:tw});total+=tw;
+   const rowPhrases=[];let total=0,index=(row*5)%phrases.length;
+   while(total<span-5&&rowPhrases.length<20){
+    const phrase=phrases[(index+rowPhrases.length)%phrases.length],tw=ctx.measureText(phrase).width+font*.7;
+    if(total+tw>span-3)break;rowPhrases.push({text:phrase,width:tw});total+=tw;
    }
-   // On narrow rows, reduce type slightly so even the tip remains made of words.
-   if(!rowPhrases.length){font=Math.max(5.2,font*.78);ctx.font="700 "+font+"px Manrope,Arial,sans-serif";const phrase=phrases[index];rowPhrases.push({text:phrase,width:ctx.measureText(phrase).width});total=rowPhrases[0].width}
+   if(!rowPhrases.length&&span>35){font=Math.max(5.1,font*.78);ctx.font="700 "+font+"px Manrope,Arial,sans-serif";const phrase=phrases[index];rowPhrases.push({text:phrase,width:ctx.measureText(phrase).width});total=rowPhrases[0].width}
    let x=(left+right-total)/2;
-   rowPhrases.forEach((p,col)=>{const tw=ctx.measureText(p.text).width;items.push({text:p.text,x:x+tw/2,y:py,font,delay:((sequence*37)%19)/38,phase:sequence*.71,color:reds[(row+col*2)%reds.length]});x+=p.width;sequence++});
+   rowPhrases.forEach((p,col)=>{
+    const tw=ctx.measureText(p.text).width,cx=x+tw/2;
+    // The left and right sides lean toward the centre, echoing the heart's outline.
+    const normalized=(cx-w/2)/(w*.405);
+    const angle=Math.max(-.27,Math.min(.27,-normalized*.27));
+    items.push({text:p.text,x:cx,y:py,font,angle,delay:((sequence*29)%23)/46,phase:sequence*.71,color:reds[(row+col*3)%reds.length]});
+    x+=p.width;sequence++;
+   });
   }
  }
  function draw(now){
   if(!active)return;ctx.clearRect(0,0,w,h);const t=(now-started)/1000;
   items.forEach((p,i)=>{
-   const progress=Math.max(0,Math.min(1,(t-p.delay)/1.65));if(!progress)return;
+   const progress=Math.max(0,Math.min(1,(t-p.delay)/1.8));if(!progress)return;
    const ease=1-Math.pow(1-progress,3);
    const fromX=w/2+Math.sin(i*12.989)*w*.52,fromY=h/2+Math.cos(i*7.31)*h*.55;
-   const x=fromX+(p.x-fromX)*ease,y=fromY+(p.y-fromY)*ease+Math.sin(t*.75+p.phase)*.45;
-   ctx.globalAlpha=Math.min(1,progress*1.7)*(.91+.07*Math.sin(t*1.2+p.phase));
-   ctx.fillStyle=p.color;ctx.shadowColor="rgba(255,45,82,.35)";ctx.shadowBlur=2.2;
-   ctx.font="700 "+p.font+"px Manrope,Arial,sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(p.text,x,y);
+   const x=fromX+(p.x-fromX)*ease,y=fromY+(p.y-fromY)*ease+Math.sin(t*.75+p.phase)*.32;
+   ctx.save();ctx.translate(x,y);ctx.rotate(p.angle*ease);
+   ctx.globalAlpha=Math.min(1,progress*1.7)*(.94+.06*Math.sin(t*1.2+p.phase));
+   ctx.fillStyle=p.color;ctx.shadowColor="rgba(255,35,70,.42)";ctx.shadowBlur=2.8;
+   ctx.font="700 "+p.font+"px Manrope,Arial,sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(p.text,0,0);ctx.restore();
   });
-  ctx.globalAlpha=1;ctx.shadowBlur=0;raf=requestAnimationFrame(draw);
+  raf=requestAnimationFrame(draw);
  }
  function start(){if(active)return;make();active=true;started=performance.now();raf=requestAnimationFrame(draw)}
  function stop(){active=false;cancelAnimationFrame(raf)}
  window.startWordHeart=start;window.stopWordHeart=stop;
  if("ResizeObserver"in window)new ResizeObserver(()=>{if(active){make();started=performance.now()}}).observe(canvas);
-})();
+})();;
 </script>
 </body></html>
