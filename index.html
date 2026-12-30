@@ -626,11 +626,11 @@ function revealSecretGift(){
  const m=$("#secretModal"),card=m.querySelector(".secret-card");
  if(m.classList.contains("show"))return;
  m.classList.remove("gift-open");card.classList.remove("gift-open");
- m.classList.add("show");
+ m.classList.add("show");$("#fx").style.zIndex="41";
  const x=innerWidth/2,y=innerHeight*.46;
  // First the closed present appears alone; fireworks burst around it.
  const palette=["#ffe7a8","#ffb45c","#ff4968","#fff7e8","#e9fff4"];
- for(let ring=0;ring<5;ring++){
+ setTimeout(()=>{if(!m.classList.contains("show"))return;for(let ring=0;ring<5;ring++){
   const count=ring===0?110:64;
   for(let i=0;i<count;i++){
    const a=Math.PI*2*i/count+(Math.random()-.5)*.045;
@@ -638,13 +638,14 @@ function revealSecretGift(){
    sparks.push({x,y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,t:1.35+Math.random()*.55,r:Math.random()*3.8+1.4,color:palette[(i+ring)%palette.length],gravity:.025,drag:.989});
   }
  }
+ },850);
  for(let burst=0;burst<3;burst++)setTimeout(()=>{
   const bx=innerWidth*(.22+Math.random()*.56),by=innerHeight*(.18+Math.random()*.3);
   for(let i=0;i<72;i++){const a=Math.PI*2*i/72,sp=2.2+Math.random()*4.4;sparks.push({x:bx,y:by,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,t:1.15,r:Math.random()*3+1,color:palette[i%palette.length],gravity:.03,drag:.988})}
- },450+burst*520);
+ },1050+burst*620);
  // Only after the fireworks have played does the present open and reveal its message.
- setTimeout(()=>{if(!m.classList.contains("show"))return;card.classList.add("gift-open");m.classList.add("gift-open")},2850);
-}function closeSecretGift(){$("#secretModal").classList.remove("show")}
+ setTimeout(()=>{if(!m.classList.contains("show"))return;card.classList.add("gift-open");m.classList.add("gift-open")},3650);
+}function closeSecretGift(){$("#secretModal").classList.remove("show","gift-open");$("#fx").style.zIndex="0"}
 async function sendSecretFound(){const msg="Я нашла твой секретный подарочек, Ярославчик! 🎁🍊❤️";try{if(navigator.share)await navigator.share({text:msg});else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(msg);toast("Сообщение скопировано — отправь Ярославчику ♡")}else prompt("Скопируй и отправь Ярославчику:",msg)}catch(e){if(e.name!=="AbortError")prompt("Скопируй и отправь Ярославчику:",msg)}}
 const c=$("#fx"),ctx=c.getContext("2d");let W,H,D,stars=[],snow=[],sparks=[];
 function size(){D=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;c.style.width=W+"px";c.style.height=H+"px";ctx.setTransform(D,0,0,D,0,0);stars=Array.from({length:Math.min(55,W*H/18000)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.5+.3,a:Math.random(),v:.004+Math.random()*.01}));snow=Array.from({length:Math.min(88,Math.max(58,Math.round(W/7)))},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.05+.7,v:.52+Math.random()*.62,p:Math.random()*6.28,drift:.12+Math.random()*.25,alpha:.55+Math.random()*.35}))}addEventListener("resize",size);size();
