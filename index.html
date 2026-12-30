@@ -745,44 +745,70 @@ build();const treeObserver=new ResizeObserver(()=>{build();start=performance.now
  const ctx=canvas.getContext("2d",{alpha:true});let w=320,h=170,dpr=1,raf=0,active=false,started=0,items=[];
  const phrases=["Я тебя люблю","I love you","Je t’aime","Te amo","Ich liebe dich","Ti amo","Eu te amo","愛してる","사랑해","我爱你","Seni seviyorum","Ik hou van jou","Kocham cię","Jeg elsker deg","Σ’ αγαπώ","Te iubesc","Volim te","Amo-te"];
  const reds=["#ff244d","#ff315b","#f71945","#ff4968","#e9153e","#ff6680","#ff8da0"];
- function inside(x,y){const a=x*x+y*y-1;return a*a*a-x*x*y*y*y<=0}
+ // A true parametric heart silhouette (not a rounded triangle).
+ // The two lobes and the deep top cleft come from the classic heart curve.
  function make(){
-  const rect=canvas.getBoundingClientRect();w=Math.max(270,rect.width||320);h=Math.max(240,rect.height||320);dpr=Math.min(window.devicePixelRatio||1,2);
-  canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);items=[];
-  // Scan the classic heart equation from its two rounded lobes down to its sharp tip.
-  const rows=47;let sequence=0;
+  const rect=canvas.getBoundingClientRect();
+  w=Math.max(270,rect.width||320);h=Math.max(240,rect.height||320);
+  dpr=Math.min(window.devicePixelRatio||1,2);
+  canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);items=[];
+  const outline=[];
+  let minY=Infinity,maxY=-Infinity;
+  for(let k=0;k<=720;k++){
+   const t=k/720*Math.PI*2;
+   const x=16*Math.pow(Math.sin(t),3);
+   const y=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);
+   outline.push({x,y});minY=Math.min(minY,y);maxY=Math.max(maxY,y);
+  }
+  // Fill a wide, unmistakable heart with room for its cleft and pointed base.
+  const padX=w*.055,padY=h*.045;
+  const scaleX=(w-2*padX)/32,scaleY=(h-2*padY)/(maxY-minY);
+  const polygon=outline.map(p=>({x:w/2+p.x*scaleX,y:padY+(maxY-p.y)*scaleY}));
+  function inside(px,py){
+   let hit=false;
+   for(let i=0,j=polygon.length-1;i<polygon.length;j=i++){
+    const a=polygon[i],b=polygon[j];
+    if(((a.y>py)!==(b.y>py))&&(px<(b.x-a.x)*(py-a.y)/(b.y-a.y)+a.x))hit=!hit;
+   }
+   return hit;
+  }
+  // Horizontal word rows are clipped to the actual curve, preserving the notch.
+  const rows=49;let sequence=0;
   for(let row=0;row<rows;row++){
-   // Keep separate horizontal spans: the two upper lobes must NOT be joined
-   // across the inward notch at the top of the heart.
-   const py=h*(.025+row*.0207),yn=(.52-py/h)*2.0;
+   const py=padY+((h-2*padY)*(row+.5)/rows);
    const spans=[];let startX=-1;
-   for(let px=0;px<=w;px++){
-    const xn=(px-w/2)/(w*.435),hit=px<w&&inside(xn,yn);
+   for(let px=0;px<=Math.ceil(w);px++){
+    const hit=px<w&&inside(px,py);
     if(hit&&startX<0)startX=px;
-    if(!hit&&startX>=0){if(px-startX>13)spans.push([startX,px-1]);startX=-1}
+    if(!hit&&startX>=0){if(px-startX>9)spans.push([startX,px-1]);startX=-1}
    }
    spans.forEach(([left,right],part)=>{
-    const span=right-left;if(span<18)return;
-    let font=Math.max(5.1,Math.min(9.6,span/34));
+    const span=right-left;if(span<17)return;
+    let font=Math.max(5.2,Math.min(10.2,span/35));
     ctx.font="700 "+font+"px Manrope,Arial,sans-serif";
-    const rowPhrases=[];let total=0,index=(row*5+part*3)%phrases.length;
-    while(total<span-4&&rowPhrases.length<22){
-     const phrase=phrases[(index+rowPhrases.length)%phrases.length],tw=ctx.measureText(phrase).width+font*.62;
+    const rowPhrases=[];let total=0,index=(row*7+part*5)%phrases.length;
+    while(total<span-5&&rowPhrases.length<24){
+     const phrase=phrases[(index+rowPhrases.length)%phrases.length];
+     const tw=ctx.measureText(phrase).width+font*.56;
      if(total+tw>span-2)break;
      rowPhrases.push({text:phrase,width:tw});total+=tw;
     }
-    if(!rowPhrases.length&&span>30){
-     font=Math.max(4.9,font*.82);ctx.font="700 "+font+"px Manrope,Arial,sans-serif";
+    if(!rowPhrases.length&&span>29){
+     font=Math.max(4.8,font*.78);ctx.font="700 "+font+"px Manrope,Arial,sans-serif";
      const phrase=phrases[index],tw=ctx.measureText(phrase).width;
      if(tw<span-2){rowPhrases.push({text:phrase,width:tw});total=tw}
     }
     let x=(left+right-total)/2;
     rowPhrases.forEach(p=>{
      const tw=ctx.measureText(p.text).width,cx=x+tw/2;
-     // Words rotate progressively along both curved shoulders of the heart.
-     const normalized=(cx-w/2)/(w*.435);
-     const angle=Math.max(-.42,Math.min(.42,-normalized*.42));
-     items.push({text:p.text,x:cx,y:py,font,angle,delay:((sequence*29)%23)/46,phase:sequence*.71,color:reds[(row+Math.floor(cx/18))%reds.length]});
+     // Text follows the heart's shoulders: upright in the middle,
+     // increasingly turned toward 90 degrees at the outer curves.
+     const nx=Math.max(-1,Math.min(1,(cx-w/2)/(w*.47)));
+     const angle=Math.sign(nx)*Math.pow(Math.abs(nx),1.35)*(Math.PI/2);
+     items.push({text:p.text,x:cx,y:py,font,angle,
+      delay:((sequence*29)%31)/52,phase:sequence*.71,
+      color:reds[(row+Math.floor(cx/16))%reds.length]});
      x+=p.width;sequence++;
     });
    });
