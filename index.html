@@ -564,6 +564,18 @@ button:active{ -webkit-tap-highlight-color:transparent }
 @keyframes buttonBreath{0%,100%{box-shadow:0 10px 35px #ef9a5940}50%{box-shadow:0 12px 42px #ef9a5966}}
 @media(prefers-reduced-motion:reduce){#desktop:after,#desktop .fir,#desktop .hill,#desktop .appicon .ico,#desktop .brand span,#intro .btn{animation:none!important}}
 
+/* Subtle life across the desktop: soft light drift and responsive micro-motion. */
+#desktop .appicon{transition:transform .35s cubic-bezier(.2,.8,.2,1),filter .35s}
+#desktop .appicon:active{transform:translateY(-2px) scale(.97)}
+#desktop .appicon .ico{position:relative;overflow:hidden}
+#desktop .appicon .ico:after{content:"";position:absolute;inset:-60% auto -60% -85%;width:48%;transform:rotate(24deg);background:linear-gradient(90deg,transparent,rgba(255,244,218,.22),transparent);animation:iconSweep 7s ease-in-out infinite;animation-delay:calc(var(--i,0)*-.9s);pointer-events:none}
+@keyframes iconSweep{0%,68%,100%{left:-85%;opacity:0}76%{opacity:1}92%{left:145%;opacity:0}}
+#desktop .taskbar{animation:taskbarGlow 8s ease-in-out infinite alternate}
+@keyframes taskbarGlow{from{box-shadow:0 -8px 28px rgba(0,0,0,.12)}to{box-shadow:0 -8px 34px rgba(235,192,132,.13)}}
+#desktop .appicon .ico,#intro .btn{will-change:transform}
+@media(prefers-reduced-motion:reduce){#desktop .appicon,#desktop .appicon .ico:after,#desktop .taskbar{animation:none!important;transition:none!important}}
+
+
 
 /* Letter window: keep native scrolling and hide only the scrollbar visual. */
 #letter .wbody{scrollbar-width:none!important;-ms-overflow-style:none!important}
@@ -638,8 +650,8 @@ const $=s=>document.querySelector(s);
 let sceneLock=false;
 function lock(ms){sceneLock=true;setTimeout(()=>sceneLock=false,ms)}
 function enterWorld(){if(sceneLock)return;lock(1800);const a=$("#intro"),b=$("#desktop");a.classList.add("leaving");setTimeout(()=>{a.classList.remove("on");b.classList.add("on","arriving");setTimeout(()=>b.classList.remove("arriving"),1500)},520)}
-function openWin(id){if(sceneLock)return;lock(650);const w=$("#"+id);document.querySelectorAll(".window.open").forEach(x=>{if(x!==w){x.classList.add("closing");setTimeout(()=>x.classList.remove("open","closing"),420)}});if(id==="letter"&&window.restartLilyBuild)window.restartLilyBuild();if(id==="final"&&window.startWordHeart)window.startWordHeart();w.classList.remove("closing");void w.offsetWidth;w.classList.add("open");for(let i=0;i<12;i++)sparkle(innerWidth*(.2+Math.random()*.6),innerHeight*(.25+Math.random()*.45))}
-function closeWin(id){const w=$("#"+id);if(!w||!w.classList.contains("open")||w.classList.contains("closing"))return;w.classList.add("closing");if(id==="final"&&window.stopWordHeart)setTimeout(()=>window.stopWordHeart(),360);setTimeout(()=>w.classList.remove("open","closing"),460)}
+function openWin(id){if(sceneLock)return;lock(650);const w=$("#"+id);if(!w)return;clearTimeout(w.__closeTimer);w.classList.remove("closing");document.querySelectorAll(".window.open").forEach(x=>{if(x!==w){clearTimeout(x.__closeTimer);x.classList.add("closing");x.__closeTimer=setTimeout(()=>{x.classList.remove("open","closing");x.__closeTimer=0},460)}});if(id==="letter"&&window.restartLilyBuild)window.restartLilyBuild();if(id==="final"&&window.startWordHeart)window.startWordHeart();void w.offsetWidth;w.classList.add("open");for(let i=0;i<12;i++)sparkle(innerWidth*(.2+Math.random()*.6),innerHeight*(.25+Math.random()*.45))}
+function closeWin(id){const w=$("#"+id);if(!w||!w.classList.contains("open")||w.classList.contains("closing"))return;clearTimeout(w.__closeTimer);w.classList.add("closing");if(id==="final"&&window.stopWordHeart)setTimeout(()=>{if(w.classList.contains("closing"))window.stopWordHeart()},360);w.__closeTimer=setTimeout(()=>{w.classList.remove("open","closing");w.__closeTimer=0},460)}
 function toast(t){$("#toast").textContent=t;$("#toast").classList.add("show");clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>$("#toast").classList.remove("show"),2800)}
 function tickCountdown(){const target=new Date(2027,0,1,0,0,0,0).getTime();let n=Math.max(0,target-Date.now());const d=Math.floor(n/86400000);n%=86400000;const h=Math.floor(n/3600000);n%=3600000;const m=Math.floor(n/60000);const s=Math.floor(n%60000/1000);[["#cdD",d],["#cdH",h],["#cdM",m],["#cdS",s]].forEach(([id,v])=>$(id).textContent=String(v).padStart(2,"0"));if(target<=Date.now())$("#holidayNote").textContent="С Новым годом, моя мандаринка! 🍊"}tickCountdown();setInterval(tickCountdown,1000);
 const gifts=[
