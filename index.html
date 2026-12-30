@@ -543,6 +543,27 @@ button:active{ -webkit-tap-highlight-color:transparent }
 .secret-modal.gift-open .secret-card .kicker,.secret-modal.gift-open .secret-card h2,.secret-modal.gift-open .secret-card p,.secret-modal.gift-open .secret-card .secret-send,.secret-modal.gift-open .secret-card .secret-found{opacity:1;transform:none}
 .secret-modal.gift-open .secret-card .kicker{transition-delay:.18s}.secret-modal.gift-open .secret-card h2{transition-delay:.3s}.secret-modal.gift-open .secret-card p{transition-delay:.44s}.secret-modal.gift-open .secret-card .secret-send,.secret-modal.gift-open .secret-card .secret-found{transition-delay:.58s}
 @media(max-width:560px){.secret-case{transform:scale(.88);margin:0 auto 12px}.secret-card h2{font-size:clamp(28px,8vw,40px)!important}.secret-card p{font-size:13px!important;line-height:1.6!important}}
+
+/* FINAL AMBIENT POLISH: gentle motion, no layout shifts or heavy filters. */
+#desktop:after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.5;background:
+ radial-gradient(ellipse at 18% 32%,rgba(255,205,139,.10),transparent 22%),
+ radial-gradient(ellipse at 82% 66%,rgba(151,224,184,.09),transparent 24%);
+ animation:ambientBreathe 11s ease-in-out infinite alternate}
+@keyframes ambientBreathe{0%{opacity:.28;transform:scale(1)}100%{opacity:.62;transform:scale(1.035)}}
+#desktop .fir{animation:firBreath 9s ease-in-out infinite alternate}
+#desktop .fir-right{animation-delay:-4.5s}
+@keyframes firBreath{0%{filter:drop-shadow(0 0 18px rgba(0,0,0,.18)) brightness(.94)}100%{filter:drop-shadow(0 0 27px rgba(239,205,145,.13)) brightness(1.08)}}
+#desktop .hill{animation:hillDrift 17s ease-in-out infinite alternate}
+#desktop .hill.b{animation-delay:-8.5s}
+@keyframes hillDrift{0%{translate:0 0}100%{translate:0 -9px}}
+#desktop .appicon .ico{animation:iconGlimmer 5.5s ease-in-out infinite;animation-delay:calc(var(--i,0)*-.8s)}
+@keyframes iconGlimmer{0%,100%{box-shadow:0 8px 22px #06150f33, inset 0 0 0 rgba(255,220,170,0)}50%{box-shadow:0 10px 28px #06150f55, inset 0 0 18px rgba(255,220,170,.10)}}
+#desktop .brand span{animation:brandWarm 4s ease-in-out infinite alternate}
+@keyframes brandWarm{from{text-shadow:0 0 0 rgba(239,154,89,0)}to{text-shadow:0 0 16px rgba(239,154,89,.42)}}
+#intro .btn{animation:buttonBreath 4.5s ease-in-out infinite}
+@keyframes buttonBreath{0%,100%{box-shadow:0 10px 35px #ef9a5940}50%{box-shadow:0 12px 42px #ef9a5966}}
+@media(prefers-reduced-motion:reduce){#desktop:after,#desktop .fir,#desktop .hill,#desktop .appicon .ico,#desktop .brand span,#intro .btn{animation:none!important}}
+
 </style>
 </head>
 <body>
