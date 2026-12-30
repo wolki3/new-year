@@ -303,6 +303,82 @@ button:active{ -webkit-tap-highlight-color:transparent }
 .text-heart-caption{font-size:8px;letter-spacing:.24em;text-transform:uppercase;color:#8c7258;margin:0 0 8px}
 @media(max-width:560px){.window{background:linear-gradient(135deg,rgba(246,242,226,.91),rgba(227,235,216,.84) 48%,rgba(231,207,190,.86));-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%)}.text-heart-wrap{height:170px;border-radius:19px}}
 @media(prefers-reduced-motion:reduce){.text-heart-wrap:after{animation:none}}
+
+/* WINTER GLASS REFINEMENT — readable emerald glass, warm holiday light */
+.window{
+ background:
+  radial-gradient(ellipse at 12% 0%,rgba(246,190,111,.12),transparent 36%),
+  radial-gradient(ellipse at 92% 100%,rgba(65,145,111,.12),transparent 38%),
+  linear-gradient(145deg,rgba(7,38,31,.97),rgba(9,48,38,.96) 52%,rgba(17,48,41,.97));
+ color:#f2f5e9;
+ border:1px solid rgba(208,231,195,.34);
+ box-shadow:0 24px 80px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.13),inset 0 0 45px rgba(111,166,123,.06);
+ -webkit-backdrop-filter:blur(22px) saturate(145%);
+ backdrop-filter:blur(22px) saturate(145%);
+}
+.window:before{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:0;border-radius:inherit;
+ background:linear-gradient(118deg,rgba(255,255,255,.075),transparent 23%,transparent 72%,rgba(239,154,89,.055));
+}
+.window>*{position:relative;z-index:1}
+.whead{
+ background:linear-gradient(100deg,rgba(9,48,38,.96),rgba(25,65,49,.92),rgba(75,54,39,.72));
+ border-bottom:1px solid rgba(243,212,160,.22);
+ color:#f2e9d8;
+}
+.wtitle{color:#c6e8d0}
+.close{background:linear-gradient(145deg,rgba(231,244,222,.16),rgba(239,154,89,.12));border-color:rgba(231,244,222,.3);color:#e5f4df}
+.close:active{background:rgba(239,154,89,.25)}
+.welcome h2{color:#f4ead7;text-shadow:0 2px 18px rgba(239,154,89,.12)}
+.welcome p{color:#c4d9c8}
+.letter{
+ color:#eff6e9!important;
+ font-family:Manrope,sans-serif;
+ font-size:clamp(15px,4.2vw,19px);
+ line-height:1.85;
+ letter-spacing:.005em;
+ text-align:left;
+ text-shadow:0 1px 8px rgba(0,0,0,.18);
+ max-width:620px;margin:12px auto 0;
+}
+.letter .orange{color:#ffb36f}
+.lily-build{filter:drop-shadow(0 10px 24px rgba(239,154,89,.15))}
+.note{background:rgba(239,224,190,.09);border:1px solid rgba(243,212,160,.24);color:#e1eadb}
+.text-heart-wrap{
+ width:min(360px,100%);height:clamp(155px,24vh,190px);margin:8px auto 10px;
+ position:relative;display:grid;place-items:center;overflow:hidden;border-radius:23px;
+ border:1px solid rgba(201,226,194,.24);
+ background:radial-gradient(ellipse at 50% 52%,rgba(34,103,71,.34),transparent 66%),linear-gradient(135deg,rgba(255,255,255,.055),rgba(239,154,89,.035));
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.11),0 12px 32px rgba(0,0,0,.14);
+}
+.text-heart-wrap:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 15%,rgba(255,231,190,.13) 48%,transparent 72%);transform:translateX(-120%);animation:heartGlassSweep 8s ease-in-out infinite}
+@keyframes heartGlassSweep{0%,42%{transform:translateX(-120%)}82%,100%{transform:translateX(120%)}}
+#heartTextCanvas{width:100%;height:100%;display:block}
+.text-heart-caption{font-size:8px;letter-spacing:.19em;text-transform:uppercase;color:#d4bd91;margin:0 0 14px}
+.secret-hint{color:#e5c998!important;background:rgba(239,154,89,.075);border:1px solid rgba(239,190,120,.2);border-radius:14px;padding:12px 14px;font-size:10px;line-height:1.65}
+.secret-star{color:#ffd18d;text-shadow:0 0 12px #ffbd70,0 0 28px #e58b50}
+.taskbar{background:linear-gradient(100deg,rgba(5,29,24,.94),rgba(12,48,38,.9),rgba(58,42,34,.78));border-top:1px solid rgba(243,212,160,.2);-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%)}
+.task{background:linear-gradient(145deg,rgba(226,241,222,.1),rgba(239,154,89,.045));border-color:rgba(226,241,222,.19);color:#e8f2e5;box-shadow:inset 0 1px 0 rgba(255,255,255,.08);transition:transform .35s cubic-bezier(.2,.8,.2,1),background .35s,border-color .35s}
+.task:active,.appicon:active{transform:scale(.94)}
+.btn{transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s,filter .45s}
+.btn:active{transform:scale(.97)}
+.window.open .wbody>*{animation:contentIn .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes contentIn{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+.case,.case-aura,.case-glint{will-change:transform,opacity}
+.case{animation-duration:5.2s}
+.gift-stage.changing{opacity:.55;transform:translateY(5px) scale(.985);transition:opacity .35s ease,transform .35s ease}
+.gift-stage{transition:opacity .35s ease,transform .35s ease}
+@keyframes winterGlow{0%,100%{filter:drop-shadow(0 0 5px rgba(255,194,120,.12))}50%{filter:drop-shadow(0 0 13px rgba(255,194,120,.28))}}
+.heart{color:#f2a05f;text-shadow:0 0 18px rgba(242,160,95,.35);animation:heartBeat 1.8s ease-in-out infinite}
+@media(max-width:560px){
+ .window{background:linear-gradient(145deg,rgba(7,38,31,.985),rgba(9,48,38,.98) 55%,rgba(17,48,41,.985));max-height:calc(100dvh - 165px)}
+ .wbody{padding:14px}
+ .letter{font-size:15px;line-height:1.8;text-align:left}
+ .text-heart-wrap{height:160px}
+ .text-heart-caption{font-size:7px;letter-spacing:.13em}
+}
+@media(prefers-reduced-motion:reduce){.text-heart-wrap:after{animation:none}.case{will-change:auto}}
+
 </style>
 </head>
 <body>
@@ -522,32 +598,49 @@ if(mode==="tree"){
 }
 if(document.visibilityState==="visible"&&(mode==="tree"||t-heartAt<1550))requestAnimationFrame(draw)}
 build();const treeObserver=new ResizeObserver(()=>{build();start=performance.now();mode="tree";heartAt=0});treeObserver.observe(cv);start=performance.now();requestAnimationFrame(draw)})();
-/* Сердце из слов — цифровая типографика, как в присланном видео. */
+/* Clean typographic heart: sparse readable words, glowing contour, gentle motion. */
 (function(){
  const canvas=document.getElementById("heartTextCanvas");if(!canvas)return;
- const ctx=canvas.getContext("2d",{alpha:true});let w=320,h=180,dpr=1,raf=0,active=false,started=0,points=[];
- const words=["мандаринка","котик","Алинка","Ярослав","тепло","обнимаю","улыбка","рядом","нежность","люблю","наша прогулка","ты и я","счастье","апельсин","♡","для тебя"];
- function shape(x,y){const X=x*2-1,Y=(1-y)*2-1;return Math.pow(X*X+Y*Y-1,3)-X*X*Y*Y*Y<=0}
+ const ctx=canvas.getContext("2d",{alpha:true});let w=320,h=160,dpr=1,raf=0,active=false,started=0,points=[],outline=[];
+ const labels=["мандаринка","котик","Алинка","Ярослав","тепло","нежность","рядом","обнимаю","ты + я","♡"];
+ function inside(x,y){const X=(x-.5)*2.05,Y=(.51-y)*2.0;return Math.pow(X*X+Y*Y-1,3)-X*X*Y*Y*Y<=0}
  function resize(){
-  const r=canvas.getBoundingClientRect();w=Math.max(260,r.width||320);h=Math.max(140,r.height||180);dpr=Math.min(devicePixelRatio||1,1.5);
-  canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);points=[];
-  const cols=Math.max(24,Math.floor(w/7)),rows=Math.max(16,Math.floor(h/7));
-  for(let yy=0;yy<rows;yy++)for(let xx=0;xx<cols;xx++){const nx=xx/(cols-1),ny=yy/(rows-1);if(shape(nx,ny)&&Math.random()>.13)points.push({x:nx*w,y:ny*h,word:words[Math.floor(Math.random()*words.length)],phase:Math.random()*6.28,delay:Math.random()*.9})}
+  const r=canvas.getBoundingClientRect();w=Math.max(260,r.width||320);h=Math.max(140,r.height||160);dpr=Math.min(devicePixelRatio||1,1.5);
+  canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+  points=[];outline=[];
+  // Sample a clear heart silhouette with enough breathing room between each word.
+  const nx=19,ny=12;
+  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){
+   const x=.13+i*.74/(nx-1),y=.12+j*.72/(ny-1);
+   if(inside(x,y) && ((i+j*3)%3===0))points.push({x:x*w,y:y*h,label:labels[(i*7+j*3)%labels.length],phase:(i*1.7+j)*.7,delay:(i+j)%5*.12});
+  }
+  for(let a=0;a<Math.PI*2;a+=.045){
+   const x=.5+.24*16*Math.pow(Math.sin(a),3)/16;
+   const y=.48-.25*(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))/16;
+   outline.push({x:x*w,y:y*h});
+  }
  }
  function frame(now){
   if(!active)return;ctx.clearRect(0,0,w,h);const t=(now-started)/1000;
-  points.forEach((p,i)=>{const appear=Math.max(0,Math.min(1,(t-p.delay)/.75));if(!appear)return;const pulse=1+.025*Math.sin(t*2+p.phase),float=Math.sin(t*.8+p.phase)*1.1;
-   ctx.save();ctx.translate(w/2,h/2);ctx.scale(pulse,pulse);ctx.translate(-w/2,-h/2);ctx.globalAlpha=appear*(.58+.34*(.5+.5*Math.sin(t*1.6+p.phase)));
-   ctx.fillStyle=i%9===0?"#d77d49":i%4===0?"#668b6b":"#9b5b54";ctx.font=(i%11===0?"600 ":"500 ")+Math.max(5.3,Math.min(7.5,w/44))+"px ui-monospace,monospace";
-   ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(p.word,p.x,p.y+float);ctx.restore();
+  // A continuous fine outline makes the heart instantly recognizable.
+  ctx.save();ctx.beginPath();outline.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();
+  ctx.strokeStyle="rgba(255,190,112,.58)";ctx.lineWidth=1.15;ctx.shadowColor="rgba(239,154,89,.65)";ctx.shadowBlur=10;ctx.stroke();ctx.restore();
+  points.forEach((p,i)=>{
+   const a=Math.max(0,Math.min(1,(t-p.delay)/.7));if(!a)return;
+   const bob=Math.sin(t*.7+p.phase)*1.1;
+   ctx.globalAlpha=a*(.78+.18*Math.sin(t*1.1+p.phase));
+   ctx.fillStyle=i%5===0?"#f2a363":i%3===0?"#b8d7b4":"#e6eadb";
+   ctx.font=(p.label.length>7?"500 7px":"600 8px")+" ui-monospace,monospace";
+   ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(p.label,p.x,p.y+bob);
   });
-  ctx.globalAlpha=.16+.08*Math.sin(t*1.4);ctx.strokeStyle="#f1c99b";ctx.lineWidth=1;ctx.beginPath();ctx.arc(w/2,h*.52,Math.min(w,h)*.43,0,Math.PI*2);ctx.stroke();ctx.globalAlpha=1;
-  raf=requestAnimationFrame(frame);
+  // Small drifting sparks, not a dense cloud of overlapping text.
+  for(let i=0;i<7;i++){const a=t*.22+i*Math.PI*2/7,x=w/2+Math.cos(a)*w*.36,y=h*.49+Math.sin(a)*h*.38;ctx.globalAlpha=.35+.25*Math.sin(t*1.5+i);ctx.fillStyle=i%2?"#f2a363":"#d8edcf";ctx.beginPath();ctx.arc(x,y,1.1,0,Math.PI*2);ctx.fill()}
+  ctx.globalAlpha=1;raf=requestAnimationFrame(frame);
  }
  function start(){if(active)return;resize();active=true;started=performance.now();raf=requestAnimationFrame(frame)}
  function stop(){active=false;cancelAnimationFrame(raf)}
  window.startWordHeart=start;window.stopWordHeart=stop;
- if("ResizeObserver"in window){new ResizeObserver(()=>{if(active){resize();started=performance.now()}}).observe(canvas)}
+ if("ResizeObserver"in window)new ResizeObserver(()=>{if(active){resize();started=performance.now()}}).observe(canvas);
 })();
 </script>
 </body></html>
