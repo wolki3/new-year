@@ -284,6 +284,25 @@ button:active{ -webkit-tap-highlight-color:transparent }
  .gift-reveal,.gift-stage.revealed .gift-reveal{transition:none!important}
 }
 
+/* LIQUID GLASS — тёплое стекло с мягкими отражениями */
+.top,.taskbar{background:linear-gradient(125deg,rgba(244,239,224,.13),rgba(26,54,48,.58) 42%,rgba(164,104,83,.18));-webkit-backdrop-filter:blur(24px) saturate(165%);backdrop-filter:blur(24px) saturate(165%);border-color:rgba(255,239,210,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 -8px 30px rgba(5,18,16,.12)}
+.ico,.task,.countdown div,.note,.btn,.close{-webkit-backdrop-filter:blur(18px) saturate(155%);backdrop-filter:blur(18px) saturate(155%)}
+.ico,.task{background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(230,197,158,.055) 48%,rgba(25,70,53,.28));border:1px solid rgba(255,245,224,.27);box-shadow:inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(10,32,25,.2),0 8px 24px rgba(3,15,12,.16)}
+.window{background:linear-gradient(135deg,rgba(246,242,226,.86),rgba(227,235,216,.74) 45%,rgba(231,207,190,.78));-webkit-backdrop-filter:blur(28px) saturate(165%);backdrop-filter:blur(28px) saturate(165%);border:1px solid rgba(255,250,231,.62);box-shadow:0 28px 90px rgba(4,17,14,.38),inset 0 1px 0 rgba(255,255,255,.65),inset 0 -1px 0 rgba(255,255,255,.18)}
+.window:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;background:linear-gradient(118deg,rgba(255,255,255,.27),transparent 24%,transparent 65%,rgba(255,255,255,.12)),radial-gradient(ellipse at 8% 0%,rgba(255,255,255,.2),transparent 42%)}
+.window>*{position:relative;z-index:1}
+.whead{background:linear-gradient(110deg,rgba(255,255,255,.35),rgba(226,219,196,.2),rgba(211,160,130,.18));border-bottom:1px solid rgba(255,255,255,.38);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.btn{border:1px solid rgba(255,250,222,.72);background:linear-gradient(120deg,rgba(242,154,89,.94),rgba(247,220,170,.92) 58%,rgba(255,246,218,.88));box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 12px 32px rgba(160,93,51,.24)}
+.close{background:linear-gradient(145deg,rgba(255,255,255,.5),rgba(222,206,177,.28));border-color:rgba(130,92,65,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 4px 14px rgba(40,38,25,.12)}
+.secret-card{background:linear-gradient(135deg,rgba(246,242,226,.9),rgba(224,235,216,.78),rgba(232,206,189,.84));-webkit-backdrop-filter:blur(30px) saturate(170%);backdrop-filter:blur(30px) saturate(170%);border-color:rgba(255,249,228,.72);box-shadow:0 25px 90px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.7)}
+.toast{background:rgba(246,239,220,.88);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);border:1px solid rgba(255,255,255,.48);box-shadow:0 10px 35px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.6)}
+.text-heart-wrap{width:min(360px,100%);height:clamp(150px,25vh,205px);margin:2px auto 10px;position:relative;display:grid;place-items:center;overflow:hidden;border:1px solid rgba(255,255,255,.26);border-radius:24px;background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(238,216,185,.045) 55%,rgba(169,91,93,.09));box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 12px 35px rgba(25,43,33,.12)}
+.text-heart-wrap:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 15%,rgba(255,255,255,.16) 48%,transparent 72%);transform:translateX(-100%);animation:heartGlassSweep 7s ease-in-out infinite}
+@keyframes heartGlassSweep{0%,35%{transform:translateX(-100%)}75%,100%{transform:translateX(100%)}}
+#heartTextCanvas{width:100%;height:100%;display:block}
+.text-heart-caption{font-size:8px;letter-spacing:.24em;text-transform:uppercase;color:#8c7258;margin:0 0 8px}
+@media(max-width:560px){.window{background:linear-gradient(135deg,rgba(246,242,226,.91),rgba(227,235,216,.84) 48%,rgba(231,207,190,.86));-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%)}.text-heart-wrap{height:170px;border-radius:19px}}
+@media(prefers-reduced-motion:reduce){.text-heart-wrap:after{animation:none}}
 </style>
 </head>
 <body>
@@ -332,7 +351,7 @@ button:active{ -webkit-tap-highlight-color:transparent }
    <div class="gift-dots" id="giftDots"><i class="current"></i><i></i><i></i><i></i><i></i><i></i></div>
   </div>
  </div></div>
- <div class="window" id="final"><div class="whead"><span class="wtitle">♡ one_more_thing.txt</span><button class="close" onclick="closeWin('final')" aria-label="Закрыть"></button></div><div class="wbody welcome"><div class="heart">♥</div><h2>И ещё кое-что…</h2><p class="letter">Я очень дорожу тобой, Алинка. Мне хочется снова пережить тот уютный момент, когда мы обнимались после прогулки, и создать с тобой ещё много таких воспоминаний.<br><br>Я счастлив, что могу называть тебя своей мандаринкой. Крепко обнимаю. Твой Ярославчик. <span class="orange">♥</span></p><p class="secret-hint">P.S. Котик, присмотрись к маленькой звёздочке, которая мерцает в углу. Она там не просто так… ✧</p></div></div>
+ <div class="window" id="final"><div class="whead"><span class="wtitle">♡ one_more_thing.txt</span><button class="close" onclick="closeWin('final')" aria-label="Закрыть"></button></div><div class="wbody welcome"><div class="heart">♥</div><h2>И ещё кое-что…</h2><div class="text-heart-wrap"><canvas id="heartTextCanvas" aria-label="Сердце, собранное из тёплых слов"></canvas></div><div class="text-heart-caption">сотни маленьких слов — одно большое чувство</div><p class="letter">Я очень дорожу тобой, Алинка. Мне хочется снова пережить тот уютный момент, когда мы обнимались после прогулки, и создать с тобой ещё много таких воспоминаний.<br><br>Я счастлив, что могу называть тебя своей мандаринкой. Крепко обнимаю. Твой Ярославчик. <span class="orange">♥</span></p><p class="secret-hint">P.S. Котик, присмотрись к маленькой звёздочке, которая мерцает в углу. Она там не просто так… ✧</p></div></div>
  <button class="secret-star" id="secretStar" aria-label="Секретный подарок" title="Котик, здесь спрятан ещё один подарочек — нажми на звёздочку!" onclick="revealSecretGift()">✧</button>
  <div class="secret-modal" id="secretModal" role="dialog" aria-modal="true" aria-labelledby="secretTitle" onclick="if(event.target===this)closeSecretGift()"><div class="secret-card"><button class="secret-close" onclick="closeSecretGift()" aria-label="Закрыть">×</button><span class="secret-emoji">🎁</span><div class="kicker" style="color:#b77745">ты нашла то, что я спрятал</div><h2 id="secretTitle">Моя внимательная мандаринка!</h2><p>Алиночка, ты нашла мой секретный подарочек! Я оставил его здесь, чтобы сделать тебе ещё один маленький сюрприз. Мне очень нравится тебя радовать. Обнимаю крепко-крепко. Твой Ярославчик ♡</p><button class="secret-send" onclick="sendSecretFound()">ОТПРАВИТЬ МНЕ, ЧТО НАШЛА ♡</button><div class="secret-found">СЕКРЕТ РАСКРЫТ · +100 К НЕЖНОСТИ</div></div></div>
  <audio id="audio" src="music.mp3" preload="none" loop></audio>
@@ -344,8 +363,8 @@ const $=s=>document.querySelector(s);
 let sceneLock=false;
 function lock(ms){sceneLock=true;setTimeout(()=>sceneLock=false,ms)}
 function enterWorld(){if(sceneLock)return;lock(1800);const a=$("#intro"),b=$("#desktop");a.classList.add("leaving");setTimeout(()=>{a.classList.remove("on");b.classList.add("on","arriving");setTimeout(()=>b.classList.remove("arriving"),1500)},520)}
-function openWin(id){if(id==="letter"&&window.restartLilyBuild)window.restartLilyBuild();if(sceneLock)return;lock(650);const w=$("#"+id);document.querySelectorAll(".window").forEach(x=>x.classList.remove("open","closing"));void w.offsetWidth;w.classList.add("open");for(let i=0;i<8;i++)sparkle()}
-function closeWin(id){const w=$("#"+id);if(!w||!w.classList.contains("open"))return;w.classList.add("closing");setTimeout(()=>w.classList.remove("open","closing"),300)}
+function openWin(id){if(id==="letter"&&window.restartLilyBuild)window.restartLilyBuild();if(id==="final"&&window.startWordHeart)window.startWordHeart();if(sceneLock)return;lock(650);const w=$("#"+id);document.querySelectorAll(".window").forEach(x=>x.classList.remove("open","closing"));void w.offsetWidth;w.classList.add("open");for(let i=0;i<8;i++)sparkle()}
+function closeWin(id){const w=$("#"+id);if(id==="final"&&window.stopWordHeart)window.stopWordHeart();if(!w||!w.classList.contains("open"))return;w.classList.add("closing");setTimeout(()=>w.classList.remove("open","closing"),300)}
 function toast(t){$("#toast").textContent=t;$("#toast").classList.add("show");clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>$("#toast").classList.remove("show"),2800)}
 function tickCountdown(){const target=new Date(2027,0,1,0,0,0,0).getTime();let n=Math.max(0,target-Date.now());const d=Math.floor(n/86400000);n%=86400000;const h=Math.floor(n/3600000);n%=3600000;const m=Math.floor(n/60000);const s=Math.floor(n%60000/1000);[["#cdD",d],["#cdH",h],["#cdM",m],["#cdS",s]].forEach(([id,v])=>$(id).textContent=String(v).padStart(2,"0"));if(target<=Date.now())$("#holidayNote").textContent="С Новым годом, моя мандаринка! 🍊"}tickCountdown();setInterval(tickCountdown,1000);
 const gifts=[
@@ -503,5 +522,32 @@ if(mode==="tree"){
 }
 if(document.visibilityState==="visible"&&(mode==="tree"||t-heartAt<1550))requestAnimationFrame(draw)}
 build();const treeObserver=new ResizeObserver(()=>{build();start=performance.now();mode="tree";heartAt=0});treeObserver.observe(cv);start=performance.now();requestAnimationFrame(draw)})();
+/* Сердце из слов — цифровая типографика, как в присланном видео. */
+(function(){
+ const canvas=document.getElementById("heartTextCanvas");if(!canvas)return;
+ const ctx=canvas.getContext("2d",{alpha:true});let w=320,h=180,dpr=1,raf=0,active=false,started=0,points=[];
+ const words=["мандаринка","котик","Алинка","Ярослав","тепло","обнимаю","улыбка","рядом","нежность","люблю","наша прогулка","ты и я","счастье","апельсин","♡","для тебя"];
+ function shape(x,y){const X=x*2-1,Y=(1-y)*2-1;return Math.pow(X*X+Y*Y-1,3)-X*X*Y*Y*Y<=0}
+ function resize(){
+  const r=canvas.getBoundingClientRect();w=Math.max(260,r.width||320);h=Math.max(140,r.height||180);dpr=Math.min(devicePixelRatio||1,1.5);
+  canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);points=[];
+  const cols=Math.max(24,Math.floor(w/7)),rows=Math.max(16,Math.floor(h/7));
+  for(let yy=0;yy<rows;yy++)for(let xx=0;xx<cols;xx++){const nx=xx/(cols-1),ny=yy/(rows-1);if(shape(nx,ny)&&Math.random()>.13)points.push({x:nx*w,y:ny*h,word:words[Math.floor(Math.random()*words.length)],phase:Math.random()*6.28,delay:Math.random()*.9})}
+ }
+ function frame(now){
+  if(!active)return;ctx.clearRect(0,0,w,h);const t=(now-started)/1000;
+  points.forEach((p,i)=>{const appear=Math.max(0,Math.min(1,(t-p.delay)/.75));if(!appear)return;const pulse=1+.025*Math.sin(t*2+p.phase),float=Math.sin(t*.8+p.phase)*1.1;
+   ctx.save();ctx.translate(w/2,h/2);ctx.scale(pulse,pulse);ctx.translate(-w/2,-h/2);ctx.globalAlpha=appear*(.58+.34*(.5+.5*Math.sin(t*1.6+p.phase)));
+   ctx.fillStyle=i%9===0?"#d77d49":i%4===0?"#668b6b":"#9b5b54";ctx.font=(i%11===0?"600 ":"500 ")+Math.max(5.3,Math.min(7.5,w/44))+"px ui-monospace,monospace";
+   ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(p.word,p.x,p.y+float);ctx.restore();
+  });
+  ctx.globalAlpha=.16+.08*Math.sin(t*1.4);ctx.strokeStyle="#f1c99b";ctx.lineWidth=1;ctx.beginPath();ctx.arc(w/2,h*.52,Math.min(w,h)*.43,0,Math.PI*2);ctx.stroke();ctx.globalAlpha=1;
+  raf=requestAnimationFrame(frame);
+ }
+ function start(){if(active)return;resize();active=true;started=performance.now();raf=requestAnimationFrame(frame)}
+ function stop(){active=false;cancelAnimationFrame(raf)}
+ window.startWordHeart=start;window.stopWordHeart=stop;
+ if("ResizeObserver"in window){new ResizeObserver(()=>{if(active){resize();started=performance.now()}}).observe(canvas)}
+})();
 </script>
 </body></html>
