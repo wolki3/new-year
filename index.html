@@ -818,72 +818,101 @@ if(mode==="tree"){
 }
 if(document.visibilityState==="visible"&&(mode==="tree"||t-heartAt<1550))requestAnimationFrame(draw)}
 build();const treeObserver=new ResizeObserver(()=>{build();start=performance.now();mode="tree";heartAt=0});treeObserver.observe(cv);start=performance.now();requestAnimationFrame(draw)})();
-/* Word-heart: a clean, recognizable heart filled with readable multilingual phrases.
-   Text is placed only horizontally or vertically (90 degrees). */
+/* Multilingual typographic heart: every phrase is placed inside a mathematically
+   sampled heart mask. Scanline word wrapping keeps the complete phrases inside the silhouette. */
 (function(){
  const canvas=document.getElementById("heartTextCanvas");if(!canvas)return;
- const ctx=canvas.getContext("2d",{alpha:true});let w=320,h=180,dpr=1,raf=0,active=false,started=0,items=[];
+ const ctx=canvas.getContext("2d",{alpha:true});
  const phrases=["Я тебя люблю","I love you","Je t’aime","Te amo","Ich liebe dich","Ti amo","Eu te amo","愛してる","사랑해","我爱你","Seni seviyorum","Ik hou van jou","Kocham cię","Jeg elsker deg","Σ’ αγαπώ","Te iubesc","Volim te","Amo-te"];
- const reds=["#ff244d","#ff315b","#f71945","#ff4968","#e9153e","#ff6680"];
- const heart=(t)=>({x:16*Math.pow(Math.sin(t),3),y:13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t)});
- function make(){
-  const rect=canvas.getBoundingClientRect();w=Math.max(270,rect.width||320);h=Math.max(170,rect.height||190);
-  dpr=Math.min(devicePixelRatio||1,1.5);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);items=[];
-  const scale=Math.min((w-18)/32,(h-18)/30),cx=w/2,cy=h/2+2;
-  const poly=[];for(let i=0;i<=900;i++){const p=heart(i/900*Math.PI*2);poly.push({x:cx+p.x*scale,y:cy-p.y*scale})}
-  function inside(x,y){let hit=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const a=poly[i],b=poly[j];if((a.y>y)!==(b.y>y)&&x<(b.x-a.x)*(y-a.y)/(b.y-a.y)+a.x)hit=!hit}return hit}
-  let seq=0;
-  // Horizontal phrases create the broad, unmistakable silhouette.
-  for(let y=cy-scale*14.4;y<=cy+scale*16;y+=Math.max(3.2,scale*.72)){
-   let left=-1;
-   for(let x=0;x<=w;x++){
-    const hit=x<w&&inside(x,y);
+ const colors=["#ff244d","#ff315b","#ff3e59","#f71945","#ff4968","#ff6680"];
+ let w=320,h=180,dpr=1,raf=0,active=false,started=0,rows=[];
+ const curve=t=>({x:16*Math.pow(Math.sin(t),3),y:13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t)});
+ function inside(x,y,poly){
+  let hit=false;
+  for(let i=0,j=poly.length-1;i<poly.length;j=i++){
+   const a=poly[i],b=poly[j];
+   if((a.y>y)!==(b.y>y)&&x<(b.x-a.x)*(y-a.y)/(b.y-a.y)+a.x)hit=!hit;
+  }
+  return hit;
+ }
+ function build(){
+  const rect=canvas.getBoundingClientRect();
+  w=Math.max(280,rect.width||320);h=Math.max(160,rect.height||180);
+  dpr=Math.min(window.devicePixelRatio||1,1.5);
+  canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);rows=[];
+  const scale=Math.min((w-18)/32,(h-18)/30),cx=w/2,top=(h-30*scale)/2;
+  const poly=[];
+  for(let i=0;i<=720;i++){
+   const p=curve(i/720*Math.PI*2);
+   poly.push({x:cx+p.x*scale,y:top+(13-p.y)*scale});
+  }
+  let phraseIndex=0,rowIndex=0;
+  const rowStep=Math.max(8.5,Math.min(11.5,h/17));
+  for(let y=top+4;y<h-top-2;y+=rowStep){
+   // Find exact inside spans for this scanline, then fill them with whole phrases.
+   const spans=[];let left=-1;
+   for(let x=0;x<=w;x+=1){
+    const hit=x<w&&inside(x,y,poly);
     if(hit&&left<0)left=x;
-    if(!hit&&left>=0){
-     const span=x-left;
-     if(span>=30){
-      const phrase=phrases[(seq*3+Math.floor(y))%phrases.length];
-      let font=Math.min(10.2,Math.max(5.2,span/(phrase.length*.62)));
-      ctx.font="800 "+font+"px Manrope,Arial,sans-serif";
-      while(ctx.measureText(phrase).width>span-7&&font>4.5){font-=.2;ctx.font="800 "+font+"px Manrope,Arial,sans-serif"}
-      if(ctx.measureText(phrase).width<=span-5)items.push({text:phrase,x:(left+x)/2,y,font,angle:0,delay:seq*.018,color:reds[seq%reds.length]});
-      seq++;
+    if(!hit&&left>=0){if(x-left>17)spans.push([left,x]);left=-1;}
+   }
+   const line=[];
+   for(const [x0,x1] of spans){
+    let x=x0+2,guard=0;
+    while(x<x1-4&&guard++<20){
+     let phrase=phrases[phraseIndex++%phrases.length];
+     let font=Math.min(9.2,Math.max(5.2,(x1-x0)/(phrase.length*.68)));
+     ctx.font="800 "+font+"px Manrope,Arial,sans-serif";
+     let available=x1-x-2,tw=ctx.measureText(phrase).width;
+     // Keep each complete inscription intact; choose a shorter translation if needed.
+     while(tw>available&&font>4.7){font-=.25;ctx.font="800 "+font+"px Manrope,Arial,sans-serif";tw=ctx.measureText(phrase).width;}
+     if(tw>available){
+      let tries=0;
+      while(tw>available&&tries++<phrases.length){
+       phrase=phrases[phraseIndex++%phrases.length];
+       font=Math.min(8.4,Math.max(4.8,available/(phrase.length*.68)));
+       ctx.font="800 "+font+"px Manrope,Arial,sans-serif";tw=ctx.measureText(phrase).width;
+      }
      }
-     left=-1;
+     if(tw>available)break;
+     line.push({text:phrase,x:x+tw/2,y,font,color:colors[(rowIndex+line.length)%colors.length],delay:rowIndex*.075+line.length*.025});
+     x+=tw+Math.max(2,font*.28);
     }
    }
-  }
-  // A few vertical phrases (exactly 90°) reinforce the sides without crossing the outline.
-  for(const fraction of [-.67,.67]){
-   const x=cx+fraction*scale*16;
-   let top=cy,bottom=cy;
-   for(let y=0;y<h;y+=1.5)if(inside(x,y)){top=Math.min(top,y);bottom=Math.max(bottom,y)}
-   const span=bottom-top,phrase=phrases[(seq*5+4)%phrases.length];
-   if(span>65){
-    let font=Math.min(9,Math.max(5.2,span/(phrase.length*.62)));
-    ctx.font="800 "+font+"px Manrope,Arial,sans-serif";
-    while(ctx.measureText(phrase).width>span-10&&font>4.5){font-=.2;ctx.font="800 "+font+"px Manrope,Arial,sans-serif"}
-    if(ctx.measureText(phrase).width<=span-8)items.push({text:phrase,x,y:(top+bottom)/2,font,angle:Math.PI/2,delay:seq*.018,color:reds[(seq+2)%reds.length]});
-    seq++;
-   }
+   if(line.length)rows.push(line);
+   rowIndex++;
   }
  }
- function draw(now){
-  if(!active)return;ctx.clearRect(0,0,w,h);const t=(now-started)/1000;
-  for(const p of items){
-   const q=Math.max(0,Math.min(1,(t-p.delay)/.72));if(q<=0)continue;
-   const ease=1-Math.pow(1-q,3);
-   ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.angle);ctx.globalAlpha=Math.min(1,q*1.6);
-   ctx.fillStyle=p.color;ctx.shadowColor="#ff244d";ctx.shadowBlur=5;
-   ctx.font="800 "+p.font+"px Manrope,Arial,sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";
-   ctx.fillText(p.text,0,(1-ease)*9);ctx.restore();
-  }
-  raf=requestAnimationFrame(draw);
+ function paint(now){
+  if(!active)return;
+  ctx.clearRect(0,0,w,h);
+  const elapsed=(now-started)/1000;
+  let unfinished=false;
+  rows.forEach(line=>line.forEach(p=>{
+   const q=Math.max(0,Math.min(1,(elapsed-p.delay)/.48));
+   if(q<1)unfinished=true;
+   if(q<=0)return;
+   ctx.save();ctx.globalAlpha=q;
+   ctx.fillStyle=p.color;ctx.shadowColor="#ff244d";ctx.shadowBlur=2.5;
+   ctx.font="800 "+p.font+"px Manrope,Arial,sans-serif";
+   ctx.textAlign="center";ctx.textBaseline="middle";
+   ctx.fillText(p.text,p.x,p.y);
+   ctx.restore();
+  }));
+  if(unfinished)raf=requestAnimationFrame(paint);
+  else active=false;
  }
- function start(){if(active)return;make();active=true;started=performance.now();raf=requestAnimationFrame(draw)}
- function stop(){active=false;cancelAnimationFrame(raf)}
+ function start(){
+  cancelAnimationFrame(raf);build();active=true;started=performance.now();
+  raf=requestAnimationFrame(paint);
+ }
+ function stop(){active=false;cancelAnimationFrame(raf);}
  window.startWordHeart=start;window.stopWordHeart=stop;
- if("ResizeObserver"in window)new ResizeObserver(()=>{if(active){make();started=performance.now()}}).observe(canvas);
-})();;;
+ if("ResizeObserver"in window){
+  let resizeTimer=0;
+  new ResizeObserver(()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(active)start();},120)}).observe(canvas);
+ }
+})();
 </script>
 </body></html>
