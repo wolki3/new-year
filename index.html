@@ -564,6 +564,14 @@ button:active{ -webkit-tap-highlight-color:transparent }
 @keyframes buttonBreath{0%,100%{box-shadow:0 10px 35px #ef9a5940}50%{box-shadow:0 12px 42px #ef9a5966}}
 @media(prefers-reduced-motion:reduce){#desktop:after,#desktop .fir,#desktop .hill,#desktop .appicon .ico,#desktop .brand span,#intro .btn{animation:none!important}}
 
+
+/* Letter window: keep native scrolling, remove the broken close control and visible scrollbar. */
+#letter .whead .close{display:none!important}
+#letter .whead{justify-content:flex-start!important}
+#letter .wbody{scrollbar-width:none!important;-ms-overflow-style:none!important}
+#letter .wbody::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+#letter .lily-build{display:block;max-width:100%;margin-left:auto;margin-right:auto}
+
 </style>
 </head>
 <body>
@@ -800,9 +808,22 @@ document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;const modal=$
    ctx.globalAlpha=q;ctx.fillStyle=p.color;ctx.font=`600 ${p.size}px monospace`;
    ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(p.glyph,p.x,p.y+(1-q)*8);
   }
-  // После сборки символов проявляются реалистичные лепестки и листья.
+  // Стебли сводятся в одну точку, чтобы букет выглядел собранным, а не парящим.
   const bloom=Math.max(0,Math.min(1,(t-1.45)/.85));
   if(bloom>0){
+   const tieX=W*.5,tieY=H*.88,baseY=H*.97;
+   ctx.save();ctx.globalAlpha=bloom;ctx.lineCap="round";ctx.lineJoin="round";
+   flowers.forEach((f,i)=>{
+    const startX=tieX+(f.x-tieX)*.12,startY=tieY+(f.y-tieY)*.18;
+    ctx.beginPath();ctx.moveTo(f.x,f.y+8*f.scale);
+    ctx.bezierCurveTo(f.x+(startX-f.x)*.18,f.y+(tieY-f.y)*.45,startX,tieY-8,tieX+(f.x-tieX)*.12,baseY);
+    ctx.strokeStyle=i%2?"#739b72":"#547d60";ctx.lineWidth=2.2*f.scale;ctx.stroke();
+   });
+   // Небольшая перевязка в основании объединяет все стебли в букет.
+   ctx.translate(tieX,tieY+8);ctx.rotate(-.08);
+   const band=ctx.createLinearGradient(-24,0,24,0);band.addColorStop(0,"#c77d45");band.addColorStop(.5,"#ffd09a");band.addColorStop(1,"#a95d39");
+   ctx.fillStyle=band;ctx.beginPath();ctx.roundRect(-22,-5,44,10,4);ctx.fill();
+   ctx.restore();
    flowers.forEach(f=>drawLily(f,bloom));
    const leaves=[
     [W*.28,H*.77,-2.75,W*.22,13],[W*.42,H*.83,-2.25,W*.19,12],
