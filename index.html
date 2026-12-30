@@ -590,6 +590,64 @@ button:active{ -webkit-tap-highlight-color:transparent }
 .window .wbody{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
 @media(max-width:560px){.window .whead{flex-basis:38px;min-height:38px}}
 
+
+/* Smooth, iPhone-friendly window motion and reliable fixed titlebar. */
+.window{
+ display:flex;flex-direction:column;min-height:0;
+ overflow:hidden!important;
+ filter:none;
+ transition:opacity .32s ease,transform .46s cubic-bezier(.2,.8,.2,1);
+ will-change:transform,opacity;
+}
+.window.open{
+ animation:windowZoom .58s cubic-bezier(.2,.8,.2,1) both;
+}
+.window.closing{
+ animation:none;
+ filter:none;
+ transition:opacity .28s ease,transform .34s cubic-bezier(.4,0,.8,.2);
+}
+@keyframes windowZoom{
+ 0%{opacity:0;transform:translate(-50%,-46%) scale(.91)}
+ 72%{opacity:1;transform:translate(-50%,-50%) scale(1.012)}
+ 100%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+}
+.window .whead{
+ position:relative!important;top:auto!important;
+ flex:0 0 43px;min-height:43px;
+ z-index:5;
+}
+.window .close{
+ z-index:6;touch-action:manipulation;
+ -webkit-tap-highlight-color:transparent;
+}
+.window .wbody{
+ flex:1 1 auto;min-height:0;
+ overflow-y:auto;overflow-x:hidden;
+ -webkit-overflow-scrolling:touch;
+ overscroll-behavior:contain;
+ touch-action:pan-y;
+}
+@media(max-width:560px){
+ .window .whead{flex-basis:38px;min-height:38px}
+ .window .wbody{padding:13px}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .appicon .ico{transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s}
+ .appicon:hover .ico{transform:translateY(-3px) scale(1.055);border-color:#b9f4d0aa;box-shadow:0 12px 26px #0005,0 0 22px #55d99525}
+}
+.appicon:active .ico{transform:scale(.94)}
+.task{transition:transform .28s cubic-bezier(.2,.8,.2,1),background-color .28s,border-color .28s}
+.close:active{transform:rotate(90deg) scale(.9)}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{
+  animation-duration:.01ms!important;
+  animation-iteration-count:1!important;
+  scroll-behavior:auto!important;
+  transition-duration:.01ms!important;
+ }
+}
+
 </style>
 </head>
 <body>
@@ -650,8 +708,42 @@ const $=s=>document.querySelector(s);
 let sceneLock=false;
 function lock(ms){sceneLock=true;setTimeout(()=>sceneLock=false,ms)}
 function enterWorld(){if(sceneLock)return;lock(1800);const a=$("#intro"),b=$("#desktop");a.classList.add("leaving");setTimeout(()=>{a.classList.remove("on");b.classList.add("on","arriving");setTimeout(()=>b.classList.remove("arriving"),1500)},520)}
-function openWin(id){if(sceneLock)return;lock(650);const w=$("#"+id);if(!w)return;clearTimeout(w.__closeTimer);w.classList.remove("closing");document.querySelectorAll(".window.open").forEach(x=>{if(x!==w){clearTimeout(x.__closeTimer);x.classList.add("closing");x.__closeTimer=setTimeout(()=>{x.classList.remove("open","closing");x.__closeTimer=0},460)}});if(id==="letter"&&window.restartLilyBuild)window.restartLilyBuild();if(id==="final"&&window.startWordHeart)window.startWordHeart();void w.offsetWidth;w.classList.add("open");for(let i=0;i<12;i++)sparkle(innerWidth*(.2+Math.random()*.6),innerHeight*(.25+Math.random()*.45))}
-function closeWin(id){const w=$("#"+id);if(!w||!w.classList.contains("open")||w.classList.contains("closing"))return;clearTimeout(w.__closeTimer);w.classList.add("closing");if(id==="final"&&window.stopWordHeart)setTimeout(()=>{if(w.classList.contains("closing"))window.stopWordHeart()},360);w.__closeTimer=setTimeout(()=>{w.classList.remove("open","closing");w.__closeTimer=0},460)}
+function openWin(id){
+ if(sceneLock)return;
+ const w=$("#"+id);if(!w)return;
+ lock(520);
+ w.__motionToken=(w.__motionToken||0)+1;
+ clearTimeout(w.__closeTimer);w.__closeTimer=0;
+ w.classList.remove("closing");
+ document.querySelectorAll(".window.open").forEach(x=>{
+  if(x===w)return;
+  x.__motionToken=(x.__motionToken||0)+1;
+  const token=x.__motionToken;
+  clearTimeout(x.__closeTimer);x.classList.add("closing");
+  x.__closeTimer=setTimeout(()=>{
+   if(x.__motionToken!==token)return;
+   x.classList.remove("open","closing");x.__closeTimer=0;
+  },460);
+ });
+ if(id==="letter"&&window.restartLilyBuild)window.restartLilyBuild();
+ if(id==="final"&&window.startWordHeart)window.startWordHeart();
+ void w.offsetWidth;w.classList.add("open");
+ for(let i=0;i<8;i++)sparkle(innerWidth*(.2+Math.random()*.6),innerHeight*(.25+Math.random()*.45));
+}
+function closeWin(id){
+ const w=$("#"+id);
+ if(!w||!w.classList.contains("open")||w.classList.contains("closing"))return;
+ w.__motionToken=(w.__motionToken||0)+1;
+ const token=w.__motionToken;
+ clearTimeout(w.__closeTimer);w.classList.add("closing");
+ if(id==="final"&&window.stopWordHeart)setTimeout(()=>{
+  if(w.__motionToken===token&&w.classList.contains("closing"))window.stopWordHeart();
+ },360);
+ w.__closeTimer=setTimeout(()=>{
+  if(w.__motionToken!==token)return;
+  w.classList.remove("open","closing");w.__closeTimer=0;
+ },460);
+}
 function toast(t){$("#toast").textContent=t;$("#toast").classList.add("show");clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>$("#toast").classList.remove("show"),2800)}
 function tickCountdown(){const target=new Date(2027,0,1,0,0,0,0).getTime();let n=Math.max(0,target-Date.now());const d=Math.floor(n/86400000);n%=86400000;const h=Math.floor(n/3600000);n%=3600000;const m=Math.floor(n/60000);const s=Math.floor(n%60000/1000);[["#cdD",d],["#cdH",h],["#cdM",m],["#cdS",s]].forEach(([id,v])=>$(id).textContent=String(v).padStart(2,"0"));if(target<=Date.now())$("#holidayNote").textContent="С Новым годом, моя мандаринка! 🍊"}tickCountdown();setInterval(tickCountdown,1000);
 const gifts=[
