@@ -379,6 +379,37 @@ button:active{ -webkit-tap-highlight-color:transparent }
 }
 @media(prefers-reduced-motion:reduce){.text-heart-wrap:after{animation:none}.case{will-change:auto}}
 
+
+/* FINAL REVEAL — immersive dark stage, no card around the word-heart */
+#final{
+ background:radial-gradient(ellipse at 50% 34%,rgba(75,10,27,.24),transparent 58%),linear-gradient(160deg,#030609 0%,#080b10 48%,#10070d 100%)!important;
+ color:#fff1f3!important;border:1px solid rgba(255,73,104,.2)!important;
+ box-shadow:0 28px 100px rgba(0,0,0,.78),0 0 70px rgba(150,12,43,.12)!important;
+ transition:opacity .55s,transform .7s,filter .55s,background .8s!important;
+}
+#final .whead{background:linear-gradient(90deg,rgba(8,10,15,.98),rgba(29,8,17,.96))!important;border-bottom:1px solid rgba(255,91,120,.2)!important;color:#ffe9ed!important}
+#final .wtitle{color:#ff9bac!important}
+#final .close{background:rgba(255,255,255,.07)!important;border-color:rgba(255,117,143,.32)!important;color:#ffdce3!important}
+#final .wbody{background:transparent!important;padding:clamp(18px,4vw,32px)}
+#final .heart{display:none!important}
+#final h2{color:#fff0f2!important;text-shadow:0 0 28px rgba(255,35,78,.2)!important;margin:8px 0 20px!important}
+#final .text-heart-wrap{
+ width:100%!important;height:clamp(300px,48vh,430px)!important;
+ margin:12px auto 16px!important;padding:0!important;overflow:visible!important;
+ display:grid!important;place-items:center!important;
+ border:0!important;border-radius:0!important;background:transparent!important;
+ box-shadow:none!important;
+}
+#final .text-heart-wrap:after{display:none!important}
+#final #heartTextCanvas{width:100%!important;height:100%!important;filter:drop-shadow(0 0 13px rgba(255,28,69,.22))}
+#final .text-heart-caption{color:rgba(255,190,201,.72)!important;margin:0 auto 18px!important}
+#final .letter{color:#ffe8ec!important;text-shadow:0 1px 12px rgba(0,0,0,.4)}
+#final .secret-hint{color:#ffc4ce!important;background:rgba(255,255,255,.045)!important;border:1px solid rgba(255,103,132,.18)!important}
+#final.open .text-heart-wrap{animation:heartStageReveal 1.05s cubic-bezier(.16,1,.3,1) .18s both!important}
+@keyframes heartStageReveal{0%{opacity:0;transform:scale(.62);filter:blur(16px)}65%{opacity:1;transform:scale(1.045);filter:blur(0)}100%{opacity:1;transform:scale(1)}}
+@media(max-width:560px){#final .text-heart-wrap{height:clamp(290px,43vh,370px)!important;margin:10px auto 14px!important}#final .wbody{padding:16px 14px 22px}}
+@media(prefers-reduced-motion:reduce){#final.open .text-heart-wrap{animation:none!important}}
+
 </style>
 </head>
 <body>
