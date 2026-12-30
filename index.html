@@ -194,6 +194,96 @@ h1{font-size:clamp(54px,11vw,112px);line-height:.84;margin:12px 0;letter-spacing
  .window{background:linear-gradient(145deg,#0b3027f5,#071f1bf8)}
 }
 
+
+/* Interaction and motion fixes: stable taps, smooth transitions, delayed gift reveal. */
+*,*::before,*::after{
+ -webkit-tap-highlight-color:transparent;
+}
+button,a,[role="button"]{
+ touch-action:manipulation;
+ -webkit-appearance:none;
+ appearance:none;
+}
+button:focus{outline:none}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+button:active{ -webkit-tap-highlight-color:transparent }
+.window{
+ transition:opacity .28s ease,transform .38s cubic-bezier(.2,.75,.25,1),visibility .28s ease;
+ filter:none;
+ backface-visibility:hidden;
+ -webkit-backface-visibility:hidden;
+}
+.window.open{
+ animation:windowZoomSmooth .42s cubic-bezier(.2,.75,.25,1) both;
+ will-change:transform,opacity;
+}
+@keyframes windowZoomSmooth{
+ from{opacity:0;transform:translate3d(-50%,-48%,0) scale(.965)}
+ to{opacity:1;transform:translate3d(-50%,-50%,0) scale(1)}
+}
+.window.closing{
+ opacity:0;
+ transform:translate3d(-50%,-49%,0) scale(.975);
+ filter:none;
+}
+.window.open .wbody>*{
+ animation:contentInSmooth .38s ease-out both;
+}
+@keyframes contentInSmooth{
+ from{opacity:0;transform:translate3d(0,8px,0)}
+ to{opacity:1;transform:translate3d(0,0,0)}
+}
+.appicon,.task,.btn,.close{
+ transition:transform .18s ease,background-color .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.appicon:active,.task:active{transform:scale(.96)}
+.btn:active{transform:scale(.975)}
+.gift-reveal{
+ visibility:hidden;
+ max-height:0;
+ opacity:0;
+ overflow:hidden;
+ transform:translate3d(0,10px,0);
+ transition:max-height .45s ease,opacity .28s ease,transform .35s ease,visibility 0s linear .45s;
+}
+.gift-stage.revealed .gift-reveal{
+ visibility:visible;
+ max-height:230px;
+ opacity:1;
+ transform:translate3d(0,0,0);
+ transition:max-height .45s ease,opacity .32s ease,transform .35s ease,visibility 0s;
+}
+.gift-reveal[aria-hidden="true"] .reveal-icon,
+.gift-reveal[aria-hidden="true"] .reveal-title,
+.gift-reveal[aria-hidden="true"] #revealText{display:none}
+.gift-stage.opening .case{
+ animation-duration:1s!important;
+}
+.gift-stage.opening .case-top{
+ animation-duration:.72s!important;
+}
+.gift-stage.opening .case-gem{
+ animation-duration:.72s!important;
+}
+.gift-stage.opening .case-aura{
+ animation-duration:.85s!important;
+}
+.case-wrap,.case,.case-top,.case-face,.case-gem{
+ backface-visibility:hidden;
+ -webkit-backface-visibility:hidden;
+}
+@media(max-width:560px){
+ .window{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+ .window.open{will-change:transform,opacity}
+ .window.open .wbody>*{animation-duration:.3s}
+ .case{transform-style:preserve-3d}
+}
+@media(prefers-reduced-motion:reduce){
+ .window.open,.window.open .wbody>*,.gift-stage.opening .case,.gift-stage.opening .case-top,
+ .gift-stage.opening .case-gem,.gift-stage.opening .case-aura{animation:none!important}
+ .gift-reveal,.gift-stage.revealed .gift-reveal{transition:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -237,7 +327,7 @@ h1{font-size:clamp(54px,11vw,112px);line-height:.84;margin:12px 0;letter-spacing
    <div class="case-wrap"><div class="case-aura"></div><div class="case" id="giftCase"><div class="case-top"><span>Y + A</span><i>✦</i></div><div class="case-face"><div class="case-gem">?</div><div class="case-code">PERSONAL DROP · 2027</div></div><div class="case-base"></div><div class="case-glint"></div></div></div>
    <div class="gift-caption" id="giftCaption">Маленький сюрприз для мандаринки</div>
    <p class="gift-instruction" id="giftInstruction">Открой кейс — я приготовил кое-что особенное.</p>
-   <div class="gift-reveal" id="giftReveal" aria-live="polite"><div class="reveal-icon" id="revealIcon">🫂</div><div class="reveal-title" id="revealTitle"></div><p id="revealText"></p></div>
+   <div class="gift-reveal" id="giftReveal" aria-live="polite" aria-hidden="true"><div class="reveal-icon" id="revealIcon"></div><div class="reveal-title" id="revealTitle"></div><p id="revealText"></p></div>
    <button class="btn gift-open-btn" id="giftAction" onclick="openGiftCase()">ОТКРЫТЬ КЕЙС ↗</button>
    <div class="gift-dots" id="giftDots"><i class="current"></i><i></i><i></i><i></i><i></i><i></i></div>
   </div>
@@ -255,7 +345,7 @@ let sceneLock=false;
 function lock(ms){sceneLock=true;setTimeout(()=>sceneLock=false,ms)}
 function enterWorld(){if(sceneLock)return;lock(1800);const a=$("#intro"),b=$("#desktop");a.classList.add("leaving");setTimeout(()=>{a.classList.remove("on");b.classList.add("on","arriving");setTimeout(()=>b.classList.remove("arriving"),1500)},520)}
 function openWin(id){if(id==="letter"&&window.restartLilyBuild)window.restartLilyBuild();if(sceneLock)return;lock(650);const w=$("#"+id);document.querySelectorAll(".window").forEach(x=>x.classList.remove("open","closing"));void w.offsetWidth;w.classList.add("open");for(let i=0;i<8;i++)sparkle()}
-function closeWin(id){const w=$("#"+id);w.classList.add("closing");setTimeout(()=>w.classList.remove("open","closing"),350)}
+function closeWin(id){const w=$("#"+id);if(!w||!w.classList.contains("open"))return;w.classList.add("closing");setTimeout(()=>w.classList.remove("open","closing"),300)}
 function toast(t){$("#toast").textContent=t;$("#toast").classList.add("show");clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>$("#toast").classList.remove("show"),2800)}
 function tickCountdown(){const target=new Date(2027,0,1,0,0,0,0).getTime();let n=Math.max(0,target-Date.now());const d=Math.floor(n/86400000);n%=86400000;const h=Math.floor(n/3600000);n%=3600000;const m=Math.floor(n/60000);const s=Math.floor(n%60000/1000);[["#cdD",d],["#cdH",h],["#cdM",m],["#cdS",s]].forEach(([id,v])=>$(id).textContent=String(v).padStart(2,"0"));if(target<=Date.now())$("#holidayNote").textContent="С Новым годом, моя мандаринка! 🍊"}tickCountdown();setInterval(tickCountdown,1000);
 const gifts=[
@@ -267,8 +357,8 @@ const gifts=[
  {icon:"🍊",title:"Запас мандариновой нежности",text:"Дарю тебе безлимитные обнимашки, заботу и глупые милости. Люблю, моя мандаринка. Твой Ярославчик."}
 ];
 let giftIndex=0,giftBusy=false;
-function renderGift(){const g=gifts[giftIndex],stage=$("#giftStage");stage.dataset.gift=giftIndex;stage.classList.remove("revealed","opening");$("#giftProgress").innerHTML=`ПОДАРОК ${giftIndex+1} ИЗ ${gifts.length} <span>✦ ✦ ✦ ✦ ✦ ✦</span>`;$("#giftCaption").textContent="Маленький сюрприз для мандаринки";$("#giftInstruction").textContent="Нажми на кейс — внутри кое-что для тебя.";$("#revealIcon").textContent=g.icon;$("#revealTitle").textContent="";$("#revealText").textContent="";$("#giftAction").textContent="ОТКРЫТЬ КЕЙС ↗";$("#giftAction").disabled=false;$("#giftReveal").style.maxHeight="";document.querySelectorAll("#giftDots i").forEach((d,i)=>d.classList.toggle("current",i===giftIndex))}
-function openGiftCase(){if(giftBusy)return;const stage=$("#giftStage"),btn=$("#giftAction");if(!stage.classList.contains("revealed")){giftBusy=true;btn.disabled=true;stage.classList.add("opening");$("#giftInstruction").textContent="Сюрприз раскрывается…";setTimeout(()=>{stage.classList.remove("opening");stage.classList.add("revealed");const gift=gifts[giftIndex];$("#revealTitle").textContent=gift.title;$("#revealText").textContent=gift.text;$("#revealIcon").textContent=gift.icon;$("#giftInstruction").textContent="Я приготовил это специально для тебя. ♡";btn.disabled=false;btn.textContent=giftIndex===gifts.length-1?"ОТКРЫТЬ ЕЩЁ РАЗ ↻":"СЛЕДУЮЩИЙ ПОДАРОК ↗";giftBusy=false;for(let i=0;i<26;i++)sparkle()},1300)}else{giftBusy=true;giftIndex=(giftIndex+1)%gifts.length;stage.classList.add("changing");setTimeout(()=>{renderGift();stage.classList.remove("changing");giftBusy=false},350)}}
+function renderGift(){const g=gifts[giftIndex],stage=$("#giftStage");$("#giftReveal").setAttribute("aria-hidden","true");stage.dataset.gift=giftIndex;stage.classList.remove("revealed","opening");$("#giftProgress").innerHTML=`ПОДАРОК ${giftIndex+1} ИЗ ${gifts.length} <span>✦ ✦ ✦ ✦ ✦ ✦</span>`;$("#giftCaption").textContent="Маленький сюрприз для мандаринки";$("#giftInstruction").textContent="Нажми на кейс — внутри кое-что для тебя.";$("#revealIcon").textContent="";$("#giftReveal").setAttribute("aria-hidden","true");$("#revealTitle").textContent="";$("#revealText").textContent="";$("#giftAction").textContent="ОТКРЫТЬ КЕЙС ↗";$("#giftAction").disabled=false;$("#giftReveal").style.maxHeight="";document.querySelectorAll("#giftDots i").forEach((d,i)=>d.classList.toggle("current",i===giftIndex))}
+function openGiftCase(){if(giftBusy)return;const stage=$("#giftStage"),btn=$("#giftAction");if(!stage.classList.contains("revealed")){giftBusy=true;btn.disabled=true;stage.classList.add("opening");$("#giftInstruction").textContent="Сюрприз раскрывается…";setTimeout(()=>{stage.classList.remove("opening");stage.classList.add("revealed");const gift=gifts[giftIndex];$("#revealIcon").textContent=gift.icon;$("#giftReveal").setAttribute("aria-hidden","false");$("#revealTitle").textContent=gift.title;$("#revealText").textContent=gift.text;$("#revealIcon").textContent=gift.icon;$("#giftInstruction").textContent="Я приготовил это специально для тебя. ♡";btn.disabled=false;btn.textContent=giftIndex===gifts.length-1?"ОТКРЫТЬ ЕЩЁ РАЗ ↻":"СЛЕДУЮЩИЙ ПОДАРОК ↗";giftBusy=false;for(let i=0;i<26;i++)sparkle()},1300)}else{giftBusy=true;giftIndex=(giftIndex+1)%gifts.length;stage.classList.add("changing");setTimeout(()=>{renderGift();stage.classList.remove("changing");giftBusy=false},350)}}
 renderGift();
 function sparkle(x=innerWidth*(.25+Math.random()*.5),y=innerHeight*(.2+Math.random()*.6)){sparks.push({x,y,vx:(Math.random()-.5)*3,vy:-Math.random()*3-1,t:1,r:Math.random()*3+1})}
 async function toggleMusic(){const a=$("#audio");if(a.paused){try{await a.play();toast("Музыка включена ♫")}catch(e){toast("Положи music.mp3 рядом с index.html и нажми ещё раз.")}}else{a.pause();toast("Музыка на паузе")}}
