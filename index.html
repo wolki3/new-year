@@ -520,6 +520,29 @@ button:active{ -webkit-tap-highlight-color:transparent }
 @keyframes secretGiftOpen{0%{transform:scale(1) rotate(0);filter:drop-shadow(0 0 12px #ffcf83)}45%{transform:scale(1.55) rotate(-12deg);filter:drop-shadow(0 0 34px #fff0b0)}75%{transform:scale(1.2) rotate(8deg)}100%{transform:scale(1);filter:drop-shadow(0 0 18px #ffcf83)}}
 .secret-card.gift-open .kicker,.secret-card.gift-open h2,.secret-card.gift-open p,.secret-card.gift-open .secret-send,.secret-card.gift-open .secret-found{opacity:1;transform:none}
 .secret-card.gift-open .kicker{transition-delay:.22s}.secret-card.gift-open h2{transition-delay:.34s}.secret-card.gift-open p{transition-delay:.48s}.secret-card.gift-open .secret-send,.secret-card.gift-open .secret-found{transition-delay:.62s}
+
+#secretModal{background:#000!important;backdrop-filter:none!important;z-index:40!important}
+#fx{z-index:0}
+.secret-card{background:transparent!important;border:0!important;box-shadow:none!important;color:#fff!important;max-width:520px!important;padding:30px 20px!important}
+.secret-card .secret-close{color:#fff!important}
+.secret-card .kicker,.secret-card h2,.secret-card p,.secret-card .secret-send,.secret-card .secret-found{color:#fff!important}
+.secret-card .kicker,.secret-card h2,.secret-card p,.secret-card .secret-send,.secret-card .secret-found{opacity:0;transform:translateY(12px);transition:opacity .55s ease,transform .6s ease}
+.secret-case{position:relative;width:190px;height:150px;margin:12px auto 28px;perspective:700px;filter:drop-shadow(0 18px 22px #000)}
+.secret-case-body{position:absolute;left:8px;right:8px;bottom:8px;height:105px;border:2px solid #ffc078;border-radius:10px 10px 16px 16px;background:linear-gradient(135deg,#f6a15b,#a64c32 60%,#54251f);box-shadow:inset 0 0 0 5px #5b2b2877,inset 0 0 28px #ffe0a255;overflow:hidden}
+.secret-case-ribbon{position:absolute;left:50%;top:0;bottom:0;width:24px;transform:translateX(-50%);background:linear-gradient(90deg,#ffdf9a,#fff4d2,#c98345)}
+.secret-case-seal{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:52px;height:52px;border-radius:50%;border:2px solid #fff0bd;background:radial-gradient(circle,#f8d994,#a65b38);color:#fff;font-size:26px;box-shadow:0 0 24px #ffc078aa}
+.secret-case-lid{position:absolute;z-index:2;left:0;top:17px;width:190px;height:38px;border:2px solid #ffe2a7;border-radius:9px;background:linear-gradient(120deg,#ffe0a1,#d78a4d 62%,#9a4e32);box-shadow:0 6px 16px #0009;transform-origin:12% 100%}
+.secret-case-lid i{display:block;width:28px;height:28px;border:5px solid #ffe7b5;border-radius:50% 50% 8px 50%;position:absolute;top:-23px;left:48px;transform:rotate(35deg)}
+.secret-case-lid i:last-child{left:auto;right:48px;transform:scaleX(-1) rotate(35deg)}
+.secret-case-lid b{position:absolute;left:50%;top:0;bottom:0;width:24px;transform:translateX(-50%);background:linear-gradient(90deg,#ffe8b1,#fff6dc,#c98345)}
+.secret-case-foot{position:absolute;bottom:0;left:3px;width:184px;height:12px;border-radius:4px;background:linear-gradient(90deg,#633329,#e6a05d,#633329)}
+.secret-modal.show .secret-case{animation:caseArrive .8s cubic-bezier(.16,1,.3,1) both}
+@keyframes caseArrive{0%{opacity:0;transform:translateY(45px) scale(.65)}70%{opacity:1;transform:translateY(-5px) scale(1.05)}100%{opacity:1;transform:none}}
+.secret-modal.gift-open .secret-case-lid{animation:secretLidOpen 1s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes secretLidOpen{to{transform:translate(-8px,-78px) rotate(-34deg);opacity:.2}}
+.secret-modal.gift-open .secret-card .kicker,.secret-modal.gift-open .secret-card h2,.secret-modal.gift-open .secret-card p,.secret-modal.gift-open .secret-card .secret-send,.secret-modal.gift-open .secret-card .secret-found{opacity:1;transform:none}
+.secret-modal.gift-open .secret-card .kicker{transition-delay:.18s}.secret-modal.gift-open .secret-card h2{transition-delay:.3s}.secret-modal.gift-open .secret-card p{transition-delay:.44s}.secret-modal.gift-open .secret-card .secret-send,.secret-modal.gift-open .secret-card .secret-found{transition-delay:.58s}
+@media(max-width:560px){.secret-case{transform:scale(.88);margin:0 auto 12px}.secret-card h2{font-size:clamp(28px,8vw,40px)!important}.secret-card p{font-size:13px!important;line-height:1.6!important}}
 </style>
 </head>
 <body>
@@ -570,7 +593,7 @@ button:active{ -webkit-tap-highlight-color:transparent }
  </div></div>
  <div class="window" id="final"><div class="whead"><span class="wtitle">♡ one_more_thing.txt</span><button class="close" onclick="closeWin('final')" aria-label="Закрыть"></button></div><div class="wbody welcome"><div class="heart">♥</div><h2>И ещё кое-что…</h2><div class="text-heart-wrap"><canvas id="heartTextCanvas" aria-label="Сердце, собранное из тёплых слов"></canvas></div><div class="text-heart-caption">сотни маленьких слов — одно большое чувство</div><p class="letter">Я очень дорожу тобой, Алинка. Мне хочется снова пережить тот уютный момент, когда мы обнимались после прогулки, и создать с тобой ещё много таких воспоминаний.<br><br>Я счастлив, что могу называть тебя своей мандаринкой. Крепко обнимаю. Твой Ярославчик. <span class="orange">♥</span></p><p class="secret-hint">P.S. Котик, присмотрись к маленькой звёздочке, которая мерцает в углу. Она там не просто так… ✧</p></div></div>
  <button class="secret-star" id="secretStar" aria-label="Секретный подарок" title="Котик, здесь спрятан ещё один подарочек — нажми на звёздочку!" onclick="revealSecretGift()">✧</button>
- <div class="secret-modal" id="secretModal" role="dialog" aria-modal="true" aria-labelledby="secretTitle" onclick="if(event.target===this)closeSecretGift()"><div class="secret-card"><button class="secret-close" onclick="closeSecretGift()" aria-label="Закрыть">×</button><span class="secret-emoji">🎁</span><div class="kicker" style="color:#b77745">ты нашла то, что я спрятал</div><h2 id="secretTitle">Моя внимательная мандаринка!</h2><p>Алиночка, ты нашла мой секретный подарочек! Я оставил его здесь, чтобы сделать тебе ещё один маленький сюрприз. Мне очень нравится тебя радовать. Обнимаю крепко-крепко. Твой Ярославчик ♡</p><button class="secret-send" onclick="sendSecretFound()">ОТПРАВИТЬ МНЕ, ЧТО НАШЛА ♡</button><div class="secret-found">СЕКРЕТ РАСКРЫТ · +100 К НЕЖНОСТИ</div></div></div>
+ <div class="secret-modal" id="secretModal" role="dialog" aria-modal="true" aria-labelledby="secretTitle" onclick="if(event.target===this)closeSecretGift()"><div class="secret-card"><button class="secret-close" onclick="closeSecretGift()" aria-label="Закрыть">×</button><div class="secret-case" aria-label="Закрытый цифровой подарочный кейс"><div class="secret-case-lid"><i></i><b></b><i></i></div><div class="secret-case-body"><span class="secret-case-ribbon"></span><span class="secret-case-seal">✦</span></div><div class="secret-case-foot"></div></div><div class="kicker" style="color:#b77745">ты нашла то, что я спрятал</div><h2 id="secretTitle">Моя внимательная мандаринка!</h2><p>Алиночка, ты нашла мой секретный подарочек! Я оставил его здесь, чтобы сделать тебе ещё один маленький сюрприз. Мне очень нравится тебя радовать. Обнимаю крепко-крепко. Твой Ярославчик ♡</p><button class="secret-send" onclick="sendSecretFound()">ОТПРАВИТЬ МНЕ, ЧТО НАШЛА ♡</button><div class="secret-found">СЕКРЕТ РАСКРЫТ · +100 К НЕЖНОСТИ</div></div></div>
  <audio id="audio" src="music.mp3" preload="none" loop></audio>
  <footer class="taskbar"><button class="task" onclick="openWin('home')">⌂ дом</button><button class="task" onclick="openWin('gallery')">▧ фото</button><button class="task" onclick="openWin('letter')">✉ письмо</button><button class="task" onclick="openWin('gifts')">♡ подарки</button><button class="task" onclick="toggleMusic()">♫ музыка</button></footer>
 </section>
@@ -624,7 +647,7 @@ function revealSecretGift(){
 }function closeSecretGift(){$("#secretModal").classList.remove("show")}
 async function sendSecretFound(){const msg="Я нашла твой секретный подарочек, Ярославчик! 🎁🍊❤️";try{if(navigator.share)await navigator.share({text:msg});else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(msg);toast("Сообщение скопировано — отправь Ярославчику ♡")}else prompt("Скопируй и отправь Ярославчику:",msg)}catch(e){if(e.name!=="AbortError")prompt("Скопируй и отправь Ярославчику:",msg)}}
 const c=$("#fx"),ctx=c.getContext("2d");let W,H,D,stars=[],snow=[],sparks=[];
-function size(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;c.style.width=W+"px";c.style.height=H+"px";ctx.setTransform(D,0,0,D,0,0);stars=Array.from({length:Math.min(55,W*H/18000)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.5+.3,a:Math.random(),v:.004+Math.random()*.01}));snow=Array.from({length:Math.min(88,Math.max(58,Math.round(W/7)))},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.05+.7,v:.52+Math.random()*.62,p:Math.random()*6.28,drift:.12+Math.random()*.25,alpha:.55+Math.random()*.35}))}addEventListener("resize",size);size();
+function size(){D=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;c.style.width=W+"px";c.style.height=H+"px";ctx.setTransform(D,0,0,D,0,0);stars=Array.from({length:Math.min(55,W*H/18000)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.5+.3,a:Math.random(),v:.004+Math.random()*.01}));snow=Array.from({length:Math.min(88,Math.max(58,Math.round(W/7)))},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.05+.7,v:.52+Math.random()*.62,p:Math.random()*6.28,drift:.12+Math.random()*.25,alpha:.55+Math.random()*.35}))}addEventListener("resize",size);size();
 let lastFxFrame=0,fxRaf=0;
 function loop(now=0){
  fxRaf=0;if(document.hidden)return;
@@ -794,42 +817,37 @@ if(mode==="tree"){
 }
 if(document.visibilityState==="visible"&&(mode==="tree"||t-heartAt<1550))requestAnimationFrame(draw)}
 build();const treeObserver=new ResizeObserver(()=>{build();start=performance.now();mode="tree";heartAt=0});treeObserver.observe(cv);start=performance.now();requestAnimationFrame(draw)})();
-/* Multilingual love heart: clear classic silhouette, compact rows and exact quarter-turns. */
+/* Heart text uses only exact 0° and 90° orientations. */
 (function(){
  const canvas=document.getElementById("heartTextCanvas");if(!canvas)return;
  const ctx=canvas.getContext("2d",{alpha:true});let w=320,h=180,dpr=1,raf=0,active=false,started=0,items=[];
  const phrases=["Я тебя люблю","I love you","Je t’aime","Te amo","Ich liebe dich","Ti amo","Eu te amo","愛してる","사랑해","我爱你","Seni seviyorum","Ik hou van jou","Kocham cię","Jeg elsker deg","Σ’ αγαπώ","Te iubesc","Volim te","Amo-te"];
  const reds=["#ff244d","#ff315b","#f71945","#ff4968","#e9153e","#ff6680"];
  function make(){
-  const rect=canvas.getBoundingClientRect();w=Math.max(270,rect.width||320);h=Math.max(150,rect.height||180);
-  dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);items=[];
-  const outline=[];let minY=Infinity,maxY=-Infinity;
-  for(let k=0;k<=720;k++){const t=k/720*Math.PI*2,x=16*Math.pow(Math.sin(t),3),y=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);outline.push({x,y});minY=Math.min(minY,y);maxY=Math.max(maxY,y)}
-  const padX=w*.055,padY=h*.055,sx=(w-2*padX)/32,sy=(h-2*padY)/(maxY-minY);
-  const poly=outline.map(p=>({x:w/2+p.x*sx,y:padY+(maxY-p.y)*sy}));
+  const rect=canvas.getBoundingClientRect();w=Math.max(270,rect.width||320);h=Math.max(170,rect.height||190);
+  dpr=Math.min(devicePixelRatio||1,1.5);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);items=[];
+  const raw=[];for(let k=0;k<=720;k++){const t=k/720*Math.PI*2;raw.push({x:16*Math.pow(Math.sin(t),3),y:13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t)})}
+  const padX=w*.045,padY=h*.035,sx=(w-2*padX)/32,sy=(h-2*padY)/30;
+  const poly=raw.map(p=>({x:w/2+p.x*sx,y:padY+(13-p.y)*sy}));
   function inside(x,y){let hit=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const a=poly[i],b=poly[j];if((a.y>y)!==(b.y>y)&&x<(b.x-a.x)*(y-a.y)/(b.y-a.y)+a.x)hit=!hit}return hit}
-  const rows=43;let seq=0;
+  let seq=0;const rows=38;
   for(let row=0;row<rows;row++){
    const y=padY+(h-2*padY)*(row+.5)/rows;let spans=[],st=-1;
-   for(let x=0;x<=w;x++){const hit=x<w&&inside(x,y);if(hit&&st<0)st=x;if(!hit&&st>=0){if(x-st>12)spans.push([st,x]);st=-1}}
+   for(let x=0;x<=w;x++){const hit=x<w&&inside(x,y);if(hit&&st<0)st=x;if(!hit&&st>=0){if(x-st>10)spans.push([st,x]);st=-1}}
    for(const [left,right] of spans){
-    const span=right-left;if(span<24)continue;
-    const nx=Math.abs(((left+right)/2-w/2)/(w*.47));
-    // Keep words horizontal in the broad center; use only clean 90-degree turns at the shoulders.
-    const vertical=nx>.76&&span<68;
-    const angle=vertical?(left+right)/2<w/2?-Math.PI/2:Math.PI/2:0;
-    const available=vertical?h/rows*2.7:span-4;
-    let index=(row*3+seq*5)%phrases.length,phrase=phrases[index];
-    let font=vertical?Math.min(8.2,available/phrase.length*1.35):Math.min(9.2,Math.max(5.2,span/(phrase.length*.62)));
+    const span=right-left;if(span<17)continue;
+    const edge=Math.abs((left+right)/2-w/2)/(w*.5),vertical=edge>.68&&row>3&&row<rows-4;
+    const phrase=phrases[(row*5+seq*3)%phrases.length];
+    let font=vertical?Math.min(8.5,span*.42):Math.min(9.4,Math.max(5.2,span/(phrase.length*.62)));
     ctx.font="800 "+font+"px Manrope,Arial,sans-serif";
-    while(ctx.measureText(phrase).width>available&&font>4.5){font-=.35;ctx.font="800 "+font+"px Manrope,Arial,sans-serif"}
-    const width=ctx.measureText(phrase).width;
-    if(width>available)continue;
-    items.push({text:phrase,x:(left+right)/2,y,font,angle,delay:(seq%34)*.025,phase:seq*.31,color:reds[(row+seq)%reds.length]});seq++;
+    const limit=vertical?h*.43:span-4;
+    while(ctx.measureText(phrase).width>limit&&font>4.5){font-=.25;ctx.font="800 "+font+"px Manrope,Arial,sans-serif"}
+    if(ctx.measureText(phrase).width>limit)continue;
+    items.push({text:phrase,x:(left+right)/2,y,font,angle:vertical?Math.PI/2:0,delay:(seq%26)*.035,color:reds[(row+seq)%reds.length]});seq++;
    }
   }
  }
- function draw(now){if(!active)return;ctx.clearRect(0,0,w,h);const t=(now-started)/1000;items.forEach(p=>{const q=Math.max(0,Math.min(1,(t-p.delay)/1.1));if(!q)return;const e=1-Math.pow(1-q,3);ctx.save();ctx.translate(p.x,w? p.y:0);ctx.rotate(p.angle);ctx.globalAlpha=Math.min(1,q*1.6);ctx.fillStyle=p.color;ctx.shadowColor="#ff244d";ctx.shadowBlur=1.5;ctx.font="800 "+p.font+"px Manrope,Arial,sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(p.text,0,0);ctx.restore()});raf=requestAnimationFrame(draw)}
+ function draw(now){if(!active)return;ctx.clearRect(0,0,w,h);const t=(now-started)/1000;for(const p of items){const q=Math.max(0,Math.min(1,(t-p.delay)/.9));if(!q)continue;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.angle);ctx.globalAlpha=Math.min(1,q*1.7);ctx.fillStyle=p.color;ctx.font="800 "+p.font+"px Manrope,Arial,sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(p.text,0,0);ctx.restore()}raf=requestAnimationFrame(draw)}
  function start(){if(active)return;make();active=true;started=performance.now();raf=requestAnimationFrame(draw)}
  function stop(){active=false;cancelAnimationFrame(raf)}
  window.startWordHeart=start;window.stopWordHeart=stop;
