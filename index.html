@@ -36,9 +36,9 @@ h1{font-size:clamp(54px,11vw,112px);line-height:.84;margin:12px 0;letter-spacing
 @keyframes bulb{to{opacity:.45;filter:brightness(1.5);transform:scale(1.2)}}
 .btn{border:1px solid #ffc47788;background:linear-gradient(120deg,var(--orange),var(--gold));color:#18372a;border-radius:999px;padding:13px 23px;font-weight:800;font-size:10px;letter-spacing:.09em;box-shadow:0 10px 35px #ef9a5940;transition:.3s}
 .btn:hover{transform:translateY(-3px) scale(1.035);box-shadow:0 18px 45px #ef9a5555}.btn:active{transform:scale(.96)}
-#intro.leaving{opacity:0;filter:blur(18px);transform:scale(1.22);transition:opacity .8s,transform 1.25s,filter .8s}
+#intro.leaving{opacity:0;transform:scale(1.035);transition:opacity .8s,transform 1.25s}
 #desktop{display:block;padding:0;background:radial-gradient(ellipse at 82% 10%,#72505a88,transparent 39%),radial-gradient(ellipse at 15% 88%,#315c58,transparent 42%),linear-gradient(145deg,#14252a,#203d43 55%,#172a30)}
-#desktop.arriving{animation:worldReveal 1.5s both}@keyframes worldReveal{0%{opacity:0;transform:scale(1.2);filter:blur(16px)}60%{opacity:1;filter:blur(2px)}100%{opacity:1;transform:none;filter:none}}
+#desktop.arriving{animation:worldReveal 1.1s cubic-bezier(.2,.8,.2,1) both}@keyframes worldReveal{0%{opacity:0;transform:scale(1.035)}100%{opacity:1;transform:none}}
 .sun{position:absolute;width:480px;height:480px;right:-170px;top:-240px;border-radius:50%;background:radial-gradient(circle,#e99c6b55,#b65b6840 25%,transparent 72%);animation:sunPulse 8s infinite alternate}
 @keyframes sunPulse{to{transform:scale(1.25);opacity:.5}}
 .hill{position:absolute;bottom:-30%;width:75vw;height:48vh;border-radius:50% 50% 0 0;background:linear-gradient(140deg,#3b6860,#203f43)}
@@ -287,7 +287,7 @@ button:active{ -webkit-tap-highlight-color:transparent }
 @keyframes heartGlassSweep{0%,35%{transform:translateX(-100%)}75%,100%{transform:translateX(100%)}}
 #heartTextCanvas{width:100%;height:100%;display:block}
 .text-heart-caption{font-size:8px;letter-spacing:.24em;text-transform:uppercase;color:#8c7258;margin:0 0 8px}
-@media(max-width:560px){.window{background:linear-gradient(135deg,rgba(246,242,226,.91),rgba(227,235,216,.84) 48%,rgba(231,207,190,.86));-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%)}.text-heart-wrap{height:170px;border-radius:19px}}
+@media(max-width:560px){.window{background:linear-gradient(135deg,rgba(246,242,226,.91),rgba(227,235,216,.84) 48%,rgba(231,207,190,.86));-webkit-backdrop-filter:blur(12px) saturate(130%);backdrop-filter:blur(12px) saturate(130%)}.text-heart-wrap{height:170px;border-radius:19px}}
 @media(prefers-reduced-motion:reduce){.text-heart-wrap:after{animation:none}}
 
 /* WINTER GLASS REFINEMENT — readable emerald glass, warm holiday light */
@@ -328,6 +328,16 @@ button:active{ -webkit-tap-highlight-color:transparent }
  max-width:620px;margin:12px auto 0;
 }
 .letter .orange{color:#ffb36f}
+
+.letter-floral{width:min(270px,78%);height:92px;margin:0 auto 13px;opacity:.92;overflow:visible}
+.letter-floral svg{display:block;width:100%;height:100%;overflow:visible}
+.letter-stroke{stroke-dasharray:260;stroke-dashoffset:260;animation:lilyTrace 2.4s cubic-bezier(.2,.7,.2,1) forwards}
+.letter-stroke:nth-of-type(2){animation-delay:.18s}
+.letter-stroke:nth-of-type(3){animation-delay:.36s}
+@keyframes lilyTrace{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.letter-stroke{animation:none;stroke-dashoffset:0}}
+@media(max-width:560px){.letter-floral{height:78px;margin-bottom:8px}}
+
 .note{background:rgba(239,224,190,.09);border:1px solid rgba(243,212,160,.24);color:#e1eadb}
 .text-heart-wrap{
  width:min(360px,100%);height:clamp(155px,24vh,190px);margin:8px auto 10px;
@@ -404,7 +414,7 @@ button:active{ -webkit-tap-highlight-color:transparent }
 @keyframes starRays{0%{opacity:0;transform:rotate(45deg) scale(.35)}35%{opacity:.7}100%{opacity:0;transform:rotate(135deg) scale(1.55)}}
 @keyframes secretTwinkle{0%,100%{opacity:.62;scale:.88;rotate:-12deg}45%{opacity:1;scale:1.13;rotate:12deg}70%{opacity:.82;scale:1;rotate:0deg}}
 /* Different case rhythms; the lid follows each case with its own graceful arc. */
-.gift-stage .case{will-change:transform,filter}
+.gift-stage.opening .case{will-change:transform}
 .gift-stage[data-gift="0"].opening .case{animation:giftHug 1.55s cubic-bezier(.2,.8,.2,1) both}
 .gift-stage[data-gift="1"].opening .case{animation:giftKiss 1.55s cubic-bezier(.22,.7,.25,1) both}
 .gift-stage[data-gift="2"].opening .case{animation:giftWalk 1.7s cubic-bezier(.2,.75,.2,1) both}
@@ -472,7 +482,7 @@ button:active{ -webkit-tap-highlight-color:transparent }
 @keyframes presentHover{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-9px) rotate(3deg)}}
 
 /* SECRET PRESENT SEQUENCE: visible gift -> fireworks -> opening -> message */
-#fx{z-index:41!important;pointer-events:none!important}
+#desktop.secret-active #fx{z-index:41!important;pointer-events:none!important}
 .secret-modal{z-index:40;overflow:hidden}
 .secret-card{z-index:42}
 .secret-card .kicker,.secret-card h2,.secret-card p,.secret-card .secret-send,.secret-card .secret-found{opacity:0;transform:translateY(12px);transition:opacity .55s ease,transform .65s cubic-bezier(.2,.8,.2,1)}
@@ -515,22 +525,22 @@ button:active{ -webkit-tap-highlight-color:transparent }
 @keyframes ambientBreathe{from{opacity:.28}to{opacity:.62}}
 #desktop .fir{animation:firBreath 9s ease-in-out infinite alternate}
 #desktop .fir-right{animation-delay:-4.5s}
-@keyframes firBreath{from{filter:drop-shadow(0 0 18px rgba(0,0,0,.18)) brightness(.94)}to{filter:drop-shadow(0 0 27px rgba(239,205,145,.13)) brightness(1.08)}}
+@keyframes firBreath{from{opacity:.34}to{opacity:.52}}
 #desktop .hill{animation:hillDrift 17s ease-in-out infinite alternate}
 #desktop .hill.b{animation-delay:-8.5s}
 @keyframes hillDrift{from{translate:0 0}to{translate:0 -9px}}
 #desktop .appicon{transition:transform .35s cubic-bezier(.2,.8,.2,1),filter .35s}
 #desktop .appicon:active{transform:translateY(-2px) scale(.97)}
 #desktop .appicon .ico{position:relative;overflow:hidden;animation:iconGlimmer 5.5s ease-in-out infinite;animation-delay:calc(var(--i,0)*-.8s)}
-@keyframes iconGlimmer{0%,100%{box-shadow:0 8px 22px #06150f33,inset 0 0 0 rgba(255,220,170,0)}50%{box-shadow:0 10px 28px #06150f55,inset 0 0 18px rgba(255,220,170,.10)}}
-#desktop .appicon .ico:after{content:"";position:absolute;inset:-60% auto -60% -85%;width:48%;transform:rotate(24deg);background:linear-gradient(90deg,transparent,rgba(255,244,218,.22),transparent);animation:iconSweep 7s ease-in-out infinite;animation-delay:calc(var(--i,0)*-.9s);pointer-events:none}
-@keyframes iconSweep{0%,68%,100%{left:-85%;opacity:0}76%{opacity:1}92%{left:145%;opacity:0}}
+@keyframes iconGlimmer{0%,100%{opacity:.94}50%{opacity:1}}
+#desktop .appicon .ico:after{content:"";position:absolute;inset:-60% auto -60% -85%;width:48%;transform:translateX(0) rotate(24deg);background:linear-gradient(90deg,transparent,rgba(255,244,218,.22),transparent);animation:iconSweep 7s ease-in-out infinite;animation-delay:calc(var(--i,0)*-.9s);pointer-events:none}
+@keyframes iconSweep{0%,68%,100%{transform:translateX(0) rotate(24deg);opacity:0}76%{opacity:1}92%{transform:translateX(480%) rotate(24deg);opacity:0}}
 #desktop .brand span{animation:brandWarm 4s ease-in-out infinite alternate}
 @keyframes brandWarm{from{text-shadow:0 0 0 rgba(239,154,89,0)}to{text-shadow:0 0 16px rgba(239,154,89,.42)}}
 #intro .btn{animation:buttonBreath 4.5s ease-in-out infinite}
-@keyframes buttonBreath{0%,100%{box-shadow:0 10px 35px #ef9a5940}50%{box-shadow:0 12px 42px #ef9a5966}}
-#desktop .taskbar{animation:taskbarGlow 8s ease-in-out infinite alternate}
-@keyframes taskbarGlow{from{box-shadow:0 -8px 28px rgba(0,0,0,.12)}to{box-shadow:0 -8px 34px rgba(235,192,132,.13)}}
+@keyframes buttonBreath{0%,100%{transform:translateY(0)}50%{transform:translateY(-1px)}}
+#desktop .taskbar{animation:none}
+
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
  #desktop .appicon:hover .ico{transform:translateY(-3px) scale(1.055);border-color:#b9f4d0aa;box-shadow:0 12px 26px #0005,0 0 22px #55d99525}
 }
@@ -547,6 +557,18 @@ button:active{ -webkit-tap-highlight-color:transparent }
 @media(prefers-reduced-motion:reduce){
  #desktop:after,#desktop .fir,#desktop .hill,#desktop .appicon .ico,#desktop .appicon .ico:after,#desktop .brand span,#intro .btn,#desktop .taskbar{animation:none!important}
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+}
+
+
+/* iPhone 11: keep glass subtle and avoid expensive full-screen paint effects. */
+@media(max-width:560px){
+ .top,.taskbar{-webkit-backdrop-filter:blur(12px) saturate(130%);backdrop-filter:blur(12px) saturate(130%)}
+ .whead{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+ .window:before{background:linear-gradient(118deg,rgba(255,255,255,.055),transparent 25%,transparent 72%,rgba(239,154,89,.035))}
+ .gift-stage.opening .case{will-change:transform}
+}
+@media(prefers-reduced-motion:reduce){
+ .letter-stroke{animation:none!important;stroke-dashoffset:0}
 }
 
 </style>
@@ -584,7 +606,7 @@ button:active{ -webkit-tap-highlight-color:transparent }
   <figure class="photo" style="--r:2deg"><img src="alina3.jpg" alt="Алина" loading="lazy" decoding="async"><figcaption>моя мандаринка</figcaption></figure>
   <figure class="photo" style="--r:-2deg"><img src="us2.jpg" alt="Наш момент" loading="lazy" decoding="async"><figcaption>хочу ещё таких дней</figcaption></figure>
  </div></div></div>
- <div class="window" id="letter"><div class="whead"><span class="wtitle">✉ letter_for_alina.txt</span><button class="close" onclick="closeWin('letter')" aria-label="Закрыть"></button></div><div class="wbody welcome"><div class="letter">Моя любимая мандаринка,<br><br>я часто вспоминаю нашу прогулку. Особенно наши объятия — мне тогда так не хотелось отпускать тебя. Я помню, как тепло и спокойно было рядом.<br><br>Мне очень нравится твоя доброта. И мне так приятно, когда ты называешь меня котиком. Я обожаю твою милую улыбку, твои маленькие нежности и то, как ты умеешь делать мой день лучше, даже не замечая этого.<br><br>Я хочу ещё много гулять с тобой, держать тебя за руку, смешить, обнимать и целовать в щёчку. Спасибо тебе за то, что ты есть в моей жизни.<br><br><span class="orange">Крепко-крепко обнимаю. Твой Ярославчик ♡</span></div></div></div>
+ <div class="window" id="letter"><div class="whead"><span class="wtitle">✉ letter_for_alina.txt</span><button class="close" onclick="closeWin('letter')" aria-label="Закрыть"></button></div><div class="wbody welcome"><div class="letter-floral" aria-hidden="true"><svg viewBox="0 0 320 116" role="presentation"><defs><linearGradient id="lilyLine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6c27c"/><stop offset=".52" stop-color="#a7e8bd"/><stop offset="1" stop-color="#f6c27c"/></linearGradient></defs><g fill="none" stroke="url(#lilyLine)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path class="lily-stroke" d="M160 112 C158 86 160 69 160 48 M160 88 C135 73 115 71 91 79 M160 96 C185 77 207 73 229 81 M160 73 C149 61 139 54 125 51 M160 73 C171 61 181 54 195 51"/><path class="lily-stroke" d="M160 57 C139 39 139 17 160 5 C181 17 181 39 160 57Z M160 57 C136 54 117 37 120 20 C141 20 154 36 160 57Z M160 57 C184 54 203 37 200 20 C179 20 166 36 160 57Z M160 57 C142 65 130 82 137 94 C153 84 159 71 160 57Z M160 57 C178 65 190 82 183 94 C167 84 161 71 160 57Z"/><path class="lily-stroke" d="M160 56 L150 29 M160 56 L160 25 M160 56 L171 29"/><path d="M150 29l-4 -5 M160 25v-7 M171 29l4 -5" stroke="#f6c27c"/><path class="lily-stroke" d="M91 79 C76 57 62 57 48 64 C59 79 74 84 91 79Z M229 81 C244 59 258 59 272 66 C261 81 246 86 229 81Z"/></g><g fill="#f6c27c"><circle cx="146" cy="24" r="2"/><circle cx="160" cy="18" r="2"/><circle cx="175" cy="24" r="2"/></g></svg></div><div class="letter">Моя любимая мандаринка,<br><br>я часто вспоминаю нашу прогулку. Особенно наши объятия — мне тогда так не хотелось отпускать тебя. Я помню, как тепло и спокойно было рядом.<br><br>Мне очень нравится твоя доброта. И мне так приятно, когда ты называешь меня котиком. Я обожаю твою милую улыбку, твои маленькие нежности и то, как ты умеешь делать мой день лучше, даже не замечая этого.<br><br>Я хочу ещё много гулять с тобой, держать тебя за руку, смешить, обнимать и целовать в щёчку. Спасибо тебе за то, что ты есть в моей жизни.<br><br><span class="orange">Крепко-крепко обнимаю. Твой Ярославчик ♡</span></div></div></div>
  <div class="window" id="gifts"><div class="whead"><span class="wtitle">🎁 little_gifts.box</span><button class="close" onclick="closeWin('gifts')" aria-label="Закрыть"></button></div><div class="wbody"><div class="welcome"><h2 style="font-size:42px">Я приготовил сюрпризы ♡</h2><p>Открывай по одному — каждый кейс хранит маленькую частичку моей нежности.</p></div>
   <div class="gift-stage" id="giftStage" data-gift="0">
    <div class="gift-progress" id="giftProgress">ПОДАРОК 1 ИЗ 6 <span>✦ ✦ ✦ ✦ ✦ ✦</span></div>
@@ -623,8 +645,12 @@ function openWin(id){
    x.classList.remove("open","closing");x.__closeTimer=0;
   },460);
  });
- if(id==="final"&&window.startWordHeart)window.startWordHeart();
  void w.offsetWidth;w.classList.add("open");
+ if(id==="final"&&window.startWordHeart){
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   if(w.classList.contains("open")&&!w.classList.contains("closing"))window.startWordHeart();
+  }));
+ }
  for(let i=0;i<8;i++)sparkle(innerWidth*(.2+Math.random()*.6),innerHeight*(.25+Math.random()*.45));
 }
 function closeWin(id){
@@ -653,7 +679,7 @@ const gifts=[
 ];
 let giftIndex=0,giftBusy=false;
 function renderGift(){const g=gifts[giftIndex],stage=$("#giftStage");$("#giftReveal").setAttribute("aria-hidden","true");stage.dataset.gift=giftIndex;stage.classList.remove("revealed","opening");$("#giftProgress").innerHTML=`ПОДАРОК ${giftIndex+1} ИЗ ${gifts.length} <span>✦ ✦ ✦ ✦ ✦ ✦</span>`;$("#giftCaption").textContent="Маленький сюрприз для мандаринки";$("#revealIcon").textContent="";$("#giftReveal").setAttribute("aria-hidden","true");$("#revealTitle").textContent="";$("#revealText").textContent="";$("#giftAction").textContent="ОТКРЫТЬ КЕЙС ↗";$("#giftAction").disabled=false;$("#giftReveal").style.maxHeight="";document.querySelectorAll("#giftDots i").forEach((d,i)=>d.classList.toggle("current",i===giftIndex))}
-function openGiftCase(){if(giftBusy)return;const stage=$("#giftStage"),btn=$("#giftAction");if(!stage.classList.contains("revealed")){giftBusy=true;btn.disabled=true;stage.classList.add("opening");setTimeout(()=>{stage.classList.remove("opening");stage.classList.add("revealed");const gift=gifts[giftIndex];$("#revealIcon").textContent=gift.icon;$("#giftReveal").setAttribute("aria-hidden","false");$("#revealTitle").textContent=gift.title;$("#revealText").textContent=gift.text;$("#revealIcon").textContent=gift.icon;btn.disabled=false;btn.textContent=giftIndex===gifts.length-1?"ОТКРЫТЬ ЕЩЁ РАЗ ↻":"СЛЕДУЮЩИЙ ПОДАРОК ↗";giftBusy=false;for(let i=0;i<26;i++)sparkle()},1300)}else{giftBusy=true;giftIndex=(giftIndex+1)%gifts.length;stage.classList.add("changing");setTimeout(()=>{renderGift();stage.classList.remove("changing");giftBusy=false},350)}}
+function openGiftCase(){if(giftBusy)return;const stage=$("#giftStage"),btn=$("#giftAction");if(!stage.classList.contains("revealed")){giftBusy=true;btn.disabled=true;stage.classList.add("opening");setTimeout(()=>{stage.classList.remove("opening");stage.classList.add("revealed");const gift=gifts[giftIndex];$("#revealIcon").textContent=gift.icon;$("#giftReveal").setAttribute("aria-hidden","false");$("#revealTitle").textContent=gift.title;$("#revealText").textContent=gift.text;$("#revealIcon").textContent=gift.icon;btn.disabled=false;btn.textContent=giftIndex===gifts.length-1?"ОТКРЫТЬ ЕЩЁ РАЗ ↻":"СЛЕДУЮЩИЙ ПОДАРОК ↗";giftBusy=false;for(let i=0;i<26;i++)sparkle()},1800)}else{giftBusy=true;giftIndex=(giftIndex+1)%gifts.length;stage.classList.add("changing");setTimeout(()=>{renderGift();stage.classList.remove("changing");giftBusy=false},460)}}
 renderGift();
 function sparkle(x=innerWidth*(.25+Math.random()*.5),y=innerHeight*(.2+Math.random()*.6)){sparks.push({x,y,vx:(Math.random()-.5)*3,vy:-Math.random()*3-1,t:1,r:Math.random()*3+1})}
 async function toggleMusic(){const a=$("#audio");if(a.paused){try{await a.play();toast("Музыка включена ♫")}catch(e){toast("Положи music.mp3 рядом с index.html и нажми ещё раз.")}}else{a.pause();toast("Музыка на паузе")}}
@@ -662,7 +688,7 @@ function revealSecretGift(){
  const m=$("#secretModal"),card=m.querySelector(".secret-card");
  if(m.classList.contains("show"))return;
  m.classList.remove("gift-open");card.classList.remove("gift-open");
- m.classList.add("show");$("#fx").style.zIndex="41";
+ m.classList.add("show");$("#desktop").classList.add("secret-active");
  const x=innerWidth/2,y=innerHeight*.46;
  // First the closed present appears alone; fireworks burst around it.
  const palette=["#ffe7a8","#ffb45c","#ff4968","#fff7e8","#e9fff4"];
@@ -681,7 +707,7 @@ function revealSecretGift(){
  },1050+burst*620);
  // Only after the fireworks have played does the present open and reveal its message.
  setTimeout(()=>{if(!m.classList.contains("show"))return;card.classList.add("gift-open");m.classList.add("gift-open")},3650);
-}function closeSecretGift(){$("#secretModal").classList.remove("show","gift-open");$("#fx").style.zIndex="0"}
+}function closeSecretGift(){$("#secretModal").classList.remove("show","gift-open");$("#desktop").classList.remove("secret-active")}
 async function sendSecretFound(){const msg="Я нашла твой секретный подарочек, Ярославчик! 🎁🍊❤️";try{if(navigator.share)await navigator.share({text:msg});else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(msg);toast("Сообщение скопировано — отправь Ярославчику ♡")}else prompt("Скопируй и отправь Ярославчику:",msg)}catch(e){if(e.name!=="AbortError")prompt("Скопируй и отправь Ярославчику:",msg)}}
 const c=$("#fx"),ctx=c.getContext("2d");let W,H,D,stars=[],snow=[],sparks=[];
 function size(){D=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;c.style.width=W+"px";c.style.height=H+"px";ctx.setTransform(D,0,0,D,0,0);stars=Array.from({length:Math.min(55,W*H/18000)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.5+.3,a:Math.random(),v:.004+Math.random()*.01}));snow=Array.from({length:Math.min(88,Math.max(58,Math.round(W/7)))},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.05+.7,v:.52+Math.random()*.62,p:Math.random()*6.28,drift:.12+Math.random()*.25,alpha:.55+Math.random()*.35}))}addEventListener("resize",size);size();
