@@ -702,9 +702,20 @@ function openWin(id){
  });
  void w.offsetWidth;w.classList.add("open");
  if(id==="final"&&window.startWordHeart){
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{
-   if(w.classList.contains("open")&&!w.classList.contains("closing"))window.startWordHeart();
-  }));
+  // Wait for the modal's scale/opacity entrance to finish before measuring
+  // and drawing the word-heart. This keeps the first opening identical to later ones.
+  const token=w.__motionToken;
+  const startHeart=()=>{
+   if(w.__motionToken===token&&w.classList.contains("open")&&!w.classList.contains("closing")){
+    window.startWordHeart();
+   }
+  };
+  w.addEventListener("transitionend",function onHeartReady(e){
+   if(e.target!==w||e.propertyName!=="transform")return;
+   w.removeEventListener("transitionend",onHeartReady);
+   startHeart();
+  },{once:false});
+  setTimeout(startHeart,820);
  }
  for(let i=0;i<8;i++)sparkle(innerWidth*(.2+Math.random()*.6),innerHeight*(.25+Math.random()*.45));
 }
@@ -822,8 +833,10 @@ build();const treeObserver=new ResizeObserver(()=>{build();start=performance.now
   return hit;
  }
  function build(){
-  const rect=canvas.getBoundingClientRect();
-  w=Math.max(280,rect.width||320);h=Math.max(160,rect.height||180);
+  // Use the untransformed layout box: getBoundingClientRect() includes the
+  // opening modal's animated scale and makes the first canvas render undersized.
+  w=Math.max(280,canvas.clientWidth||canvas.parentElement?.clientWidth||320);
+  h=Math.max(160,canvas.clientHeight||canvas.parentElement?.clientHeight||180);
   dpr=Math.min(window.devicePixelRatio||1,1.5);
   canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
   ctx.setTransform(dpr,0,0,dpr,0,0);rows=[];
