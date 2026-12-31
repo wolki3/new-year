@@ -606,6 +606,43 @@ button:active{ -webkit-tap-highlight-color:transparent }
 @media(prefers-reduced-motion:reduce){.gift-stage.opening .case,.gift-stage.opening .case-top,.gift-stage.opening .case-face{animation-duration:.01ms!important}}
 
 
+
+/* Secret star is the single brightest light on the page. */
+#secretStar{
+  opacity:1!important;
+  color:#fff9dc!important;
+  text-shadow:
+    0 0 4px #fff,
+    0 0 10px #fff4bd,
+    0 0 22px #ffd45e,
+    0 0 42px #ffad32,
+    0 0 68px rgba(255,157,35,.9)!important;
+  filter:brightness(1.65) drop-shadow(0 0 18px #ffd45e)!important;
+  animation:secretStarDominant 2.8s ease-in-out infinite!important;
+}
+#secretStar:before{
+  border-color:rgba(255,232,164,.72)!important;
+  box-shadow:0 0 18px rgba(255,206,93,.55);
+  animation:secretHaloDominant 2.8s ease-out infinite!important;
+}
+@keyframes secretStarDominant{
+  0%,100%{opacity:.94;filter:brightness(1.45) drop-shadow(0 0 15px #ffd45e);transform:translate(-50%,-50%) scale(.96) rotate(-8deg)}
+  50%{opacity:1;filter:brightness(2) drop-shadow(0 0 30px #fff0a8);transform:translate(-50%,-50%) scale(1.13) rotate(8deg)}
+}
+@keyframes secretHaloDominant{
+  0%,100%{opacity:.12;transform:rotate(45deg) scale(.5)}
+  50%{opacity:.72;transform:rotate(135deg) scale(1.25)}
+}
+.tree-star-decoy{
+  opacity:.12!important;
+  text-shadow:0 0 3px rgba(255,226,165,.3)!important;
+  filter:brightness(.65)!important;
+}
+.garland i,.desktop-garland i{
+  opacity:.2!important;
+  box-shadow:0 0 5px 1px rgba(239,154,89,.2)!important;
+  filter:brightness(.7)!important;
+}
 </style>
 </head>
 <body>
