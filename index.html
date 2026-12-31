@@ -705,17 +705,19 @@ function openWin(id){
   // Wait for the modal's scale/opacity entrance to finish before measuring
   // and drawing the word-heart. This keeps the first opening identical to later ones.
   const token=w.__motionToken;
+  let heartStarted=false,heartFallback=0;
   const startHeart=()=>{
-   if(w.__motionToken===token&&w.classList.contains("open")&&!w.classList.contains("closing")){
-    window.startWordHeart();
-   }
-  };
-  w.addEventListener("transitionend",function onHeartReady(e){
-   if(e.target!==w||e.propertyName!=="transform")return;
+   if(heartStarted)return;
+   if(w.__motionToken!==token||!w.classList.contains("open")||w.classList.contains("closing"))return;
+   heartStarted=true;clearTimeout(heartFallback);
    w.removeEventListener("transitionend",onHeartReady);
-   startHeart();
-  },{once:false});
-  setTimeout(startHeart,820);
+   window.startWordHeart();
+  };
+  const onHeartReady=e=>{
+   if(e.target===w&&e.propertyName==="transform")startHeart();
+  };
+  w.addEventListener("transitionend",onHeartReady);
+  heartFallback=setTimeout(startHeart,900);
  }
  for(let i=0;i<8;i++)sparkle(innerWidth*(.2+Math.random()*.6),innerHeight*(.25+Math.random()*.45));
 }
