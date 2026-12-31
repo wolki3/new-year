@@ -383,21 +383,6 @@ button:active{ -webkit-tap-highlight-color:transparent }
 @media(prefers-reduced-motion:reduce){#final.open .text-heart-wrap{animation:none!important}}
 
 
-#secretStar{right:4.5%;top:24%;z-index:4;width:24px;height:24px;padding:0;display:grid;place-items:center;
- font-size:15px;line-height:1;color:#ffe1a5;opacity:.46;transform:scale(.82) rotate(-12deg);
- text-shadow:0 0 5px #ffd58a,0 0 13px #ef9a59;filter:drop-shadow(0 0 5px #ffc477);
- animation:secretWhisper 3.8s ease-in-out infinite;animation-delay:1.2s;transition:opacity .25s,filter .25s,scale .25s}
-#secretStar:before{content:"";position:absolute;inset:-7px;border:1px solid rgba(255,215,150,.32);transform:rotate(45deg) scale(.5);opacity:0;animation:secretHalo 3.8s ease-out infinite;animation-delay:1.2s}
-#secretStar:hover,#secretStar:focus-visible{opacity:1;filter:drop-shadow(0 0 12px #ffc477);scale:1.2}
-@keyframes secretWhisper{0%,100%{opacity:.13;transform:scale(.72) rotate(-12deg)}42%{opacity:.42;transform:scale(.94) rotate(8deg)}58%{opacity:.2;transform:scale(.82) rotate(0)}}
-@keyframes secretHalo{0%,28%{opacity:0;transform:rotate(45deg) scale(.35)}48%{opacity:.32}100%{opacity:0;transform:rotate(135deg) scale(1.25)}}
-.secret-clue{max-width:560px;margin:18px auto 0;padding:10px 13px;border-top:1px solid rgba(243,212,160,.18);color:#c7cdbb;font:italic 14px/1.65 "Cormorant Garamond",serif;text-align:center;opacity:.88}
-.secret-clue span{color:#efb67f}
-.text-heart-wrap.heart-formed #heartTextCanvas{animation:wordHeartPulse 3.2s ease-in-out infinite;transform-origin:center}
-@keyframes wordHeartPulse{0%,100%{transform:scale(1);filter:drop-shadow(0 0 13px rgba(255,28,69,.22))}50%{transform:scale(1.025);filter:drop-shadow(0 0 23px rgba(255,35,78,.42))}}
-@media(max-width:560px){#secretStar{right:3.5%;top:22%;width:21px;height:21px;font-size:13px}.text-heart-wrap{height:205px}.secret-clue{font-size:13px;margin-top:14px;padding:9px 5px}}
-@media(prefers-reduced-motion:reduce){#secretStar,#secretStar:before,.text-heart-wrap.heart-formed #heartTextCanvas{animation:none!important}}
-
 /* WINTER DESKTOP: layered fir silhouettes, warm garlands and slow aurora. */
 #desktop{isolation:isolate;background:
  radial-gradient(ellipse at 82% 10%,rgba(190,105,91,.25),transparent 34%),
@@ -453,19 +438,21 @@ button:active{ -webkit-tap-highlight-color:transparent }
 #desktop .top{z-index:5}
 #desktop .window{z-index:6}
 #desktop .taskbar{z-index:7}
-/* A quiet, tucked-away secret glint: discoverable from the P.S., not shouting. */
+/* A barely visible star, discoverable through the personal note. */
 #secretStar{right:4.5%;top:24%;z-index:4;width:24px;height:24px;padding:0;display:grid;place-items:center;
- font-size:15px;line-height:1;color:#ffe1a5;opacity:.46;transform:scale(.82) rotate(-12deg);
+ font-size:15px;line-height:1;color:#ffe1a5;opacity:.13;transform:scale(.72) rotate(-12deg);
  text-shadow:0 0 5px #ffd58a,0 0 13px #ef9a59;filter:drop-shadow(0 0 5px #ffc477);
  animation:secretWhisper 3.8s ease-in-out infinite;animation-delay:1.2s;transition:opacity .25s,filter .25s,scale .25s}
 #secretStar:before{content:"";position:absolute;inset:-7px;border:1px solid rgba(255,215,150,.32);transform:rotate(45deg) scale(.5);opacity:0;animation:secretHalo 3.8s ease-out infinite;animation-delay:1.2s}
 #secretStar:hover,#secretStar:focus-visible{opacity:1;filter:drop-shadow(0 0 12px #ffc477);scale:1.2}
-@keyframes secretWhisper{0%,100%{opacity:.34;transform:scale(.76) rotate(-12deg)}42%{opacity:.95;transform:scale(1.13) rotate(12deg)}58%{opacity:.62;transform:scale(.94) rotate(0)}}
-@keyframes secretHalo{0%,28%{opacity:0;transform:rotate(45deg) scale(.35)}48%{opacity:.55}100%{opacity:0;transform:rotate(135deg) scale(1.65)}}
-.text-heart-wrap{height:clamp(210px,31vh,270px)}
-#heartTextCanvas{width:100%;height:100%;display:block}
-@media(max-width:560px){#secretStar{right:3.5%;top:22%;width:21px;height:21px;font-size:13px}.text-heart-wrap{height:205px}}
-@media(prefers-reduced-motion:reduce){#secretStar,#secretStar:before{animation:none!important}}
+@keyframes secretWhisper{0%,100%{opacity:.13;transform:scale(.72) rotate(-12deg)}42%{opacity:.42;transform:scale(.94) rotate(8deg)}58%{opacity:.2;transform:scale(.82) rotate(0)}}
+@keyframes secretHalo{0%,28%{opacity:0;transform:rotate(45deg) scale(.35)}48%{opacity:.32}100%{opacity:0;transform:rotate(135deg) scale(1.25)}}
+.secret-clue{max-width:560px;margin:18px auto 0;padding:10px 13px;border-top:1px solid rgba(243,212,160,.18);color:#c7cdbb;font:italic 14px/1.65 "Cormorant Garamond",serif;text-align:center;opacity:.88}
+.secret-clue span{color:#efb67f}
+.text-heart-wrap.heart-formed #heartTextCanvas{animation:wordHeartPulse 3.2s ease-in-out infinite;transform-origin:center}
+@keyframes wordHeartPulse{0%,100%{transform:scale(1);filter:drop-shadow(0 0 13px rgba(255,28,69,.22))}50%{transform:scale(1.025);filter:drop-shadow(0 0 23px rgba(255,35,78,.42))}}
+@media(max-width:560px){#secretStar{right:3.5%;top:22%;width:21px;height:21px;font-size:13px}.text-heart-wrap{height:205px}.secret-clue{font-size:13px;margin-top:14px;padding:9px 5px}}
+@media(prefers-reduced-motion:reduce){#secretStar,#secretStar:before,.text-heart-wrap.heart-formed #heartTextCanvas{animation:none!important}}
 
 
 /* Unique lid choreography for each present. */
