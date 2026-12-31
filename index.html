@@ -754,7 +754,39 @@ function closeWin(id){
  },460);
 }
 function toast(t){$("#toast").textContent=t;$("#toast").classList.add("show");clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>$("#toast").classList.remove("show"),2800)}
-function tickCountdown(){const target=new Date(2027,0,1,0,0,0,0).getTime();let n=Math.max(0,target-Date.now());const d=Math.floor(n/86400000);n%=86400000;const h=Math.floor(n/3600000);n%=3600000;const m=Math.floor(n/60000);const s=Math.floor(n%60000/1000);[["#cdD",d],["#cdH",h],["#cdM",m],["#cdS",s]].forEach(([id,v])=>$(id).textContent=String(v).padStart(2,"0"));if(target<=Date.now())$("#holidayNote").textContent="С Новым годом, моя мандаринка! 🍊"}tickCountdown();setInterval(tickCountdown,1000);
+function tickCountdown(){
+ const target=new Date(2027,0,1,0,0,0,0).getTime(),now=Date.now();
+ let n=Math.max(0,target-now),d=Math.floor(n/86400000);n%=86400000;
+ const h=Math.floor(n/3600000);n%=3600000;const m=Math.floor(n/60000),sec=Math.floor(n%60000/1000);
+ [["#cdD",d],["#cdH",h],["#cdM",m],["#cdS",sec]].forEach(([id,v])=>$(id).textContent=String(v).padStart(2,"0"));
+ if(now>=target)$("#holidayNote").textContent="С Новым годом, моя мандаринка! 🍊";
+ celebrateNewYear(now,target);
+}
+let newYearCelebrationStarted=false,nextNewYearBurst=0;
+function fireworkBurst(x,y,power=1){
+ const colors=["#fff4d2","#ffd166","#ff5277","#ff9c5a","#b8f5d0","#d9c8ff"],count=Math.round(92*power);
+ for(let i=0;i<count;i++){
+  const a=Math.PI*2*i/count+(Math.random()-.5)*.035,speed=(2.4+Math.random()*4.6)*power;
+  sparks.push({x,y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,t:1.55+Math.random()*.55,r:(1.4+Math.random()*2.5)*power,color:colors[Math.floor(Math.random()*colors.length)],gravity:.035,drag:.987});
+ }
+}
+function launchNewYearShow(){
+ const w=innerWidth,h=innerHeight;
+ [0,520,1040,1580,2150,2800].forEach((delay,i)=>setTimeout(()=>{
+  fireworkBurst(w*(.16+Math.random()*.68),h*(.16+Math.random()*.34),i===0||i===5?1.35:1);
+ },delay));
+}
+function celebrateNewYear(now,target){
+ if(now<target||newYearCelebrationStarted)return;
+ newYearCelebrationStarted=true;launchNewYearShow();nextNewYearBurst=now+18000;
+}
+function continueNewYearFireworks(now){
+ if(!newYearCelebrationStarted||now<nextNewYearBurst)return;
+ const midnight=new Date(2027,0,1,0,0,0,0).getTime();
+ if(now>=midnight+86400000)return;
+ launchNewYearShow();nextNewYearBurst=now-midnight<600000?now+22000:now+75000;
+}
+tickCountdown();setInterval(()=>{tickCountdown();continueNewYearFireworks(Date.now())},1000);
 const gifts=[
  {icon:"🫂",title:"Мои самые крепкие обнимашки",text:"Я очень хочу быть в тових объятьях всегда! Мне было так спокойно и хорошо рядом с тобой. Очень хочу повторить."},
  {icon:"😘",title:"Поцелуйчики для тебя)",text:"Я бы сейчас чмокнул тебя в носик, щёчку и в губы. Просто потому, что ты моя самая милая девочка."},
@@ -810,7 +842,7 @@ function loop(now=0){
 }
 function startFx(){if(fxRaf||document.hidden)return;lastFxFrame=0;fxRaf=requestAnimationFrame(loop)}
 function resumeFx(){if(!document.hidden)startFx()}
-document.addEventListener("visibilitychange",resumeFx);window.addEventListener("pageshow",resumeFx);window.addEventListener("focus",resumeFx);document.addEventListener("resume",resumeFx);startFx();
+document.addEventListener("visibilitychange",()=>{resumeFx();if(!document.hidden){tickCountdown();continueNewYearFireworks(Date.now())}});window.addEventListener("pageshow",()=>{resumeFx();tickCountdown();continueNewYearFireworks(Date.now())});window.addEventListener("focus",resumeFx);document.addEventListener("resume",resumeFx);startFx();
 document.addEventListener("pointerdown",e=>{if(Math.random()>.35)sparkle(e.clientX,e.clientY)});
 document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;const modal=$("#secretModal");if(modal.classList.contains("show"))closeSecretGift();else document.querySelectorAll(".window.open").forEach(w=>closeWin(w.id))});
 
