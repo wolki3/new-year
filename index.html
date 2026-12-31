@@ -646,18 +646,18 @@ button:active{ -webkit-tap-highlight-color:transparent }
  <div class="window" id="gifts"><div class="whead"><span class="wtitle">🎁 little_gifts.box</span><button class="close" onclick="closeWin('gifts')" aria-label="Закрыть"></button></div><div class="wbody"><div class="welcome"><h2 style="font-size:42px">Я приготовил сюрпризы ♡</h2><p>Открывай по одному - каждый подарочек хранит маленькую частичку моей нежности.</p></div>
   <div class="gift-stage" id="giftStage" data-gift="0">
    <div class="gift-progress" id="giftProgress">ПОДАРОК 1 ИЗ 6 <span>✦ ✦ ✦ ✦ ✦ ✦</span></div>
-   <div class="case-wrap"><div class="case-aura"></div><div class="case" id="giftCase"><div class="case-top"><span>Y + A</span><i>✦</i></div><div class="case-face"><div class="case-gem">?</div><div class="case-code">PERSONAL DROP · 2027</div></div><div class="case-base"></div><div class="case-glint"></div></div></div>
-   <div class="gift-caption" id="giftCaption">Маленький сюрприз для мандаринки</div>
+   <div class="case-wrap"><div class="case-aura"></div><div class="case" id="giftCase"><div class="case-top"><span>Y + A ♡</span><i>✦</i></div><div class="case-face"><div class="case-gem">?</div><div class="case-code">ТВОИ ПОДАРОЧКИ · 2027</div></div><div class="case-base"></div><div class="case-glint"></div></div></div>
+   <div class="gift-caption" id="giftCaption">Маленький сюрприз для тебя, мое чудо)</div>
    <div class="gift-reveal" id="giftReveal" aria-live="polite" aria-hidden="true"><div class="reveal-icon" id="revealIcon"></div><div class="reveal-title" id="revealTitle"></div><p id="revealText"></p></div>
-   <button class="btn gift-open-btn" id="giftAction" onclick="openGiftCase()">ОТКРЫТЬ КЕЙС ↗</button>
+   <button class="btn gift-open-btn" id="giftAction" onclick="openGiftCase()">ОТКРЫТЬ ПОДАРОК ↗</button>
    <div class="gift-dots" id="giftDots"><i class="current"></i><i></i><i></i><i></i><i></i><i></i></div>
   </div>
  </div></div>
- <div class="window" id="final"><div class="whead"><span class="wtitle">♡ one_more_thing.txt</span><button class="close" onclick="closeWin('final')" aria-label="Закрыть"></button></div><div class="wbody welcome"><div class="heart">♥</div><h2>И ещё кое-что…</h2><div class="text-heart-wrap"><canvas id="heartTextCanvas" aria-label="Сердце, собранное из тёплых слов"></canvas></div><div class="text-heart-caption">сотни маленьких слов — одно большое чувство</div><p class="letter">Я очень дорожу тобой, Алинка. Мне хочется снова пережить тот уютный момент, когда мы обнимались после прогулки, и создать с тобой ещё много таких воспоминаний.<br><br>Я счастлив, что могу называть тебя своей мандаринкой. Крепко обнимаю. Твой Ярославчик. <span class="orange">♥</span></p><div class="secret-clue">P.S. Если захочешь найти ещё один маленький сюрприз — присмотрись к звёздочкам на ёлочках. Среди них есть одна настоящая — она спрятана чуть внимательнее остальных. <span>♡</span></div></div></div>
+ <div class="window" id="final"><div class="whead"><span class="wtitle">♡ one_more_thing.txt</span><button class="close" onclick="closeWin('final')" aria-label="Закрыть"></button></div><div class="wbody welcome"><div class="heart">♥</div><h2>И ещё кое-что…</h2><div class="text-heart-wrap"><canvas id="heartTextCanvas" aria-label="Сердце, собранное из тёплых слов"></canvas></div><div class="text-heart-caption">сотни маленьких слов любви - одно большое чувство</div><p class="letter">Я очень дорожу тобой, Алинка. Мне хочется снова пережить тот уютный момент, когда мы обнимались и сидели вместе во время прогулки, и создать с тобой ещё много таких воспоминаний.<br><br>Я счастлив, что могу называть тебя своей мандаринкой. Крепко обнимаю. <span class="orange">♥</span></p><div class="secret-clue">P.S. Если захочешь найти ещё один маленький сюрприз - присмотрись к звёздочкам одна из них ты и среди всех девушек ты будешь ярче всех). <span>♡</span></div></div></div>
   
- <div class="secret-modal" id="secretModal" role="dialog" aria-modal="true" aria-labelledby="secretTitle" onclick="if(event.target===this)closeSecretGift()"><div class="secret-card"><button class="secret-close" onclick="closeSecretGift()" aria-label="Закрыть">×</button><div class="secret-case" aria-label="Закрытый цифровой подарочный кейс"><div class="secret-case-lid"><i></i><b></b><i></i></div><div class="secret-case-body"><span class="secret-case-ribbon"></span><span class="secret-case-seal">✦</span></div><div class="secret-case-foot"></div></div><div class="kicker" style="color:#b77745">ты нашла то, что я спрятал</div><h2 id="secretTitle">Моя внимательная мандаринка!</h2><p>Алиночка, ты нашла мой секретный подарочек! Я оставил его здесь, чтобы сделать тебе ещё один маленький сюрприз. Мне очень нравится тебя радовать. Обнимаю крепко-крепко. Твой Ярославчик ♡</p><button class="secret-send" onclick="sendSecretFound()">ОТПРАВИТЬ МНЕ, ЧТО НАШЛА ♡</button><div class="secret-found">СЕКРЕТ РАСКРЫТ · +100 К НЕЖНОСТИ</div></div></div>
+ <div class="secret-modal" id="secretModal" role="dialog" aria-modal="true" aria-labelledby="secretTitle" onclick="if(event.target===this)closeSecretGift()"><div class="secret-card"><button class="secret-close" onclick="closeSecretGift()" aria-label="Закрыть">×</button><div class="secret-case" aria-label="Закрытый цифровой подарочный кейс"><div class="secret-case-lid"><i></i><b></b><i></i></div><div class="secret-case-body"><span class="secret-case-ribbon"></span><span class="secret-case-seal">✦</span></div><div class="secret-case-foot"></div></div><div class="kicker" style="color:#b77745">ты нашла то, что я спрятал</div><h2 id="secretTitle">Моя внимательная мандаринка!</h2><p>Котик, ты нашла мой секретный подарочек! Я оставил его здесь, чтобы сделать тебе ещё один маленький сюрприз. Мне очень нравится тебя радовать. И самый главный вопрос этого вечера, правда что луна красивая?) ♡</p><button class="secret-send" onclick="sendSecretFound()">ОТПРАВИТЬ МНЕ, ЧТО НАШЛА ♡</button><div class="secret-found">СЕКРЕТИК НАЙДЕН · +100 К НЕЖНОСТИ</div></div></div>
  <audio id="audio" src="music.mp3" preload="none" loop></audio>
- <footer class="taskbar"><button class="task" onclick="openWin('home')">⌂ дом</button><button class="task" onclick="openWin('gallery')">▧ фото</button><button class="task" onclick="openWin('letter')">✉ письмо</button><button class="task" onclick="openWin('gifts')">♡ подарки</button><button class="task" onclick="toggleMusic()">♫ музыка</button></footer>
+ <footer class="taskbar"><button class="task" onclick="openWin('home')">⌂ главная</button><button class="task" onclick="openWin('gallery')">▧ фото</button><button class="task" onclick="openWin('letter')">✉ письмо</button><button class="task" onclick="openWin('gifts')">♡ подарки</button><button class="task" onclick="toggleMusic()">♫ музыка</button></footer>
 </section>
 <div class="toast" id="toast"></div>
 <script>
@@ -684,8 +684,7 @@ function openWin(id){
  });
  void w.offsetWidth;w.classList.add("open");
  if(id==="final"&&window.startWordHeart){
-  // Wait for the modal's scale/opacity entrance to finish before measuring
-  // and drawing the word-heart. This keeps the first opening identical to later ones.
+
   const token=w.__motionToken;
   let heartStarted=false,heartFallback=0;
   const startHeart=()=>{
@@ -720,7 +719,7 @@ function closeWin(id){
 function toast(t){$("#toast").textContent=t;$("#toast").classList.add("show");clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>$("#toast").classList.remove("show"),2800)}
 function tickCountdown(){const target=new Date(2027,0,1,0,0,0,0).getTime();let n=Math.max(0,target-Date.now());const d=Math.floor(n/86400000);n%=86400000;const h=Math.floor(n/3600000);n%=3600000;const m=Math.floor(n/60000);const s=Math.floor(n%60000/1000);[["#cdD",d],["#cdH",h],["#cdM",m],["#cdS",s]].forEach(([id,v])=>$(id).textContent=String(v).padStart(2,"0"));if(target<=Date.now())$("#holidayNote").textContent="С Новым годом, моя мандаринка! 🍊"}tickCountdown();setInterval(tickCountdown,1000);
 const gifts=[
- {icon:"🫂",title:"Мои самые крепкие обнимашки",text:"Я очеь хочу быть в тових объятьях всегда! Мне было так спокойно и хорошо рядом с тобой. Очень хочу повторить."},
+ {icon:"🫂",title:"Мои самые крепкие обнимашки",text:"Я очень хочу быть в тових объятьях всегда! Мне было так спокойно и хорошо рядом с тобой. Очень хочу повторить."},
  {icon:"😘",title:"Поцелуйчики для тебя)",text:"Я бы сейчас чмокнул тебя в носик, щёчку и в губы. Просто потому, что ты моя самая милая девочка."},
  {icon:"🚶‍♂️",title:"Ещё одна наша прогулка",text:"Хочу снова гулять с тобой, держать тебя за руку, болтать обо всём и обнимать при каждом удобном случае."},
  {icon:"☀️",title:"Моё личное солнышко",text:"Если день будет тяжёлым, я постараюсь тебя рассмешить, выслушать и крепко обнять."},
@@ -728,7 +727,7 @@ const gifts=[
  {icon:"🍊",title:"Запас мандариновой нежности",text:"Дарю тебе безлимитные обнимашки, заботу и глупые милости. Люблю, моя мандаринка. Твой Котеночек)."}
 ];
 let giftIndex=0,giftBusy=false;
-function renderGift(){const g=gifts[giftIndex],stage=$("#giftStage");$("#giftReveal").setAttribute("aria-hidden","true");stage.dataset.gift=giftIndex;stage.classList.remove("revealed","opening");$("#giftProgress").innerHTML=`ПОДАРОК ${giftIndex+1} ИЗ ${gifts.length} <span>✦ ✦ ✦ ✦ ✦ ✦</span>`;$("#giftCaption").textContent="Маленький сюрприз для мандаринки";$("#revealIcon").textContent="";$("#giftReveal").setAttribute("aria-hidden","true");$("#revealTitle").textContent="";$("#revealText").textContent="";$("#giftAction").textContent="ОТКРЫТЬ КЕЙС ↗";$("#giftAction").disabled=false;$("#giftReveal").style.maxHeight="";document.querySelectorAll("#giftDots i").forEach((d,i)=>d.classList.toggle("current",i===giftIndex))}
+function renderGift(){const g=gifts[giftIndex],stage=$("#giftStage");$("#giftReveal").setAttribute("aria-hidden","true");stage.dataset.gift=giftIndex;stage.classList.remove("revealed","opening");$("#giftProgress").innerHTML=`ПОДАРОК ${giftIndex+1} ИЗ ${gifts.length} <span>✦ ✦ ✦ ✦ ✦ ✦</span>`;$("#giftCaption").textContent="Маленький сюрприз для мандаринки";$("#revealIcon").textContent="";$("#giftReveal").setAttribute("aria-hidden","true");$("#revealTitle").textContent="";$("#revealText").textContent="";$("#giftAction").textContent="ОТКРЫТЬ ПОДАРОК ↗";$("#giftAction").disabled=false;$("#giftReveal").style.maxHeight="";document.querySelectorAll("#giftDots i").forEach((d,i)=>d.classList.toggle("current",i===giftIndex))}
 function openGiftCase(){if(giftBusy)return;const stage=$("#giftStage"),btn=$("#giftAction");if(!stage.classList.contains("revealed")){giftBusy=true;btn.disabled=true;stage.classList.add("opening");setTimeout(()=>{stage.classList.remove("opening");stage.classList.add("revealed");const gift=gifts[giftIndex];$("#revealIcon").textContent=gift.icon;$("#giftReveal").setAttribute("aria-hidden","false");$("#revealTitle").textContent=gift.title;$("#revealText").textContent=gift.text;$("#revealIcon").textContent=gift.icon;btn.disabled=false;btn.textContent=giftIndex===gifts.length-1?"ОТКРЫТЬ ЕЩЁ РАЗ ↻":"СЛЕДУЮЩИЙ ПОДАРОК ↗";giftBusy=false;for(let i=0;i<26;i++)sparkle()},1800)}else{giftBusy=true;giftIndex=(giftIndex+1)%gifts.length;stage.classList.add("changing");setTimeout(()=>{renderGift();stage.classList.remove("changing");giftBusy=false},460)}}
 renderGift();
 function sparkle(x=innerWidth*(.25+Math.random()*.5),y=innerHeight*(.2+Math.random()*.6)){sparks.push({x,y,vx:(Math.random()-.5)*3,vy:-Math.random()*3-1,t:1,r:Math.random()*3+1})}
@@ -740,7 +739,6 @@ function revealSecretGift(){
  m.classList.remove("gift-open");card.classList.remove("gift-open");
  m.classList.add("show");$("#desktop").classList.add("secret-active");
  const x=innerWidth/2,y=innerHeight*.46;
- // First the closed present appears alone; fireworks burst around it.
  const palette=["#ffe7a8","#ffb45c","#ff4968","#fff7e8","#e9fff4"];
  setTimeout(()=>{if(!m.classList.contains("show"))return;for(let ring=0;ring<5;ring++){
   const count=ring===0?110:64;
@@ -757,7 +755,7 @@ function revealSecretGift(){
  },1050+burst*620);
  setTimeout(()=>{if(!m.classList.contains("show"))return;card.classList.add("gift-open");m.classList.add("gift-open")},3650);
 }function closeSecretGift(){$("#secretModal").classList.remove("show","gift-open");$("#desktop").classList.remove("secret-active")}
-async function sendSecretFound(){const msg="Я нашла твой секретный подарочек, Ярославчик! 🎁🍊❤️";try{if(navigator.share)await navigator.share({text:msg});else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(msg);toast("Сообщение скопировано — отправь Ярославчику ♡")}else prompt("Скопируй и отправь Ярославчику:",msg)}catch(e){if(e.name!=="AbortError")prompt("Скопируй и отправь Ярославчику:",msg)}}
+async function sendSecretFound(){const msg="Я нашла твой секретный подарочек)";try{if(navigator.share)await navigator.share({text:msg});else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(msg);toast("Сообщение скопировано отправь мнеее ♡")}else prompt("Скопируй и отправь мне:",msg)}catch(e){if(e.name!=="AbortError")prompt("Скопируй и отправь мне:",msg)}}
 const c=$("#fx"),ctx=c.getContext("2d");let W,H,D,stars=[],snow=[],sparks=[];
 function size(){D=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;c.style.width=W+"px";c.style.height=H+"px";ctx.setTransform(D,0,0,D,0,0);stars=Array.from({length:Math.min(55,W*H/18000)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.5+.3,a:Math.random(),v:.004+Math.random()*.01}));snow=Array.from({length:Math.min(88,Math.max(58,Math.round(W/7)))},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.05+.7,v:.52+Math.random()*.62,p:Math.random()*6.28,drift:.12+Math.random()*.25,alpha:.55+Math.random()*.35}))}addEventListener("resize",size);size();
 let lastFxFrame=0,fxRaf=0;
@@ -814,8 +812,6 @@ build();const treeObserver=new ResizeObserver(()=>{build();start=performance.now
   return hit;
  }
  function build(){
-  // Use the untransformed layout box: getBoundingClientRect() includes the
-  // opening modal's animated scale and makes the first canvas render undersized.
   w=Math.max(280,canvas.clientWidth||canvas.parentElement?.clientWidth||320);
   h=Math.max(160,canvas.clientHeight||canvas.parentElement?.clientHeight||180);
   dpr=Math.min(window.devicePixelRatio||1,1.5);
@@ -830,7 +826,6 @@ build();const treeObserver=new ResizeObserver(()=>{build();start=performance.now
   let phraseIndex=0,rowIndex=0;
   const rowStep=Math.max(6.2,Math.min(7.2,h/27));
   for(let y=top+4;y<h-top-2;y+=rowStep){
-   // Find exact inside spans for this scanline, then fill them with whole phrases.
    const spans=[];let left=-1;
    for(let x=0;x<=w;x+=1){
     const hit=x<w&&inside(x,y,poly);
@@ -845,7 +840,6 @@ build();const treeObserver=new ResizeObserver(()=>{build();start=performance.now
      let font=Math.min(6.2,Math.max(4.1,(x1-x0)/(phrase.length*.68)));
      ctx.font="800 "+font+"px Manrope,Arial,sans-serif";
      let available=x1-x-2,tw=ctx.measureText(phrase).width;
-     // Keep each complete inscription intact; choose a shorter translation if needed.
      while(tw>available&&font>4.7){font-=.25;ctx.font="800 "+font+"px Manrope,Arial,sans-serif";tw=ctx.measureText(phrase).width;}
      if(tw>available){
       let tries=0;
@@ -880,7 +874,6 @@ build();const treeObserver=new ResizeObserver(()=>{build();start=performance.now
    ctx.fillText(p.text,p.x,p.y);
    ctx.restore();
   }));
-  // Keep one Russian inscription at the visual centre of the multilingual heart.
   const centerY=h*.51;
   ctx.save();ctx.globalAlpha=1;ctx.textAlign="center";ctx.textBaseline="middle";
   ctx.font="900 "+Math.max(11,Math.min(15,w*.039))+"px Manrope,Arial,sans-serif";
