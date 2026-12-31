@@ -383,6 +383,21 @@ button:active{ -webkit-tap-highlight-color:transparent }
 @media(prefers-reduced-motion:reduce){#final.open .text-heart-wrap{animation:none!important}}
 
 
+#secretStar{right:4.5%;top:24%;z-index:4;width:24px;height:24px;padding:0;display:grid;place-items:center;
+ font-size:15px;line-height:1;color:#ffe1a5;opacity:.46;transform:scale(.82) rotate(-12deg);
+ text-shadow:0 0 5px #ffd58a,0 0 13px #ef9a59;filter:drop-shadow(0 0 5px #ffc477);
+ animation:secretWhisper 3.8s ease-in-out infinite;animation-delay:1.2s;transition:opacity .25s,filter .25s,scale .25s}
+#secretStar:before{content:"";position:absolute;inset:-7px;border:1px solid rgba(255,215,150,.32);transform:rotate(45deg) scale(.5);opacity:0;animation:secretHalo 3.8s ease-out infinite;animation-delay:1.2s}
+#secretStar:hover,#secretStar:focus-visible{opacity:1;filter:drop-shadow(0 0 12px #ffc477);scale:1.2}
+@keyframes secretWhisper{0%,100%{opacity:.13;transform:scale(.72) rotate(-12deg)}42%{opacity:.42;transform:scale(.94) rotate(8deg)}58%{opacity:.2;transform:scale(.82) rotate(0)}}
+@keyframes secretHalo{0%,28%{opacity:0;transform:rotate(45deg) scale(.35)}48%{opacity:.32}100%{opacity:0;transform:rotate(135deg) scale(1.25)}}
+.secret-clue{max-width:560px;margin:18px auto 0;padding:10px 13px;border-top:1px solid rgba(243,212,160,.18);color:#c7cdbb;font:italic 14px/1.65 "Cormorant Garamond",serif;text-align:center;opacity:.88}
+.secret-clue span{color:#efb67f}
+.text-heart-wrap.heart-formed #heartTextCanvas{animation:wordHeartPulse 3.2s ease-in-out infinite;transform-origin:center}
+@keyframes wordHeartPulse{0%,100%{transform:scale(1);filter:drop-shadow(0 0 13px rgba(255,28,69,.22))}50%{transform:scale(1.025);filter:drop-shadow(0 0 23px rgba(255,35,78,.42))}}
+@media(max-width:560px){#secretStar{right:3.5%;top:22%;width:21px;height:21px;font-size:13px}.text-heart-wrap{height:205px}.secret-clue{font-size:13px;margin-top:14px;padding:9px 5px}}
+@media(prefers-reduced-motion:reduce){#secretStar,#secretStar:before,.text-heart-wrap.heart-formed #heartTextCanvas{animation:none!important}}
+
 /* WINTER DESKTOP: layered fir silhouettes, warm garlands and slow aurora. */
 #desktop{isolation:isolate;background:
  radial-gradient(ellipse at 82% 10%,rgba(190,105,91,.25),transparent 34%),
@@ -408,11 +423,7 @@ button:active{ -webkit-tap-highlight-color:transparent }
 .desktop-garland i{position:absolute;top:20px;width:5px;height:8px;border-radius:50%;background:#ffdf9d;box-shadow:0 0 9px 3px rgba(255,190,115,.45);animation:garlandGlow 2.4s ease-in-out infinite alternate}
 .desktop-garland i:nth-child(1){left:8%;animation-delay:-.4s}.desktop-garland i:nth-child(2){left:22%;animation-delay:-1.3s}.desktop-garland i:nth-child(3){left:37%;animation-delay:-.8s}.desktop-garland i:nth-child(4){left:52%;animation-delay:-1.8s}.desktop-garland i:nth-child(5){left:68%;animation-delay:-.2s}.desktop-garland i:nth-child(6){left:83%;animation-delay:-1.1s}.desktop-garland i:nth-child(7){left:96%;animation-delay:-.6s}
 @keyframes garlandGlow{from{opacity:.35;transform:scale(.7)}to{opacity:1;transform:scale(1.5);box-shadow:0 0 15px 5px rgba(255,190,115,.6)}}
-.secret-star{right:7%;top:27%;z-index:9;width:54px;height:54px;display:grid;place-items:center;font-size:33px;color:#ffe4a8;text-shadow:0 0 8px #fff0c5,0 0 20px #ffc477,0 0 42px #ef9a59;animation:secretTwinkle 2.1s ease-in-out infinite;filter:drop-shadow(0 0 10px #ffc477);transform-origin:center}
-.secret-star:before,.secret-star:after{content:"";position:absolute;inset:8px;border:1px solid rgba(255,218,156,.55);transform:rotate(45deg) scale(.45);opacity:0;animation:starRays 2.1s ease-out infinite}
-.secret-star:after{animation-delay:1.05s}
-@keyframes starRays{0%{opacity:0;transform:rotate(45deg) scale(.35)}35%{opacity:.7}100%{opacity:0;transform:rotate(135deg) scale(1.55)}}
-@keyframes secretTwinkle{0%,100%{opacity:.62;scale:.88;rotate:-12deg}45%{opacity:1;scale:1.13;rotate:12deg}70%{opacity:.82;scale:1;rotate:0deg}}
+
 /* Different case rhythms; the lid follows each case with its own graceful arc. */
 .gift-stage.opening .case{will-change:transform}
 .gift-stage[data-gift="0"].opening .case{animation:giftHug 1.55s cubic-bezier(.2,.8,.2,1) both}
@@ -572,33 +583,6 @@ button:active{ -webkit-tap-highlight-color:transparent }
 }
 
 
-/* A compact desktop focal point: adds atmosphere without filling the screen with clutter. */
-#desktop .scene-panel{
- position:absolute;z-index:3;right:clamp(22px,6vw,92px);bottom:calc(76px + env(safe-area-inset-bottom));
- width:clamp(190px,22vw,260px);padding:13px 15px 11px;
- border:1px solid rgba(218,239,213,.2);border-radius:15px;
- color:#dff4e6;background:linear-gradient(135deg,rgba(8,38,30,.66),rgba(17,57,43,.38));
- box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 16px 42px rgba(0,0,0,.16);
- pointer-events:none;overflow:hidden;isolation:isolate;
- animation:scenePanelIn 1.1s .35s cubic-bezier(.2,.8,.2,1) both;
-}
-#desktop .scene-panel:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;background:linear-gradient(115deg,transparent 0 35%,rgba(255,210,151,.1) 50%,transparent 68%),repeating-linear-gradient(0deg,transparent 0 15px,rgba(181,226,194,.045) 16px)}
-.scene-panel-head,.scene-panel-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:7px;letter-spacing:.16em;color:rgba(222,245,229,.66)}
-.scene-panel-head i{font-style:normal;color:#a8e7b9;font-size:6px;letter-spacing:.12em}
-.scene-panel-head i:before{content:"";display:inline-block;width:5px;height:5px;margin-right:5px;border-radius:50%;background:#a8e7b9;box-shadow:0 0 9px #a8e7b9;vertical-align:1px}
-.scene-panel-date{font:500 clamp(38px,5vw,54px)/.95 "Cormorant Garamond",serif;letter-spacing:.05em;color:#ffe0b6;margin:11px 0 9px;text-shadow:0 0 22px rgba(239,154,89,.18)}
-.scene-panel-date span{color:#ef9a59;padding:0 5px}
-.scene-panel-foot{font-size:6px;letter-spacing:.13em}
-.scene-panel-foot b{color:#ef9a59;font-weight:500}
-.scene-panel-meter{height:13px;display:flex;align-items:end;gap:4px;margin-top:10px;opacity:.7}
-.scene-panel-meter i{display:block;flex:1;height:var(--h,45%);border-radius:2px 2px 0 0;background:linear-gradient(#f4c27e,#4da77b);transform-origin:bottom;animation:meterBreath 2.8s ease-in-out infinite alternate}
-.scene-panel-meter i:nth-child(3n){--h:82%;animation-delay:-.8s}.scene-panel-meter i:nth-child(3n + 1){--h:58%;animation-delay:-1.6s}.scene-panel-meter i:nth-child(4n){--h:30%;animation-delay:-.4s}
-@keyframes meterBreath{to{transform:scaleY(.48);opacity:.55}}
-@keyframes scenePanelIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@media(max-width:900px){#desktop .scene-panel{right:14px;bottom:calc(58px + env(safe-area-inset-bottom));width:156px;padding:10px 11px;border-radius:12px}.scene-panel-date{font-size:38px;margin:8px 0}.scene-panel-foot{font-size:5px}.scene-panel-meter{height:9px;gap:3px}}
-@media(max-width:560px){#desktop .scene-panel{right:10px;bottom:calc(56px + env(safe-area-inset-bottom));width:132px;padding:8px 9px;background:rgba(8,38,30,.52);box-shadow:0 10px 26px rgba(0,0,0,.12)}.scene-panel-head{font-size:6px}.scene-panel-head i{font-size:5px}.scene-panel-date{font-size:33px;margin:7px 0}.scene-panel-foot{font-size:4.5px;letter-spacing:.09em}.scene-panel-meter{height:7px;margin-top:7px}}
-@media(prefers-reduced-motion:reduce){#desktop .scene-panel,.scene-panel-meter i{animation:none!important}}
-
 </style>
 </head>
 <body>
@@ -626,7 +610,7 @@ button:active{ -webkit-tap-highlight-color:transparent }
   <button class="appicon" onclick="openWin('gifts')"><span class="ico">🎁</span><span>подарки</span></button>
   <button class="appicon" onclick="openWin('final')"><span class="ico">❤️</span><span>ещё кое-что</span></button>
  </nav>
-  <div class="scene-panel" aria-hidden="true"><div class="scene-panel-head"><span>OUR LITTLE WORLD</span><i>● LIVE</i></div><div class="scene-panel-date">31<span>·</span>12</div><div class="scene-panel-foot"><span>YAROSLAV <b>×</b> ALINA</span><span>NEW YEAR / 2027</span></div><div class="scene-panel-meter"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+
  <div class="window" id="home"><div class="whead"><span class="wtitle">♡ welcome_home.exe</span><button class="close" onclick="closeWin('home')" aria-label="Закрыть"></button></div><div class="wbody welcome"><div class="kicker" style="color:#ad7650">я сделал это для тебя</div><h2>Привет, моя<br><span class="orange">Алиночка</span> ♡</h2><p>Я хотел подарить тебе не просто поздравление, а маленький мир, в котором каждая деталь напоминает о том, как ты мне дорога.</p><div class="note">Я знаю, как много в тебе доброты. Мне нравится твоя нежность, твоя улыбка и то, как рядом с тобой даже обычная прогулка становится особенным воспоминанием.</div></div></div>
  <div class="window" id="gallery"><div class="whead"><span class="wtitle">📷 /our_memories</span><button class="close" onclick="closeWin('gallery')" aria-label="Закрыть"></button></div><div class="wbody"><p style="font-size:11px;color:#66745e;margin:0 0 14px;text-align:center">Я хочу сохранить каждый такой момент.</p><div class="photo-grid">
   <figure class="photo" style="--r:-2deg"><img src="us.jpg" alt="Мы вместе" loading="lazy" decoding="async"><figcaption>мне хорошо рядом с тобой ♡</figcaption></figure>
@@ -646,7 +630,7 @@ button:active{ -webkit-tap-highlight-color:transparent }
    <div class="gift-dots" id="giftDots"><i class="current"></i><i></i><i></i><i></i><i></i><i></i></div>
   </div>
  </div></div>
- <div class="window" id="final"><div class="whead"><span class="wtitle">♡ one_more_thing.txt</span><button class="close" onclick="closeWin('final')" aria-label="Закрыть"></button></div><div class="wbody welcome"><div class="heart">♥</div><h2>И ещё кое-что…</h2><div class="text-heart-wrap"><canvas id="heartTextCanvas" aria-label="Сердце, собранное из тёплых слов"></canvas></div><div class="text-heart-caption">сотни маленьких слов — одно большое чувство</div><p class="letter">Я очень дорожу тобой, Алинка. Мне хочется снова пережить тот уютный момент, когда мы обнимались после прогулки, и создать с тобой ещё много таких воспоминаний.<br><br>Я счастлив, что могу называть тебя своей мандаринкой. Крепко обнимаю. Твой Ярославчик. <span class="orange">♥</span></p></div></div>
+ <div class="window" id="final"><div class="whead"><span class="wtitle">♡ one_more_thing.txt</span><button class="close" onclick="closeWin('final')" aria-label="Закрыть"></button></div><div class="wbody welcome"><div class="heart">♥</div><h2>И ещё кое-что…</h2><div class="text-heart-wrap"><canvas id="heartTextCanvas" aria-label="Сердце, собранное из тёплых слов"></canvas></div><div class="text-heart-caption">сотни маленьких слов — одно большое чувство</div><p class="letter">Я очень дорожу тобой, Алинка. Мне хочется снова пережить тот уютный момент, когда мы обнимались после прогулки, и создать с тобой ещё много таких воспоминаний.<br><br>Я счастлив, что могу называть тебя своей мандаринкой. Крепко обнимаю. Твой Ярославчик. <span class="orange">♥</span></p><div class="secret-clue">P.S. Если захочешь найти ещё один маленький сюрприз — присмотрись к огонькам на фоне. Один из них мерцает чуть иначе. <span>♡</span></div></div></div>
   <button class="secret-star" id="secretStar" aria-label="Секретный подарок" onclick="revealSecretGift()">✧</button>
  <div class="secret-modal" id="secretModal" role="dialog" aria-modal="true" aria-labelledby="secretTitle" onclick="if(event.target===this)closeSecretGift()"><div class="secret-card"><button class="secret-close" onclick="closeSecretGift()" aria-label="Закрыть">×</button><div class="secret-case" aria-label="Закрытый цифровой подарочный кейс"><div class="secret-case-lid"><i></i><b></b><i></i></div><div class="secret-case-body"><span class="secret-case-ribbon"></span><span class="secret-case-seal">✦</span></div><div class="secret-case-foot"></div></div><div class="kicker" style="color:#b77745">ты нашла то, что я спрятал</div><h2 id="secretTitle">Моя внимательная мандаринка!</h2><p>Алиночка, ты нашла мой секретный подарочек! Я оставил его здесь, чтобы сделать тебе ещё один маленький сюрприз. Мне очень нравится тебя радовать. Обнимаю крепко-крепко. Твой Ярославчик ♡</p><button class="secret-send" onclick="sendSecretFound()">ОТПРАВИТЬ МНЕ, ЧТО НАШЛА ♡</button><div class="secret-found">СЕКРЕТ РАСКРЫТ · +100 К НЕЖНОСТИ</div></div></div>
  <audio id="audio" src="music.mp3" preload="none" loop></audio>
@@ -784,7 +768,7 @@ build();const treeObserver=new ResizeObserver(()=>{build();start=performance.now
 (function(){
  const canvas=document.getElementById("heartTextCanvas");if(!canvas)return;
  const ctx=canvas.getContext("2d",{alpha:true});
- const phrases=["Я тебя люблю","I love you","Je t’aime","Te amo","Ich liebe dich","Ti amo","Eu te amo","愛してる","사랑해","我爱你","Seni seviyorum","Ik hou van jou","Kocham cię","Jeg elsker deg","Σ’ αγαπώ","Te iubesc","Volim te","Amo-te"];
+ const phrases=["Я тебя люблю","I love you","Je t’aime","Te amo","Ich liebe dich","Ti amo","Eu te amo","愛してる","사랑해","我爱你","Seni seviyorum","Ik hou van jou","Kocham cię","Jeg elsker deg","Σ’ αγαπώ","Te iubesc","Volim te","Amo-te","Я тебе кохаю","Я цябе кахаю","أحبك","دوستت دارم","मैं तुमसे प्यार करता हूँ","আমি তোমাকে ভালোবাসি","ฉันรักเธอ","Anh yêu em","Aku cinta kamu","Mahal kita","Nakupenda","Rakastan sinua","Jag älskar dig","Jeg elsker dig","Miluji tě","Ľúbim ťa","Szeretlek","Обичам те","אני אוהב אותך","Ég elska þig"];
  const colors=["#ff244d","#ff315b","#ff3e59","#f71945","#ff4968","#ff6680"];
  let w=320,h=180,dpr=1,raf=0,active=false,started=0,rows=[];
  const curve=t=>({x:16*Math.pow(Math.sin(t),3),y:13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t)});
@@ -862,13 +846,13 @@ build();const treeObserver=new ResizeObserver(()=>{build();start=performance.now
    ctx.restore();
   }));
   if(unfinished)raf=requestAnimationFrame(paint);
-  else active=false;
+  else{active=false;canvas.parentElement.classList.add("heart-formed");}
  }
  function start(){
   cancelAnimationFrame(raf);build();active=true;started=performance.now();
   raf=requestAnimationFrame(paint);
  }
- function stop(){active=false;cancelAnimationFrame(raf);}
+ function stop(){active=false;cancelAnimationFrame(raf);canvas.parentElement.classList.remove("heart-formed");}
  window.startWordHeart=start;window.stopWordHeart=stop;
  if("ResizeObserver"in window){
   let resizeTimer=0;
