@@ -544,108 +544,47 @@ button:active{ -webkit-tap-highlight-color:transparent }
 .secret-modal.gift-open .secret-card .kicker{transition-delay:.18s}.secret-modal.gift-open .secret-card h2{transition-delay:.3s}.secret-modal.gift-open .secret-card p{transition-delay:.44s}.secret-modal.gift-open .secret-card .secret-send,.secret-modal.gift-open .secret-card .secret-found{transition-delay:.58s}
 @media(max-width:560px){.secret-case{transform:scale(.88);margin:0 auto 12px}.secret-card h2{font-size:clamp(28px,8vw,40px)!important}.secret-card p{font-size:13px!important;line-height:1.6!important}}
 
-/* FINAL AMBIENT POLISH: gentle motion, no layout shifts or heavy filters. */
-#desktop:after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.5;background:
- radial-gradient(ellipse at 18% 32%,rgba(255,205,139,.10),transparent 22%),
- radial-gradient(ellipse at 82% 66%,rgba(151,224,184,.09),transparent 24%);
- animation:ambientBreathe 11s ease-in-out infinite alternate}
-@keyframes ambientBreathe{0%{opacity:.28;transform:scale(1)}100%{opacity:.62;transform:scale(1.035)}}
+/* Consolidated motion polish: one source of truth for desktop and windows. */
+#desktop:after{
+ content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.5;
+ background:radial-gradient(ellipse at 18% 32%,rgba(255,205,139,.10),transparent 22%),radial-gradient(ellipse at 82% 66%,rgba(151,224,184,.09),transparent 24%);
+ animation:ambientBreathe 11s ease-in-out infinite alternate;
+}
+@keyframes ambientBreathe{from{opacity:.28}to{opacity:.62}}
 #desktop .fir{animation:firBreath 9s ease-in-out infinite alternate}
 #desktop .fir-right{animation-delay:-4.5s}
-@keyframes firBreath{0%{filter:drop-shadow(0 0 18px rgba(0,0,0,.18)) brightness(.94)}100%{filter:drop-shadow(0 0 27px rgba(239,205,145,.13)) brightness(1.08)}}
+@keyframes firBreath{from{filter:drop-shadow(0 0 18px rgba(0,0,0,.18)) brightness(.94)}to{filter:drop-shadow(0 0 27px rgba(239,205,145,.13)) brightness(1.08)}}
 #desktop .hill{animation:hillDrift 17s ease-in-out infinite alternate}
 #desktop .hill.b{animation-delay:-8.5s}
-@keyframes hillDrift{0%{translate:0 0}100%{translate:0 -9px}}
-#desktop .appicon .ico{animation:iconGlimmer 5.5s ease-in-out infinite;animation-delay:calc(var(--i,0)*-.8s)}
-@keyframes iconGlimmer{0%,100%{box-shadow:0 8px 22px #06150f33, inset 0 0 0 rgba(255,220,170,0)}50%{box-shadow:0 10px 28px #06150f55, inset 0 0 18px rgba(255,220,170,.10)}}
+@keyframes hillDrift{from{translate:0 0}to{translate:0 -9px}}
+#desktop .appicon{transition:transform .35s cubic-bezier(.2,.8,.2,1),filter .35s}
+#desktop .appicon:active{transform:translateY(-2px) scale(.97)}
+#desktop .appicon .ico{position:relative;overflow:hidden;animation:iconGlimmer 5.5s ease-in-out infinite;animation-delay:calc(var(--i,0)*-.8s)}
+@keyframes iconGlimmer{0%,100%{box-shadow:0 8px 22px #06150f33,inset 0 0 0 rgba(255,220,170,0)}50%{box-shadow:0 10px 28px #06150f55,inset 0 0 18px rgba(255,220,170,.10)}}
+#desktop .appicon .ico:after{content:"";position:absolute;inset:-60% auto -60% -85%;width:48%;transform:rotate(24deg);background:linear-gradient(90deg,transparent,rgba(255,244,218,.22),transparent);animation:iconSweep 7s ease-in-out infinite;animation-delay:calc(var(--i,0)*-.9s);pointer-events:none}
+@keyframes iconSweep{0%,68%,100%{left:-85%;opacity:0}76%{opacity:1}92%{left:145%;opacity:0}}
 #desktop .brand span{animation:brandWarm 4s ease-in-out infinite alternate}
 @keyframes brandWarm{from{text-shadow:0 0 0 rgba(239,154,89,0)}to{text-shadow:0 0 16px rgba(239,154,89,.42)}}
 #intro .btn{animation:buttonBreath 4.5s ease-in-out infinite}
 @keyframes buttonBreath{0%,100%{box-shadow:0 10px 35px #ef9a5940}50%{box-shadow:0 12px 42px #ef9a5966}}
-@media(prefers-reduced-motion:reduce){#desktop:after,#desktop .fir,#desktop .hill,#desktop .appicon .ico,#desktop .brand span,#intro .btn{animation:none!important}}
-
-/* Subtle life across the desktop: soft light drift and responsive micro-motion. */
-#desktop .appicon{transition:transform .35s cubic-bezier(.2,.8,.2,1),filter .35s}
-#desktop .appicon:active{transform:translateY(-2px) scale(.97)}
-#desktop .appicon .ico{position:relative;overflow:hidden}
-#desktop .appicon .ico:after{content:"";position:absolute;inset:-60% auto -60% -85%;width:48%;transform:rotate(24deg);background:linear-gradient(90deg,transparent,rgba(255,244,218,.22),transparent);animation:iconSweep 7s ease-in-out infinite;animation-delay:calc(var(--i,0)*-.9s);pointer-events:none}
-@keyframes iconSweep{0%,68%,100%{left:-85%;opacity:0}76%{opacity:1}92%{left:145%;opacity:0}}
 #desktop .taskbar{animation:taskbarGlow 8s ease-in-out infinite alternate}
 @keyframes taskbarGlow{from{box-shadow:0 -8px 28px rgba(0,0,0,.12)}to{box-shadow:0 -8px 34px rgba(235,192,132,.13)}}
-#desktop .appicon .ico,#intro .btn{will-change:transform}
-@media(prefers-reduced-motion:reduce){#desktop .appicon,#desktop .appicon .ico:after,#desktop .taskbar{animation:none!important;transition:none!important}}
-
-
-
-/* Letter window: keep native scrolling and hide only the scrollbar visual. */
-#letter .wbody{scrollbar-width:none!important;-ms-overflow-style:none!important}
-#letter .wbody::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
-#letter .lily-build{display:block;max-width:100%;margin-left:auto;margin-right:auto}
-
-
-/* Keep the window title bar fixed while only its content scrolls.
-   This avoids iOS Safari losing sticky controls during transformed Liquid Glass windows. */
-.window{display:flex;flex-direction:column;overflow:hidden!important;min-height:0}
-.window .whead{position:relative!important;top:auto!important;flex:0 0 43px;min-height:43px;z-index:5}
-.window .wbody{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
-@media(max-width:560px){.window .whead{flex-basis:38px;min-height:38px}}
-
-
-/* Smooth, iPhone-friendly window motion and reliable fixed titlebar. */
-.window{
- display:flex;flex-direction:column;min-height:0;
- overflow:hidden!important;
- filter:none;
- transition:opacity .32s ease,transform .46s cubic-bezier(.2,.8,.2,1);
- will-change:transform,opacity;
-}
-.window.open{
- animation:windowZoom .58s cubic-bezier(.2,.8,.2,1) both;
-}
-.window.closing{
- animation:none;
- filter:none;
- transition:opacity .28s ease,transform .34s cubic-bezier(.4,0,.8,.2);
-}
-@keyframes windowZoom{
- 0%{opacity:0;transform:translate(-50%,-46%) scale(.91)}
- 72%{opacity:1;transform:translate(-50%,-50%) scale(1.012)}
- 100%{opacity:1;transform:translate(-50%,-50%) scale(1)}
-}
-.window .whead{
- position:relative!important;top:auto!important;
- flex:0 0 43px;min-height:43px;
- z-index:5;
-}
-.window .close{
- z-index:6;touch-action:manipulation;
- -webkit-tap-highlight-color:transparent;
-}
-.window .wbody{
- flex:1 1 auto;min-height:0;
- overflow-y:auto;overflow-x:hidden;
- -webkit-overflow-scrolling:touch;
- overscroll-behavior:contain;
- touch-action:pan-y;
-}
-@media(max-width:560px){
- .window .whead{flex-basis:38px;min-height:38px}
- .window .wbody{padding:13px}
-}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
- .appicon .ico{transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s}
- .appicon:hover .ico{transform:translateY(-3px) scale(1.055);border-color:#b9f4d0aa;box-shadow:0 12px 26px #0005,0 0 22px #55d99525}
+ #desktop .appicon:hover .ico{transform:translateY(-3px) scale(1.055);border-color:#b9f4d0aa;box-shadow:0 12px 26px #0005,0 0 22px #55d99525}
 }
-.appicon:active .ico{transform:scale(.94)}
-.task{transition:transform .28s cubic-bezier(.2,.8,.2,1),background-color .28s,border-color .28s}
+#desktop .task{transition:transform .28s cubic-bezier(.2,.8,.2,1),background-color .28s,border-color .28s}
+.window{display:flex;flex-direction:column;min-height:0;overflow:hidden!important;filter:none;transition:opacity .32s ease,transform .46s cubic-bezier(.2,.8,.2,1)}
+.window.open{animation:windowOpenPolish .58s cubic-bezier(.2,.8,.2,1) both}
+.window.closing{animation:none;filter:none;transition:opacity .28s ease,transform .34s cubic-bezier(.4,0,.8,.2)}
+@keyframes windowOpenPolish{0%{opacity:0;transform:translate(-50%,-46%) scale(.91)}72%{opacity:1;transform:translate(-50%,-50%) scale(1.012)}100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.window .whead{position:relative!important;top:auto!important;flex:0 0 43px;min-height:43px;z-index:5}
+.window .close{z-index:6;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.window .wbody{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
+@media(max-width:560px){.window .whead{flex-basis:38px;min-height:38px}.window .wbody{padding:13px}}
 .close:active{transform:rotate(90deg) scale(.9)}
 @media(prefers-reduced-motion:reduce){
- *,*::before,*::after{
-  animation-duration:.01ms!important;
-  animation-iteration-count:1!important;
-  scroll-behavior:auto!important;
-  transition-duration:.01ms!important;
- }
+ #desktop:after,#desktop .fir,#desktop .hill,#desktop .appicon .ico,#desktop .appicon .ico:after,#desktop .brand span,#intro .btn,#desktop .taskbar{animation:none!important}
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
 }
 
 </style>
