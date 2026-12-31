@@ -786,7 +786,7 @@ function continueNewYearFireworks(now){
  if(now>=midnight+86400000)return;
  launchNewYearShow();nextNewYearBurst=now-midnight<600000?now+22000:now+75000;
 }
-tickCountdown();setInterval(()=>{tickCountdown();continueNewYearFireworks(Date.now())},1000);
+setInterval(()=>{tickCountdown();continueNewYearFireworks(Date.now())},1000);
 const gifts=[
  {icon:"🫂",title:"Мои самые крепкие обнимашки",text:"Я очень хочу быть в тових объятьях всегда! Мне было так спокойно и хорошо рядом с тобой. Очень хочу повторить."},
  {icon:"😘",title:"Поцелуйчики для тебя)",text:"Я бы сейчас чмокнул тебя в носик, щёчку и в губы. Просто потому, что ты моя самая милая девочка."},
