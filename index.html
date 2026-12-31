@@ -570,6 +570,18 @@ button:active{ -webkit-tap-highlight-color:transparent }
 }
 
 
+
+/* A fuller heart with a Russian voice, surrounded by convincing tree-top stars. */
+.text-heart-wrap{width:min(540px,100%);height:clamp(225px,36vh,300px);margin:5px auto 12px;border-radius:26px}
+@media(max-width:560px){.text-heart-wrap{height:clamp(215px,31vh,255px);width:100%;border-radius:20px}}
+.tree-star-decoy{position:absolute;z-index:3;display:grid;place-items:center;width:22px;height:22px;color:#f8dfac;font:20px/1 Georgia,serif;opacity:.62;text-shadow:0 0 7px #ffe2a5,0 0 17px #e9b86a;pointer-events:none;animation:decoyTwinkle 4.2s ease-in-out infinite}
+.star-d1{left:8%;top:61%;animation-delay:-.8s}.star-d2{left:17%;top:76%;font-size:15px;animation-delay:-2.1s}.star-d3{right:10%;top:59%;animation-delay:-1.6s}.star-d4{right:19%;top:75%;font-size:16px;animation-delay:-3s}.star-d5{left:31%;top:57%;font-size:13px;animation-delay:-2.7s}.star-d6{right:32%;top:56%;font-size:14px;animation-delay:-.3s}
+@keyframes decoyTwinkle{0%,100%{opacity:.22;transform:scale(.72) rotate(0)}45%{opacity:.76;transform:scale(1.12) rotate(18deg)}65%{opacity:.38;transform:scale(.88) rotate(-8deg)}}
+#secretStar{left:50%;right:auto;top:61%;width:30px;height:30px;transform:translate(-50%,-50%) scale(.78);font-size:20px;opacity:.22;color:#fff0bd;z-index:4}
+#secretStar:before{inset:-8px}
+@keyframes secretWhisper{0%,100%{opacity:.2;transform:translate(-50%,-50%) scale(.78) rotate(-12deg)}42%{opacity:.78;transform:translate(-50%,-50%) scale(1.06) rotate(8deg)}58%{opacity:.3;transform:translate(-50%,-50%) scale(.86) rotate(0)}}
+#secretStar:hover,#secretStar:focus-visible{opacity:1;filter:drop-shadow(0 0 15px #ffc477);scale:1.2}
+@media(max-width:560px){#secretStar{left:50%;right:auto;top:59%;width:27px;height:27px;font-size:18px}.tree-star-decoy{width:18px;height:18px;font-size:16px}.star-d1{left:7%;top:58%}.star-d2{left:16%;top:75%}.star-d3{right:8%;top:58%}.star-d4{right:17%;top:75%}.star-d5{left:30%;top:53%}.star-d6{right:30%;top:53%}}
 </style>
 </head>
 <body>
@@ -588,7 +600,7 @@ button:active{ -webkit-tap-highlight-color:transparent }
  </div>
 </section>
 <section class="page" id="desktop">
- <div class="sun"></div><div class="hill a"></div><div class="hill b"></div><div class="fir fir-left"></div><div class="fir fir-right"></div><div class="fir fir-mid"></div><canvas id="fx" aria-hidden="true"></canvas><div class="desktop-garland" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+ <div class="sun"></div><div class="hill a"></div><div class="hill b"></div><div class="fir fir-left"></div><div class="fir fir-right"></div><div class="fir fir-mid"></div><span class="tree-star-decoy star-d1" aria-hidden="true">✦</span><span class="tree-star-decoy star-d2" aria-hidden="true">✧</span><span class="tree-star-decoy star-d3" aria-hidden="true">✦</span><span class="tree-star-decoy star-d4" aria-hidden="true">✧</span><span class="tree-star-decoy star-d5" aria-hidden="true">✦</span><span class="tree-star-decoy star-d6" aria-hidden="true">✧</span><canvas id="fx" aria-hidden="true"></canvas><div class="desktop-garland" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
  <header class="top"><div class="brand">для <span>Алинки</span> ♡</div><div class="clock" id="clock"></div></header>
  <nav class="icons">
   <button class="appicon" onclick="openWin('home')"><span class="ico">🏠</span><span>домик</span></button>
@@ -617,7 +629,7 @@ button:active{ -webkit-tap-highlight-color:transparent }
    <div class="gift-dots" id="giftDots"><i class="current"></i><i></i><i></i><i></i><i></i><i></i></div>
   </div>
  </div></div>
- <div class="window" id="final"><div class="whead"><span class="wtitle">♡ one_more_thing.txt</span><button class="close" onclick="closeWin('final')" aria-label="Закрыть"></button></div><div class="wbody welcome"><div class="heart">♥</div><h2>И ещё кое-что…</h2><div class="text-heart-wrap"><canvas id="heartTextCanvas" aria-label="Сердце, собранное из тёплых слов"></canvas></div><div class="text-heart-caption">сотни маленьких слов — одно большое чувство</div><p class="letter">Я очень дорожу тобой, Алинка. Мне хочется снова пережить тот уютный момент, когда мы обнимались после прогулки, и создать с тобой ещё много таких воспоминаний.<br><br>Я счастлив, что могу называть тебя своей мандаринкой. Крепко обнимаю. Твой Ярославчик. <span class="orange">♥</span></p><div class="secret-clue">P.S. Если захочешь найти ещё один маленький сюрприз — присмотрись к огонькам на фоне. Один из них мерцает чуть иначе. <span>♡</span></div></div></div>
+ <div class="window" id="final"><div class="whead"><span class="wtitle">♡ one_more_thing.txt</span><button class="close" onclick="closeWin('final')" aria-label="Закрыть"></button></div><div class="wbody welcome"><div class="heart">♥</div><h2>И ещё кое-что…</h2><div class="text-heart-wrap"><canvas id="heartTextCanvas" aria-label="Сердце, собранное из тёплых слов"></canvas></div><div class="text-heart-caption">сотни маленьких слов — одно большое чувство</div><p class="letter">Я очень дорожу тобой, Алинка. Мне хочется снова пережить тот уютный момент, когда мы обнимались после прогулки, и создать с тобой ещё много таких воспоминаний.<br><br>Я счастлив, что могу называть тебя своей мандаринкой. Крепко обнимаю. Твой Ярославчик. <span class="orange">♥</span></p><div class="secret-clue">P.S. Если захочешь найти ещё один маленький сюрприз — присмотрись к звёздочкам на ёлочках. Среди них есть одна настоящая — она спрятана чуть внимательнее остальных. <span>♡</span></div></div></div>
   <button class="secret-star" id="secretStar" aria-label="Секретный подарок" onclick="revealSecretGift()">✧</button>
  <div class="secret-modal" id="secretModal" role="dialog" aria-modal="true" aria-labelledby="secretTitle" onclick="if(event.target===this)closeSecretGift()"><div class="secret-card"><button class="secret-close" onclick="closeSecretGift()" aria-label="Закрыть">×</button><div class="secret-case" aria-label="Закрытый цифровой подарочный кейс"><div class="secret-case-lid"><i></i><b></b><i></i></div><div class="secret-case-body"><span class="secret-case-ribbon"></span><span class="secret-case-seal">✦</span></div><div class="secret-case-foot"></div></div><div class="kicker" style="color:#b77745">ты нашла то, что я спрятал</div><h2 id="secretTitle">Моя внимательная мандаринка!</h2><p>Алиночка, ты нашла мой секретный подарочек! Я оставил его здесь, чтобы сделать тебе ещё один маленький сюрприз. Мне очень нравится тебя радовать. Обнимаю крепко-крепко. Твой Ярославчик ♡</p><button class="secret-send" onclick="sendSecretFound()">ОТПРАВИТЬ МНЕ, ЧТО НАШЛА ♡</button><div class="secret-found">СЕКРЕТ РАСКРЫТ · +100 К НЕЖНОСТИ</div></div></div>
  <audio id="audio" src="music.mp3" preload="none" loop></audio>
@@ -755,7 +767,7 @@ build();const treeObserver=new ResizeObserver(()=>{build();start=performance.now
 (function(){
  const canvas=document.getElementById("heartTextCanvas");if(!canvas)return;
  const ctx=canvas.getContext("2d",{alpha:true});
- const phrases=["Я тебя люблю","I love you","Je t’aime","Te amo","Ich liebe dich","Ti amo","Eu te amo","愛してる","사랑해","我爱你","Seni seviyorum","Ik hou van jou","Kocham cię","Jeg elsker deg","Σ’ αγαπώ","Te iubesc","Volim te","Amo-te","Я тебе кохаю","Я цябе кахаю","أحبك","دوستت دارم","मैं तुमसे प्यार करता हूँ","আমি তোমাকে ভালোবাসি","ฉันรักเธอ","Anh yêu em","Aku cinta kamu","Mahal kita","Nakupenda","Rakastan sinua","Jag älskar dig","Jeg elsker dig","Miluji tě","Ľúbim ťa","Szeretlek","Обичам те","אני אוהב אותך","Ég elska þig"];
+ const phrases=["Я тебя люблю","Люблю тебя","Ты мне очень дорога","Моя мандаринка","Я очень тебя люблю","Ты моё счастье","Я тебя люблю","I love you","Я тебя люблю","Te amo","Люблю тебя","Je t’aime","Я тебя люблю","Ich liebe dich","Ti amo","Ты мне дорога","Eu te amo","Я тебя люблю","愛してる","사랑해","Я тебя люблю","我爱你","Seni seviyorum","Люблю тебя","Ik hou van jou","Kocham cię","Я тебя люблю","Jeg elsker deg","Σ’ αγαπώ","Te iubesc","Я тебя люблю","Volim te","Amo-te","Я тебе кохаю","Я цябе кахаю","أحبك","Я тебя люблю","دوستت دارم","Я тебя люблю","मैं तुमसे प्यार करता हूँ","আমি তোমাকে ভালোবাসি","ฉันรักเธอ","Anh yêu em","Aku cinta kamu","Mahal kita","Nakupenda","Rakastan sinua","Jag älskar dig","Jeg elsker dig","Miluji tě","Ľúbim ťa","Szeretlek","Обичам те","אני אוהב אותך","Ég elska þig"];
  const colors=["#ff244d","#ff315b","#ff3e59","#f71945","#ff4968","#ff6680"];
  let w=320,h=180,dpr=1,raf=0,active=false,started=0,rows=[];
  const curve=t=>({x:16*Math.pow(Math.sin(t),3),y:13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t)});
